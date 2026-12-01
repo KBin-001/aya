@@ -3,6 +3,13 @@ import Term from './Term'
 import type { ShellStatus } from './Term'
 import ShellCommandPalette from './ShellCommandPalette'
 import { isShellCommand } from './commands'
+import {
+  ICustomCommand,
+  SHELL_CUSTOM_COMMANDS_DOMAIN,
+  SHELL_FAVORITES_DOMAIN,
+  SHELL_HISTORY_DOMAIN,
+} from 'common/config/types'
+import { loadShellDocument, saveShellDocument } from '../../lib/shellStore'
 import LunaTab, { LunaTabItem } from 'luna-tab/react'
 import { t } from 'common/util'
 import store from '../../store'
@@ -41,8 +48,7 @@ import type {
 import LogExportPanel from './LogExportPanel'
 
 const HISTORY_LIMIT = 50
-const HISTORY_STORAGE_KEY = 'aya.shell.history'
-const FAVORITES_STORAGE_KEY = 'aya.shell.favorites'
+const HISTORY_TIP_DISMISSED_KEY = 'historyTipDismissed'
 const LOG_EXPORT_CONFIG_STORAGE_KEY = 'aya.shell.logExportConfig'
 const LEGACY_MTK_LOG_KEYS = {
   source: 'aya.shell.mtkLogSource',
@@ -64,8 +70,10 @@ export default observer(function Shell() {
   const [shells, setShells] = useState<Array<IShell>>([])
   const [commandPaletteVisible, setCommandPaletteVisible] = useState(false)
   const [selectedShell, setSelectedShell] = useState<IShell>()
-  const [history, setHistory] = useState(() => loadHistory(HISTORY_STORAGE_KEY))
-  const [favorites, setFavorites] = useState(() => loadHistory(FAVORITES_STORAGE_KEY))
+  const [history, setHistory] = useState<string[]>([])
+  const [favorites, setFavorites] = useState<string[]>([])
+  const [historyLoaded, setHistoryLoaded] = useState(false)
+  const [historyTipVisible, setHistoryTipVisible] = useState(false)
   const [statuses, setStatuses] = useState<Partial<Record<string, ShellStatus>>>({})
   const [historyOpen, setHistoryOpen] = useState(false)
   const [historyQuery, setHistoryQuery] = useState('')
@@ -110,8 +118,57 @@ export default observer(function Shell() {
     ? selectLogPath(pathConfig, validityByPath)
     : null
 
-  useEffect(() => saveHistory(HISTORY_STORAGE_KEY, history), [history])
-  useEffect(() => saveHistory(FAVORITES_STORAGE_KEY, favorites), [favorites])
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([
+      loadShellDocument(SHELL_HISTORY_DOMAIN),
+      loadShellDocument(SHELL_FAVORITES_DOMAIN),
+    ]).then(([historyDoc, favoritesDoc]) => {
+      if (cancelled) {
+        return
+      }
+      setHistory(historyDoc.data)
+      setFavorites(favoritesDoc.data)
+      setHistoryLoaded(true)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!historyLoaded) {
+      return
+    }
+    void saveShellDocument({
+      domain: SHELL_HISTORY_DOMAIN,
+      id: SHELL_HISTORY_DOMAIN,
+      updatedAt: Date.now(),
+      deleted: false,
+      data: history,
+    })
+  }, [history, historyLoaded])
+
+  useEffect(() => {
+    if (!historyLoaded) {
+      return
+    }
+    void saveShellDocument({
+      domain: SHELL_FAVORITES_DOMAIN,
+      id: SHELL_FAVORITES_DOMAIN,
+      updatedAt: Date.now(),
+      deleted: false,
+      data: favorites,
+    })
+  }, [favorites, historyLoaded])
+
+  useEffect(() => {
+    main.getShellStore(HISTORY_TIP_DISMISSED_KEY).then((dismissed) => {
+      if (!dismissed) {
+        setHistoryTipVisible(true)
+      }
+    })
+  }, [])
 
   useEffect(() => {
     if (store.panel !== 'shell' || unlockRemountVisible) return
@@ -338,6 +395,25 @@ export default observer(function Shell() {
     } catch {
       notify(t('shellHistory.copyFailed'), { icon: 'error' })
     }
+  }
+
+  async function saveAsCustomCommand(command: string) {
+    const doc = await loadShellDocument(SHELL_CUSTOM_COMMANDS_DOMAIN)
+    const items = (doc.data as ICustomCommand[]) || []
+    if (items.some((item) => item.command === command)) {
+      notify(t('shellHistory.alreadySaved'), { icon: 'info' })
+      return
+    }
+    await saveShellDocument({
+      ...doc,
+      data: [{ id: uuid(), title: command, command }, ...items],
+    })
+    notify(t('shellHistory.savedAsCommand'), { icon: 'success' })
+  }
+
+  function dismissHistoryTip() {
+    setHistoryTipVisible(false)
+    void main.setShellStore(HISTORY_TIP_DISMISSED_KEY, true)
   }
 
   function closeHistory() {
@@ -1080,6 +1156,12 @@ export default observer(function Shell() {
             >
               <div className={Style.historyHeader}>
                 <h2 id={`${historyId}-title`}>{t('shellHistory.title')}</h2>
+                <span
+                  className={Style.historyLocalBadge}
+                  title={t('shellHistory.localOnly')}
+                >
+                  {t('shellHistory.local')}
+                </span>
                 <span className={Style.historyCount}>
                   {history.length}/{HISTORY_LIMIT}
                 </span>
@@ -1103,6 +1185,20 @@ export default observer(function Shell() {
                   <span className="icon-collapse" aria-hidden="true" />
                 </button>
               </div>
+              {historyTipVisible && (
+                <div className={Style.historyTip} role="status">
+                  <span>{t('shellHistory.localOnlyTip')}</span>
+                  <button
+                    type="button"
+                    className={Style.historyTipClose}
+                    title={t('close')}
+                    aria-label={t('close')}
+                    onClick={dismissHistoryTip}
+                  >
+                    ×
+                  </button>
+                </div>
+              )}
               <label className={Style.historySearch}>
                 <input
                   type="search"
@@ -1151,6 +1247,14 @@ export default observer(function Shell() {
                           onClick={() => void copyHistory(command)}
                         >
                           <span className="icon-copy" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          title={t('shellHistory.saveAsCommand')}
+                          aria-label={t('shellHistory.saveAsCommand') + ' ' + command}
+                          onClick={() => void saveAsCustomCommand(command)}
+                        >
+                          {t('shellHistory.saveAsCommand')}
                         </button>
                         <button
                           type="button"
@@ -1635,33 +1739,6 @@ function loadWifi(): IWifiConfig {
       ssid: '',
       password: '',
     }
-  }
-}
-
-function loadHistory(key: string): string[] {
-  try {
-    const value = localStorage.getItem(key)
-    if (!value) {
-      return []
-    }
-
-    const history = JSON.parse(value)
-    if (!Array.isArray(history)) {
-      return []
-    }
-
-    const commands = Array.from(new Set(history.filter(isShellCommand)))
-    return key === HISTORY_STORAGE_KEY ? commands.slice(0, HISTORY_LIMIT) : commands
-  } catch {
-    return []
-  }
-}
-
-function saveHistory(key: string, history: string[]) {
-  if (history.length) {
-    localStorage.setItem(key, JSON.stringify(history))
-  } else {
-    localStorage.removeItem(key)
   }
 }
 

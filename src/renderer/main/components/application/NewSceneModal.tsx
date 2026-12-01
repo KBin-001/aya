@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import LunaModal from 'luna-modal/react'
+import uuid from 'licia/uuid'
 import { t } from 'common/util'
 import { notify } from 'share/renderer/lib/util'
 import { IModalProps } from 'share/common/types'
@@ -35,7 +36,7 @@ const exampleSteps = [
 
 export default function NewSceneModal(props: IProps) {
   const [name, setName] = useState('')
-  const [id, setId] = useState('')
+  const [slug, setSlug] = useState('')
   const [icon, setIcon] = useState('')
   const [description, setDescription] = useState('')
   const [stepsJson, setStepsJson] = useState(
@@ -46,7 +47,7 @@ export default function NewSceneModal(props: IProps) {
   useEffect(() => {
     if (props.visible) {
       setName('')
-      setId('')
+      setSlug('')
       setIcon('')
       setDescription('')
       setStepsJson(JSON.stringify(exampleSteps, null, 2))
@@ -55,7 +56,7 @@ export default function NewSceneModal(props: IProps) {
 
   function loadExample() {
     setName(t('sceneExampleName'))
-    setId('audio_test')
+    setSlug('audio_test')
     setIcon('🔊')
     setDescription(t('sceneExampleDesc'))
     setStepsJson(JSON.stringify(exampleSteps, null, 2))
@@ -66,8 +67,9 @@ export default function NewSceneModal(props: IProps) {
       notify(t('sceneNameRequired'), { icon: 'error' })
       return
     }
-    if (!/^[a-zA-Z0-9_-]+$/.test(id.trim())) {
-      notify(t('sceneIdInvalid'), { icon: 'error' })
+    const slugValue = slug.trim()
+    if (slugValue && !/^[a-zA-Z0-9_-]+$/.test(slugValue)) {
+      notify(t('sceneSlugInvalid'), { icon: 'error' })
       return
     }
     let steps
@@ -82,7 +84,8 @@ export default function NewSceneModal(props: IProps) {
       return
     }
     const scene: IScene = {
-      id: id.trim(),
+      id: uuid(),
+      slug: slugValue || undefined,
       name: name.trim(),
       icon: icon.trim(),
       description: description.trim(),
@@ -118,11 +121,11 @@ export default function NewSceneModal(props: IProps) {
           />
         </div>
         <div className={Style.row}>
-          <label className={Style.label}>{t('sceneId')}</label>
+          <label className={Style.label}>{t('sceneSlug')}</label>
           <input
             className={Style.input}
-            value={id}
-            onChange={(e) => setId(e.target.value)}
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
             placeholder="audio_test"
           />
         </div>

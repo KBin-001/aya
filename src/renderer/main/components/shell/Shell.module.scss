@@ -196,6 +196,56 @@
   font-variant-numeric: tabular-nums;
 }
 
+.historyLocalBadge {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid var(--shell-border);
+  border-radius: 999px;
+  color: var(--shell-muted);
+  font-size: 11px;
+  line-height: 16px;
+  cursor: default;
+}
+
+.historyTip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: none;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--shell-accent) 45%, var(--shell-border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--shell-accent) 9%, var(--shell-drawer));
+  color: var(--shell-text);
+  font-size: 12px;
+  line-height: 1.45;
+
+  span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.historyTipClose {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--shell-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--shell-text);
+    background: var(--shell-hover);
+  }
+}
+
 .historySearch {
   display: flex;
   flex: none;

@@ -3,9 +3,9 @@ import fuzzySearch from 'licia/fuzzySearch'
 import uuid from 'licia/uuid'
 import { t } from 'common/util'
 import { isShellCommand } from './commands'
+import { SHELL_CUSTOM_COMMANDS_DOMAIN } from 'common/config/types'
+import { loadShellDocument, saveShellDocument } from '../../lib/shellStore'
 import Style from './Shell.module.scss'
-
-const storageKey = 'aya.shell.customCommands'
 
 interface Command {
   id: string
@@ -20,7 +20,7 @@ interface Props {
 }
 
 export default function ShellCommandPalette({ builtins, onClose, onSelect }: Props) {
-  const [custom, setCustom] = useState(loadCustom)
+  const [custom, setCustom] = useState<Command[]>([])
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const [editing, setEditing] = useState<Command>()
@@ -48,6 +48,12 @@ export default function ShellCommandPalette({ builtins, onClose, onSelect }: Pro
     return () => dialog.close()
   }, [])
 
+  useEffect(() => {
+    loadShellDocument(SHELL_CUSTOM_COMMANDS_DOMAIN).then((doc) => {
+      setCustom(doc.data)
+    })
+  }, [])
+
   const showSearch = !editing
   useEffect(() => {
     if (showSearch) {
@@ -62,9 +68,15 @@ export default function ShellCommandPalette({ builtins, onClose, onSelect }: Pro
   }, [activeItem?.id, id])
 
   function saveCustom(next: Command[]) {
-    localStorage.setItem(storageKey, JSON.stringify(next))
     setCustom(next)
     setActive(0)
+    void saveShellDocument({
+      domain: SHELL_CUSTOM_COMMANDS_DOMAIN,
+      id: SHELL_CUSTOM_COMMANDS_DOMAIN,
+      updatedAt: Date.now(),
+      deleted: false,
+      data: next,
+    })
   }
 
   return (
@@ -187,20 +199,4 @@ export default function ShellCommandPalette({ builtins, onClose, onSelect }: Pro
       )}
     </dialog>
   )
-}
-
-function loadCustom(): Command[] {
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || '[]')
-    if (Array.isArray(stored)) {
-      return stored.filter((entry) =>
-        typeof entry?.id === 'string' &&
-        typeof entry.title === 'string' &&
-        isShellCommand(entry.command)
-      )
-    }
-  } catch {
-    // An unreadable local preference does not prevent opening the palette.
-  }
-  return []
 }

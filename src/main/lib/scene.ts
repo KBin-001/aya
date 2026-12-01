@@ -4,7 +4,8 @@ import sleep from 'licia/sleep'
 import endWith from 'licia/endWith'
 import { shell as electronShell } from 'electron'
 import { shell, spawnAdb } from './adb/base'
-import { handleEvent, resolveResources } from 'share/main/lib/util'
+import { getUserDataPath, handleEvent, resolveResources } from 'share/main/lib/util'
+import { ensureSceneUuid } from 'common/config/migrate'
 import * as window from 'share/main/lib/window'
 import log from 'share/common/log'
 import {
@@ -18,8 +19,105 @@ import {
 
 const logger = log('scene')
 
+// User scenes live under the per-user data directory (not the app install
+// directory), so they survive upgrades and reinstalls.
 export function getScenesDir() {
-  return resolveResources('scenes')
+  return getUserDataPath('data/scenes')
+}
+
+// One-time migration: copy scenes shipped in (or previously written to) the
+// install directory's `resources/scenes` into the user data directory, giving
+// each a stable UUID id and keeping its hand-typed id as a human-readable
+// slug. Idempotent via a marker file, so it never copies twice.
+let scenesReady: Promise<void> | null = null
+
+function ensureScenesReady() {
+  if (!scenesReady) {
+    scenesReady = migrateScenes()
+  }
+  return scenesReady
+}
+
+async function migrateScenes() {
+  const src = resolveResources('scenes')
+  const dst = getScenesDir()
+  await fs.ensureDir(dst)
+
+  const marker = path.join(dst, '.migrated')
+  if (await fs.pathExists(marker)) {
+    return
+  }
+
+  if (src !== dst && (await fs.pathExists(src))) {
+    const existing = await listSceneSlugs(dst)
+    const entries = await fs.readdir(src, { withFileTypes: true })
+    for (const entry of entries) {
+      if (!entry.isDirectory()) {
+        continue
+      }
+      const srcDir = path.join(src, entry.name)
+      const sceneFile = path.join(srcDir, 'scene.json')
+      if (!(await fs.pathExists(sceneFile))) {
+        continue
+      }
+      const scene = await readSceneFile(sceneFile)
+      if (!scene) {
+        continue
+      }
+      const normalized = ensureSceneUuid(scene)
+      const slug = normalized.slug || normalized.id
+      if (existing.has(slug)) {
+        continue
+      }
+      const dstDir = path.join(dst, normalized.id)
+      await fs.ensureDir(dstDir)
+      await fs.writeJson(path.join(dstDir, 'scene.json'), normalized, {
+        spaces: 2,
+      })
+      const files = await fs.readdir(srcDir)
+      for (const file of files) {
+        if (file === 'scene.json') {
+          continue
+        }
+        await fs.copy(path.join(srcDir, file), path.join(dstDir, file), {
+          overwrite: false,
+        })
+      }
+      existing.add(slug)
+    }
+  }
+
+  await fs.writeFile(marker, '')
+}
+
+async function listSceneSlugs(dir: string): Promise<Set<string>> {
+  const slugs = new Set<string>()
+  if (!(await fs.pathExists(dir))) {
+    return slugs
+  }
+  const entries = await fs.readdir(dir, { withFileTypes: true })
+  for (const entry of entries) {
+    if (!entry.isDirectory()) {
+      continue
+    }
+    const scene = await readSceneFile(path.join(dir, entry.name, 'scene.json'))
+    if (scene) {
+      slugs.add(scene.slug || scene.id)
+    }
+  }
+  return slugs
+}
+
+async function readSceneFile(file: string): Promise<IScene | null> {
+  try {
+    const scene = await fs.readJson(file)
+    if (scene && scene.id && Array.isArray(scene.steps)) {
+      return scene
+    }
+  } catch (err) {
+    logger.error('invalid scene json', file, err)
+  }
+  return null
 }
 
 function assertValidSceneId(id: string) {
@@ -42,6 +140,7 @@ function resolveSceneFile(id: string, file: string) {
 }
 
 export async function listScenes(): Promise<IScene[]> {
+  await ensureScenesReady()
   const dir = getScenesDir()
   if (!(await fs.pathExists(dir))) {
     return []
@@ -53,17 +152,9 @@ export async function listScenes(): Promise<IScene[]> {
     if (!entry.isDirectory()) {
       continue
     }
-    const sceneFile = getSceneFile(entry.name)
-    if (!(await fs.pathExists(sceneFile))) {
-      continue
-    }
-    try {
-      const scene = await fs.readJson(sceneFile)
-      if (scene && scene.id && Array.isArray(scene.steps)) {
-        scenes.push(scene)
-      }
-    } catch (err) {
-      logger.error('invalid scene json', entry.name, err)
+    const scene = await readSceneFile(getSceneFile(entry.name))
+    if (scene) {
+      scenes.push(scene)
     }
   }
 
@@ -287,13 +378,15 @@ const saveScene: IpcSaveScene = async function (scene) {
   if (!scene || !scene.id || !scene.name || !Array.isArray(scene.steps)) {
     throw new Error('Invalid scene')
   }
-  assertValidSceneId(scene.id)
-  const dir = path.join(getScenesDir(), scene.id)
+  await ensureScenesReady()
+  const normalized = ensureSceneUuid(scene)
+  const dir = path.join(getScenesDir(), normalized.id)
   await fs.ensureDir(dir)
-  await fs.writeJson(getSceneFile(scene.id), scene, { spaces: 2 })
+  await fs.writeJson(getSceneFile(normalized.id), normalized, { spaces: 2 })
 }
 
 const openSceneFolder: IpcOpenSceneFolder = async function (sceneId) {
+  await ensureScenesReady()
   const dir = path.join(getScenesDir(), sceneId)
   await fs.ensureDir(dir)
   electronShell.openPath(dir)
@@ -301,6 +394,10 @@ const openSceneFolder: IpcOpenSceneFolder = async function (sceneId) {
 
 export function init() {
   logger.info('init')
+
+  // Kick off the one-time scenes migration eagerly so it is ready by the time
+  // the renderer lists scenes.
+  void ensureScenesReady()
 
   handleEvent('getScenes', listScenes)
   handleEvent('runScene', runScene)

@@ -349,7 +349,10 @@ export interface ISceneStep {
 }
 
 export interface IScene {
+  /** Stable UUID identity (also the scene folder name). */
   id: string
+  /** Human-readable slug kept for display/legacy hand-typed ids. */
+  slug?: string
   /** Display name of the scene */
   name: string
   /** Emoji or icon text, e.g. '🔊' */
@@ -384,3 +387,28 @@ export type IpcRunScene = (
 ) => Promise<ISceneRunResult>
 export type IpcSaveScene = (scene: IScene) => Promise<void>
 export type IpcOpenSceneFolder = (sceneId: string) => Promise<void>
+
+// Configuration export / import
+export type IConfigImportMode = 'replace' | 'merge'
+
+export interface IExportConfigResult {
+  /** Where the zip was written; empty when the user cancelled. */
+  filePath: string
+  /** Human-readable list of the domains that were included. */
+  included: string[]
+}
+
+export interface IImportConfigResult {
+  mode: IConfigImportMode
+  /** True when the user dismissed the file dialog. */
+  cancelled: boolean
+  /** Number of documents successfully restored. */
+  imported: number
+  /** Number of documents skipped (unknown domain / invalid payload). */
+  skipped: number
+}
+
+export type IpcExportConfig = () => Promise<IExportConfigResult>
+export type IpcImportConfig = (
+  mode: IConfigImportMode
+) => Promise<IImportConfigResult>
