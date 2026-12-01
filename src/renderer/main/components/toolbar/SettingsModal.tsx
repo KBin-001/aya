@@ -2,6 +2,7 @@ import LunaModal from 'luna-modal/react'
 import LunaSetting, {
   LunaSettingButton,
   LunaSettingCheckbox,
+  LunaSettingMarkdown,
   LunaSettingSelect,
   LunaSettingSeparator,
   LunaSettingTitle,
@@ -16,6 +17,7 @@ import debounce from 'licia/debounce'
 import SettingPath from 'share/renderer/components/SettingPath'
 import store from '../../store'
 import { IModalProps } from 'share/common/types'
+import { IConfigImportMode } from 'common/types'
 
 const notifyRequireReload = debounce(() => {
   notify(t('requireReload'), { icon: 'info' })
@@ -27,6 +29,38 @@ export default observer(function SettingsModal(props: IModalProps) {
       notifyRequireReload()
     }
     store.settings.set(key, val)
+  }
+
+  async function handleExport() {
+    try {
+      const result = await main.exportConfig()
+      if (!result.filePath) {
+        return
+      }
+      notify(t('exportConfigDone', { path: result.filePath }), {
+        icon: 'success',
+      })
+    } catch (err) {
+      notify(err instanceof Error ? err.message : String(err), {
+        icon: 'error',
+      })
+    }
+  }
+
+  async function handleImport(mode: IConfigImportMode) {
+    try {
+      const result = await main.importConfig(mode)
+      if (result.cancelled) {
+        return
+      }
+      notify(t('importConfigDone', { count: result.imported }), {
+        icon: 'success',
+      })
+    } catch (err) {
+      notify(err instanceof Error ? err.message : String(err), {
+        icon: 'error',
+      })
+    }
   }
 
   return createPortal(
@@ -91,6 +125,21 @@ export default observer(function SettingsModal(props: IModalProps) {
         <LunaSettingButton
           description={t('restartAya')}
           onClick={() => main.relaunch()}
+        />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title={t('data')} />
+        <LunaSettingMarkdown markdown={t('exportManifest')} />
+        <LunaSettingButton
+          description={t('exportConfig')}
+          onClick={() => void handleExport()}
+        />
+        <LunaSettingButton
+          description={t('importConfigMerge')}
+          onClick={() => void handleImport('merge')}
+        />
+        <LunaSettingButton
+          description={t('importConfigReplace')}
+          onClick={() => void handleImport('replace')}
         />
       </LunaSetting>
     </LunaModal>,
