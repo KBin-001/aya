@@ -1,11 +1,10 @@
 import { observer } from 'mobx-react-lite'
 import Term from './Term'
 import type { ShellStatus } from './Term'
+import CommandDrawer from './CommandDrawer'
 import ShellCommandPalette from './ShellCommandPalette'
 import { isShellCommand } from './commands'
 import {
-  ICustomCommand,
-  SHELL_CUSTOM_COMMANDS_DOMAIN,
   SHELL_FAVORITES_DOMAIN,
   SHELL_HISTORY_DOMAIN,
 } from 'common/config/types'
@@ -15,7 +14,7 @@ import { t } from 'common/util'
 import store from '../../store'
 import Style from './Shell.module.scss'
 import className from 'licia/className'
-import { CSSProperties, useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import uuid from 'licia/uuid'
 import map from 'licia/map'
 import filter from 'licia/filter'
@@ -48,7 +47,7 @@ import type {
 import LogExportPanel from './LogExportPanel'
 
 const HISTORY_LIMIT = 50
-const HISTORY_TIP_DISMISSED_KEY = 'historyTipDismissed'
+const COMMAND_DRAWER_ID = 'shell-command-drawer'
 const LOG_EXPORT_CONFIG_STORAGE_KEY = 'aya.shell.logExportConfig'
 const LEGACY_MTK_LOG_KEYS = {
   source: 'aya.shell.mtkLogSource',
@@ -69,16 +68,14 @@ interface IShell {
 export default observer(function Shell() {
   const [shells, setShells] = useState<Array<IShell>>([])
   const [commandPaletteVisible, setCommandPaletteVisible] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(true)
   const [selectedShell, setSelectedShell] = useState<IShell>()
   const [history, setHistory] = useState<string[]>([])
   const [favorites, setFavorites] = useState<string[]>([])
   const [historyLoaded, setHistoryLoaded] = useState(false)
-  const [historyTipVisible, setHistoryTipVisible] = useState(false)
   const [statuses, setStatuses] = useState<Partial<Record<string, ShellStatus>>>({})
-  const [historyOpen, setHistoryOpen] = useState(false)
-  const [historyQuery, setHistoryQuery] = useState('')
-  const historyId = useId()
-  const historyButtonRef = useRef<HTMLButtonElement>(null)
+  const drawerSearchRef = useRef<HTMLInputElement>(null)
+  const focusDrawerSearch = useRef(false)
   const [logConfig, setLogConfig] = useState(loadLogConfig)
   const [detected, setDetected] = useState<DetectedPlatform>('unknown')
   const [detectedKeyword, setDetectedKeyword] = useState<string | null>(null)
@@ -117,7 +114,6 @@ export default observer(function Shell() {
   const effectiveLogPath = pathConfig
     ? selectLogPath(pathConfig, validityByPath)
     : null
-
   useEffect(() => {
     let cancelled = false
     Promise.all([
@@ -163,12 +159,12 @@ export default observer(function Shell() {
   }, [favorites, historyLoaded])
 
   useEffect(() => {
-    main.getShellStore(HISTORY_TIP_DISMISSED_KEY).then((dismissed) => {
-      if (!dismissed) {
-        setHistoryTipVisible(true)
-      }
-    })
-  }, [])
+    if (!drawerOpen || !focusDrawerSearch.current) {
+      return
+    }
+    focusDrawerSearch.current = false
+    drawerSearchRef.current?.focus()
+  }, [drawerOpen])
 
   useEffect(() => {
     if (store.panel !== 'shell' || unlockRemountVisible) return
@@ -183,8 +179,6 @@ export default observer(function Shell() {
       ) {
         event.preventDefault()
         event.stopPropagation()
-        setHistoryOpen(false)
-        setHistoryQuery('')
         setCommandPaletteVisible(true)
       }
     }
@@ -291,7 +285,10 @@ export default observer(function Shell() {
     const number = numRef.current++
     const shell = {
       id,
-      name: number === 1 ? 'Android Shell' : `Android Shell ${number}`,
+      name:
+        number === 1
+          ? t('shellChrome.session')
+          : `${t('shellChrome.session')} ${number}`,
       sessionId: '',
     }
     setShells((shells) => [...shells, shell])
@@ -308,7 +305,6 @@ export default observer(function Shell() {
       delete next[id]
       return next
     })
-
     if (closedShell === selectedShell) {
       if (closedIdx >= newShells.length) {
         closedIdx = newShells.length - 1
@@ -344,8 +340,6 @@ export default observer(function Shell() {
           shell.setInput = setter
         }}
         onOpenCommandPalette={() => {
-          setHistoryOpen(false)
-          setHistoryQuery('')
           setCommandPaletteVisible(true)
         }}
         onCommand={addHistory}
@@ -361,68 +355,6 @@ export default observer(function Shell() {
   function addHistory(command: string) {
     if (isShellCommand(command)) {
       setHistory((items) => [command, ...items.filter((item) => item !== command)].slice(0, HISTORY_LIMIT))
-    }
-  }
-
-  async function editHistory(command: string) {
-    const edited = (await LunaModal.prompt(t('edit'), command))?.trim()
-    if (!isShellCommand(edited) || edited === command) return
-    const replace = (items: string[]) => Array.from(
-      new Set(items.map((item) => item === command ? edited : item))
-    )
-    setHistory(replace)
-    setFavorites(replace)
-  }
-
-  function deleteHistory(command: string) {
-    const remove = (items: string[]) => items.filter((item) => item !== command)
-    setHistory(remove)
-    setFavorites(remove)
-  }
-
-  function toggleFavorite(command: string) {
-    setFavorites((items) => items.includes(command)
-      ? items.filter((item) => item !== command)
-      : [command, ...items])
-  }
-
-  async function copyHistory(command: string) {
-    try {
-      const copied = await preload.writeClipboardText(command)
-      notify(t(copied ? 'shellHistory.copied' : 'shellHistory.copyFailed'), {
-        icon: copied ? 'success' : 'error',
-      })
-    } catch {
-      notify(t('shellHistory.copyFailed'), { icon: 'error' })
-    }
-  }
-
-  async function saveAsCustomCommand(command: string) {
-    const doc = await loadShellDocument(SHELL_CUSTOM_COMMANDS_DOMAIN)
-    const items = (doc.data as ICustomCommand[]) || []
-    if (items.some((item) => item.command === command)) {
-      notify(t('shellHistory.alreadySaved'), { icon: 'info' })
-      return
-    }
-    await saveShellDocument({
-      ...doc,
-      data: [{ id: uuid(), title: command, command }, ...items],
-    })
-    notify(t('shellHistory.savedAsCommand'), { icon: 'success' })
-  }
-
-  function dismissHistoryTip() {
-    setHistoryTipVisible(false)
-    void main.setShellStore(HISTORY_TIP_DISMISSED_KEY, true)
-  }
-
-  function closeHistory() {
-    setHistoryOpen(false)
-    setHistoryQuery('')
-    if (selectedShell?.terminal) {
-      selectedShell.terminal.focus()
-    } else {
-      historyButtonRef.current?.focus()
     }
   }
 
@@ -479,63 +411,6 @@ export default observer(function Shell() {
       setRunningScript('')
     }
   }
-
-  const scriptButtons = map(getShellScripts(), (script) => {
-    const running = runningScript === script.id
-    const isExportLog = script.action === 'exportLog'
-    const isConnectWifi = script.action === 'connectWifi'
-
-    if (isExportLog) {
-      return (
-        <div className={Style.exportGroup} key={script.id}>
-          <button
-            className={Style.scriptButton}
-            style={{ '--tag-color': script.color } as CSSProperties}
-            title={`${script.description}\n当前路径：${
-              effectiveLogPath || '未检测到有效路径'
-            }\n导出路径：${logConfig.outputDir}\n右键打开管理面板`}
-            disabled={!device || logExporting}
-            onClick={runLogExport}
-            onContextMenu={openLogPanel}
-          >
-            {logExporting ? '导出中...' : '导出日志'}
-            <span className={Style.scriptBadge}>{platformLabel(platform)}</span>
-          </button>
-          <button
-            className={Style.scriptGear}
-            title="日志管理"
-            aria-label="日志管理"
-            disabled={!device}
-            onClick={openLogPanel}
-          >
-            <span className="icon-setting" aria-hidden="true" />
-          </button>
-        </div>
-      )
-    }
-
-    let title = script.description
-    if (isConnectWifi) {
-      title = `${script.description}\n当前WiFi：${wifi.ssid || '未配置'}\n右键修改名称和密码`
-    }
-    return (
-      <button
-        key={script.id}
-        className={Style.scriptButton}
-        style={{ '--tag-color': script.color } as CSSProperties}
-        title={title}
-        disabled={!device || !!runningScript}
-        onClick={() => runScript(script)}
-        onContextMenu={(e) => {
-          if (isConnectWifi) {
-            showWifiMenu(e)
-          }
-        }}
-      >
-        {running ? 'Running...' : script.title}
-      </button>
-    )
-  })
 
   const unlockStepButtons = map(getUnlockRemountSteps(), (step) => {
     const running = unlockRunningStep === step.id
@@ -1037,30 +912,139 @@ export default observer(function Shell() {
     localStorage.removeItem(WIFI_STORAGE_KEY)
   }
 
-  function showWifiMenu(e: React.MouseEvent) {
-    e.preventDefault()
-    contextMenu(e, [
-      {
-        label: `当前WiFi: ${wifi.ssid || '未配置'}`,
-      },
-      {
-        type: 'separator',
-      },
-      {
-        label: '修改WiFi名称和密码',
-        click: promptWifiConfig,
-      },
-      {
-        label: '清除已保存WiFi',
-        click: clearWifi,
-      },
-    ])
+  function closeDrawer() {
+    setDrawerOpen(false)
+    selectedShell?.terminal?.focus()
   }
 
-  const searchText = historyQuery.trim().toLowerCase()
-  const historyItems = Array.from(new Set([...favorites, ...history])).filter(
-    (command) => command.toLowerCase().includes(searchText)
-  )
+  async function copyTerminalOutput() {
+    const term = selectedShell?.terminal
+    if (!term) {
+      return
+    }
+    let text = term.getSelection()?.trim() || ''
+    if (!text) {
+      const buffer = term.buffer.active
+      const lines: string[] = []
+      for (let i = buffer.viewportY; i < buffer.viewportY + term.rows; i++) {
+        const line = buffer.getLine(i)?.translateToString(false)
+        if (line != null) {
+          lines.push(line.replace(/\s+$/, ''))
+        }
+      }
+      while (lines.length && !lines[lines.length - 1]) {
+        lines.pop()
+      }
+      text = lines.join('\n').trim()
+    }
+    if (!text) {
+      return
+    }
+    try {
+      const copied = await preload.writeClipboardText(text)
+      notify(t(copied ? 'shellHistory.copied' : 'shellHistory.copyFailed'), {
+        icon: copied ? 'success' : 'error',
+      })
+    } catch {
+      notify(t('shellHistory.copyFailed'), { icon: 'error' })
+    }
+  }
+
+  function openDrawerSearch() {
+    focusDrawerSearch.current = true
+    if (drawerOpen) {
+      focusDrawerSearch.current = false
+      drawerSearchRef.current?.focus()
+      return
+    }
+    setDrawerOpen(true)
+  }
+
+  function openToolsMenu(event: React.MouseEvent<HTMLButtonElement>) {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const busy = !!runningScript
+    const items: any[] = getShellScripts().map((script) => {
+      const isExport = script.action === 'exportLog'
+      const running = runningScript === script.id
+      let label = script.title
+      if (isExport) {
+        label = `${logExporting ? t('shellChrome.exporting') : script.title} (${platformLabel(platform)})`
+      } else if (running) {
+        label = `${script.title}...`
+      }
+      return {
+        label,
+        enabled: !!device && !busy && !(isExport && logExporting),
+        click() {
+          if (isExport) {
+            void runLogExport()
+          } else {
+            void runScript(script)
+          }
+        },
+      }
+    })
+    items.push(
+      { type: 'separator' },
+      {
+        label: `日志路径：${effectiveLogPath || '未检测到有效路径'}`,
+        enabled: false,
+      },
+      {
+        label: `导出目录：${logConfig.outputDir}`,
+        enabled: false,
+      },
+      {
+        label: t('shellChrome.manageLogs'),
+        enabled: !!device,
+        click() {
+          openLogPanel()
+        },
+      }
+    )
+    if (logExporting) {
+      items.push({
+        label: t('shellChrome.cancelExport'),
+        click() {
+          cancelLogExport()
+        },
+      })
+    }
+    if (logExportResult?.status === 'success') {
+      items.push({
+        label: t('shellChrome.openExportDir'),
+        click() {
+          openLogExportDir()
+        },
+      })
+    }
+    items.push(
+      { type: 'separator' },
+      {
+        label: wifi.ssid
+          ? `${t('shellChrome.editWifi')} (${wifi.ssid})`
+          : t('shellChrome.editWifi'),
+        click() {
+          void promptWifiConfig()
+        },
+      },
+      {
+        label: t('shellChrome.clearWifi'),
+        enabled: !!wifi.ssid,
+        click() {
+          clearWifi()
+        },
+      },
+      { type: 'separator' },
+      {
+        label: `${t('shellPalette.title')} (Ctrl+Shift+P)`,
+        click() {
+          setCommandPaletteVisible(true)
+        },
+      }
+    )
+    contextMenu({ clientX: rect.left, clientY: rect.bottom + 4 }, items)
+  }
 
   const unlockProgressItems = map(getUnlockAutoFlow(), (item, idx) => {
     const status = unlockStepStatus[item.id] || 'pending'
@@ -1109,208 +1093,64 @@ export default observer(function Shell() {
         >
           <span className="icon-add" aria-hidden="true" />
         </button>
+        <div className={Style.toolArea}>
+          <button
+            type="button"
+            className={Style.toolButton}
+            onClick={openDrawerSearch}
+          >
+            <span className={Style.searchGlyph} aria-hidden="true" />
+            {t('shellChrome.search')}
+          </button>
+          <button
+            type="button"
+            className={Style.toolButton}
+            aria-expanded={drawerOpen}
+            aria-controls={COMMAND_DRAWER_ID}
+            onClick={() => (drawerOpen ? closeDrawer() : setDrawerOpen(true))}
+          >
+            <span className="icon-terminal" aria-hidden="true" />
+            {t('shellChrome.commands')}
+          </button>
+          <button
+            type="button"
+            className={Style.toolButton}
+            aria-haspopup="menu"
+            onClick={openToolsMenu}
+          >
+            {t('tools')}
+          </button>
+        </div>
       </div>
       <div className={className('panel-body', Style.body)}>
         <div className={Style.workspace}>
-          <div className={Style.termContainer}>{terms}</div>
-          <div className={Style.rail}>
-            <button
-              type="button"
-              className={Style.iconButton}
-              title={t('shellPalette.title') + ' (Ctrl+Shift+P)'}
-              aria-label={t('shellPalette.title')}
-              aria-keyshortcuts="Control+Shift+P"
-              onClick={() => {
-                setHistoryOpen(false)
-                setHistoryQuery('')
-                setCommandPaletteVisible(true)
-              }}
-            >
-              <span className="icon-terminal" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className={Style.iconButton}
-              title={t('shellHistory.title')}
-              aria-label={t('shellHistory.title')}
-              aria-expanded={historyOpen}
-              aria-controls={historyOpen ? historyId : undefined}
-              ref={historyButtonRef}
-              onClick={() => (historyOpen ? closeHistory() : setHistoryOpen(true))}
-            >
-              <span className="icon-list" aria-hidden="true" />
-            </button>
+          <div className={Style.termColumn}>
+            <div className={Style.termHeader}>
+              <span className={Style.termCommand} title={history[0] || ''}>
+                {history[0]
+                  ? `${status?.cwd || '~'} ${status?.root ? '#' : '$'} ${history[0]}`
+                  : ''}
+              </span>
+              <button
+                type="button"
+                className={Style.copyOutput}
+                onClick={() => void copyTerminalOutput()}
+                disabled={!selectedShell?.terminal}
+              >
+                <span className="icon-copy" aria-hidden="true" />
+                {t('shellChrome.copyOutput')}
+              </button>
+            </div>
+            <div className={Style.termSheet}>
+              <div className={Style.termContainer}>{terms}</div>
+            </div>
           </div>
-          {historyOpen && (
-            <aside
-              className={Style.historyPanel}
-              id={historyId}
-              aria-labelledby={`${historyId}-title`}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') {
-                  event.preventDefault()
-                  event.stopPropagation()
-                  closeHistory()
-                }
-              }}
-            >
-              <div className={Style.historyHeader}>
-                <h2 id={`${historyId}-title`}>{t('shellHistory.title')}</h2>
-                <span
-                  className={Style.historyLocalBadge}
-                  title={t('shellHistory.localOnly')}
-                >
-                  {t('shellHistory.local')}
-                </span>
-                <span className={Style.historyCount}>
-                  {history.length}/{HISTORY_LIMIT}
-                </span>
-                <button
-                  type="button"
-                  className={Style.iconButton}
-                  title={t('shellHistory.clear')}
-                  aria-label={t('shellHistory.clear')}
-                  disabled={!history.length}
-                  onClick={() => setHistory([])}
-                >
-                  <span className="icon-clear" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className={Style.iconButton}
-                  title={t('close')}
-                  aria-label={t('close')}
-                  onClick={closeHistory}
-                >
-                  <span className="icon-collapse" aria-hidden="true" />
-                </button>
-              </div>
-              {historyTipVisible && (
-                <div className={Style.historyTip} role="status">
-                  <span>{t('shellHistory.localOnlyTip')}</span>
-                  <button
-                    type="button"
-                    className={Style.historyTipClose}
-                    title={t('close')}
-                    aria-label={t('close')}
-                    onClick={dismissHistoryTip}
-                  >
-                    ×
-                  </button>
-                </div>
-              )}
-              <label className={Style.historySearch}>
-                <input
-                  type="search"
-                  aria-label={t('shellHistory.search')}
-                  placeholder={t('shellHistory.search')}
-                  value={historyQuery}
-                  onChange={(event) => setHistoryQuery(event.currentTarget.value)}
-                  autoFocus
-                />
-              </label>
-              {historyItems.length ? (
-                <ul className={Style.historyList}>
-                  {historyItems.map((command) => (
-                    <li className={Style.historyItem} key={command}>
-                      <button
-                        type="button"
-                        className={Style.historyCommand}
-                        title={command}
-                        onClick={() => {
-                          if (!selectedShell?.sessionId || !selectedShell.setInput) {
-                            notify(t('deviceNotConnected'), { icon: 'error' })
-                            return
-                          }
-                          closeHistory()
-                          selectedShell.setInput(command)
-                        }}
-                      >
-                        <code>{command}</code>
-                      </button>
-                      <div className={Style.historyRowActions}>
-                        <button
-                          type="button"
-                          className={Style.iconButton}
-                          title={t(favorites.includes(command) ? 'shellHistory.unfavorite' : 'shellHistory.favorite')}
-                          aria-label={t('shellHistory.favorite') + ' ' + command}
-                          aria-pressed={favorites.includes(command)}
-                          onClick={() => toggleFavorite(command)}
-                        >
-                          <span className="icon-pin" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          className={Style.iconButton}
-                          title={t('copy')}
-                          aria-label={t('copy') + ' ' + command}
-                          onClick={() => void copyHistory(command)}
-                        >
-                          <span className="icon-copy" aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          title={t('shellHistory.saveAsCommand')}
-                          aria-label={t('shellHistory.saveAsCommand') + ' ' + command}
-                          onClick={() => void saveAsCustomCommand(command)}
-                        >
-                          {t('shellHistory.saveAsCommand')}
-                        </button>
-                        <button
-                          type="button"
-                          title={t('edit')}
-                          aria-label={t('edit') + ' ' + command}
-                          onClick={() => void editHistory(command)}
-                        >
-                          {t('edit')}
-                        </button>
-                        <button
-                          type="button"
-                          className={Style.iconButton}
-                          title={t('delete')}
-                          aria-label={t('delete') + ' ' + command}
-                          onClick={() => deleteHistory(command)}
-                        >
-                          <span className="icon-delete" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={Style.historyEmpty}>
-                  {t(
-                    history.length || favorites.length
-                      ? 'shellHistory.noMatches'
-                      : 'shellHistory.empty'
-                  )}
-                </p>
-              )}
-            </aside>
-          )}
-        </div>
-        <div className={Style.scriptBar}>
-          {scriptButtons}
-          {logExportStatus && (
-            <span className={Style.exportStatus} title={logExportStatus}>
-              {logExportStatus}
-            </span>
-          )}
-          {logExporting && (
-            <button
-              className={Style.exportCancelButton}
-              onClick={cancelLogExport}
-            >
-              取消导出
-            </button>
-          )}
-          {logExportResult?.status === 'success' && (
-            <button
-              className={Style.exportOpenButton}
-              onClick={openLogExportDir}
-            >
-              打开目录
-            </button>
+          {drawerOpen && (
+            <CommandDrawer
+              id={COMMAND_DRAWER_ID}
+              searchRef={drawerSearchRef}
+              onClose={closeDrawer}
+            />
           )}
         </div>
         <footer className={Style.status}>
@@ -1318,13 +1158,39 @@ export default observer(function Shell() {
             <span className="icon-circle" aria-hidden="true" />
             {t(connected ? 'shellConnected' : 'deviceNotConnected')}
           </span>
-          {device && <span title={device.id}>{device.name || device.id}</span>}
+          {connected && device && (
+            <span>{deviceTransportLabel(device.id, device.type)}</span>
+          )}
+          {device && (
+            <span className={Style.deviceName} title={device.id}>
+              {device.name || device.id}
+            </span>
+          )}
           <span>UID {status?.uid ?? '—'}</span>
-          <span>Root {status ? t(status.root ? 'shellStatus.yes' : 'shellStatus.no') : '—'}</span>
-          <span className={Style.cwd} title={status?.cwd}>
-            <span>{t('shellStatus.cwd')} {status?.cwd || '—'}</span>
-          </span>
           <span>UTF-8</span>
+          {logExportStatus && (
+            <span className={Style.statusMessage} title={logExportStatus}>
+              {logExportStatus}
+            </span>
+          )}
+          {logExporting && (
+            <button
+              type="button"
+              className={Style.statusAction}
+              onClick={cancelLogExport}
+            >
+              {t('shellChrome.cancelExport')}
+            </button>
+          )}
+          {logExportResult?.status === 'success' && (
+            <button
+              type="button"
+              className={Style.statusAction}
+              onClick={openLogExportDir}
+            >
+              {t('shellChrome.openExportDir')}
+            </button>
+          )}
         </footer>
         {unlockRemountVisible && (
           <div className={Style.unlockOverlay}>
@@ -1475,6 +1341,16 @@ export default observer(function Shell() {
     </div>
   )
 })
+
+function deviceTransportLabel(id: string, type: string) {
+  if (type === 'emulator' || id.startsWith('emulator-')) {
+    return t('shellChrome.emulator')
+  }
+  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(id)) {
+    return t('shellChrome.wifi')
+  }
+  return t('shellChrome.usb')
+}
 
 interface IShellScript {
   id: string

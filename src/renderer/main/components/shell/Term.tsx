@@ -7,12 +7,7 @@ import { CanvasAddon } from '@xterm/addon-canvas'
 import { WebglAddon } from '@xterm/addon-webgl'
 import { Unicode11Addon } from '@xterm/addon-unicode11'
 import { useEffect, useRef, useState } from 'react'
-import {
-  colorBgContainer,
-  colorPrimary,
-  colorText,
-  fontFamilyCode,
-} from 'common/theme'
+import { fontFamilyCode } from 'common/theme'
 import copy from 'licia/copy'
 import Style from './Term.module.scss'
 import '@xterm/xterm/css/xterm.css'
@@ -89,6 +84,8 @@ export default observer(function Term(props: ITermProps) {
     }
 
     term.open(terminalRef.current!)
+    const resizeObserver = new ResizeObserver(() => fit())
+    resizeObserver.observe(terminalRef.current!)
     termRef.current = term
     props.onCreate(term)
     props.onCreateInputSetter(setInput)
@@ -125,6 +122,7 @@ export default observer(function Term(props: ITermProps) {
       osc.dispose()
       term.dispose()
       window.removeEventListener('resize', fit)
+      resizeObserver.disconnect()
     }
   }, [])
 
@@ -156,14 +154,17 @@ export default observer(function Term(props: ITermProps) {
       disposeShellListeners()
       listenersRef.current = [
         term.onData(handleTermData),
-        term.onResize((size) => {
-          main.resizeShell(sessionIdRef.current, size.cols, size.rows)
-        }),
+        term.onResize(syncSize),
       ]
       setSessionId(id)
       if (fitAddonRef.current && !isHidden(terminalRef.current!)) {
         fitAddonRef.current.fit()
       }
+      // xterm only reports a resize when the dimensions actually change, and
+      // the size was already measured before this session existed. Without this
+      // the PTY keeps its 0x0 default and the device shell wraps the input line
+      // at an arbitrary column.
+      syncSize()
     }).catch(() => {
       if (!cancelled && !disposedRef.current) {
         setSessionId('')
@@ -200,6 +201,15 @@ export default observer(function Term(props: ITermProps) {
     metadataOnPromptRef.current = false
     reportStatus()
     props.onSessionIdChange(id)
+  }
+
+  /** Push the current terminal size to the shell (the PTY starts at 0x0). */
+  function syncSize() {
+    const term = termRef.current
+    if (!term || !sessionIdRef.current) {
+      return
+    }
+    main.resizeShell(sessionIdRef.current, term.cols, term.rows)
   }
 
   function reportStatus(status?: ShellStatus) {
@@ -556,15 +566,17 @@ export default observer(function Term(props: ITermProps) {
   }
 
   return (
-    <>
+    <div
+      className={Style.wrap}
+      style={{ display: props.visible ? 'block' : 'none' }}
+    >
       <div
         className={Style.term}
-        style={{ display: props.visible ? 'block' : 'none' }}
         ref={terminalRef}
         onContextMenu={onContextMenu}
         onMouseUp={onMouseUp}
       />
-    </>
+    </div>
   )
 })
 
@@ -581,10 +593,11 @@ function getTheme(dark = false): ITheme {
   }
 
   return {
-    background: colorBgContainer,
-    foreground: colorText,
-    cursor: colorText,
-    selectionForeground: '#fff',
-    selectionBackground: colorPrimary,
+    background: '#fbf7f4',
+    foreground: '#1c1b1a',
+    cursor: '#3a6494',
+    cursorAccent: '#fbf7f4',
+    selectionForeground: '#1c1b1a',
+    selectionBackground: '#d7e2f1',
   }
 }
