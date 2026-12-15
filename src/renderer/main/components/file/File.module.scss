@@ -352,3 +352,14 @@
   background: #ffffff !important;
   box-shadow: none !important;
 }
+
+/* round2i-no-vlines: class is fileList, not file-list */
+.v2File :global(.luna-data-grid td),
+.v2File :global(.luna-data-grid th),
+.v2File :global(.luna-data-grid-filler-row td),
+.v2File :global(.luna-file-list td),
+.v2File :global(.luna-file-list th) {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-left-color: transparent !important;
+}

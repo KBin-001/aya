@@ -268,3 +268,39 @@
   flex: 1;
   overflow: auto;
 }
+
+/* round2i-name */
+.v2App :global(.luna-icon-list-item) {
+  aspect-ratio: auto !important;
+  width: 148px !important;
+  min-width: 148px;
+  height: auto !important;
+  margin-right: 12px;
+}
+.v2App :global(.luna-icon-list-name) {
+  width: 140px !important;
+  max-width: 140px;
+  height: auto !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+}
+.v2App :global(.luna-icon-list-name-wrapper) {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  max-width: 140px;
+}
+.v2App :global(.luna-icon-list-icon) {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 auto 8px;
+  padding: 10px !important;
+  border-radius: 16px !important;
+  background: #f3f5f8;
+  box-sizing: border-box;
+}

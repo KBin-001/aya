@@ -57,22 +57,29 @@ export default observer(function Layout() {
     }
 
     setIsLoading(true)
-    const data = await main.screencap(device.id)
-    const url = dataUrl.stringify(data, 'image/png')
-    setHierarchy(null)
-    setSelected(null)
-    loadImg(url, (err, img) => {
-      setImage({
-        url,
-        width: img.width,
-        height: img.height,
+    try {
+      const data = await main.screencap(device.id)
+      const url = dataUrl.stringify(data, 'image/png')
+      setHierarchy(null)
+      setSelected(null)
+      loadImg(url, (err, img) => {
+        if (!err && img) {
+          setImage({
+            url,
+            width: img.width,
+            height: img.height,
+          })
+        }
       })
-    })
-    windowHierarchyRef.current = await main.dumpWindowHierarchy(device.id)
-    const doc = xmlToDom(windowHierarchyRef.current)
-    transformHierarchy(doc, windowHierarchyRef.current)
-    setHierarchy(doc)
-    setIsLoading(false)
+      windowHierarchyRef.current = await main.dumpWindowHierarchy(device.id)
+      const doc = xmlToDom(windowHierarchyRef.current)
+      transformHierarchy(doc, windowHierarchyRef.current)
+      setHierarchy(doc)
+    } catch {
+      setHierarchy(null)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   function save() {
@@ -89,96 +96,48 @@ export default observer(function Layout() {
   const hasImage = toBool(image.url)
 
   return (
-    <div className="panel-with-toolbar">
-      <LunaToolbar className="panel-toolbar">
-        <ToolbarIcon
-          icon="refresh"
-          title={t('refresh')}
-          onClick={refresh}
-          disabled={!device}
-        />
-        <ToolbarIcon
-          icon="save"
-          title={t('save')}
-          onClick={save}
+    <div className={className("panel-with-toolbar", Style.v2Layout)} data-testid="layout-page">
+      <div className={Style.v2LayoutChrome}>
+        <button type="button" className={Style.v2LayoutBtn} onClick={refresh} disabled={!device}>刷新</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={save} disabled={!windowHierarchyRef.current}>保存</button>
+        <button
+          type="button"
+          className={Style.v2LayoutBtn}
           disabled={!windowHierarchyRef.current}
-        />
-        <LunaToolbarButton
-          onClick={() => {}}
-          disabled={!windowHierarchyRef.current}
+          onClick={() => copy(windowHierarchyRef.current)}
         >
-          <CopyButton
-            className="toolbar-icon"
-            onClick={() => copy(windowHierarchyRef.current)}
+          复制
+        </button>
+        <span className={Style.v2LayoutSep} aria-hidden />
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => domViewerRef.current?.expand(true)} disabled={!windowHierarchyRef.current}>展开</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => domViewerRef.current?.collapse(true)} disabled={!windowHierarchyRef.current}>折叠</button>
+        <label className={Style.v2LayoutCheck}>
+          <input
+            type="checkbox"
+            checked={!!layout.attribute}
+            onChange={(e) => (layout.attribute = e.target.checked)}
           />
-        </LunaToolbarButton>
-        <LunaToolbarSeparator />
-        <ToolbarIcon
-          icon="expand"
-          title={t('expandAll')}
-          onClick={() => domViewerRef.current?.expand(true)}
-          disabled={!windowHierarchyRef.current}
-        />
-        <ToolbarIcon
-          icon="collapse"
-          title={t('collapseAll')}
-          onClick={() => domViewerRef.current?.collapse(true)}
-          disabled={!windowHierarchyRef.current}
-        />
-        <LunaToolbarCheckbox
-          keyName="attribute"
-          label={t('showAttr')}
-          value={layout.attribute}
-          onChange={(value) => (layout.attribute = value)}
-        />
-        <LunaToolbarSeparator />
-        <ToolbarIcon
-          icon="rotate-left"
-          title={t('rotateLeft')}
-          onClick={() => imageViewerRef.current?.rotate(-90)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="rotate-right"
-          title={t('rotateRight')}
-          onClick={() => imageViewerRef.current?.rotate(90)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="zoom-in"
-          title={t('zoomIn')}
-          onClick={() => imageViewerRef.current?.zoom(0.1)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="zoom-out"
-          title={t('zoomOut')}
-          onClick={() => imageViewerRef.current?.zoom(-0.1)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="original"
-          title={t('actualSize')}
-          onClick={() => imageViewerRef.current?.zoomTo(1)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="reset"
-          title={t('reset')}
-          onClick={() => imageViewerRef.current?.reset()}
-          disabled={!hasImage}
-        />
-        <LunaToolbarCheckbox
-          keyName="border"
-          label={t('showBorder')}
-          value={layout.border}
-          onChange={(value) => (layout.border = value)}
-        />
-        <LunaToolbarSpace />
-        <LunaToolbarText
-          text={image.url ? `${image.width}x${image.height}` : ''}
-        />
-      </LunaToolbar>
+          <span>显示属性</span>
+        </label>
+        <span className={Style.v2LayoutSep} aria-hidden />
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.rotate(-90)} disabled={!hasImage}>左转</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.rotate(90)} disabled={!hasImage}>右转</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.zoom(0.1)} disabled={!hasImage}>放大</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.zoom(-0.1)} disabled={!hasImage}>缩小</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.zoomTo(1)} disabled={!hasImage}>实际大小</button>
+        <button type="button" className={Style.v2LayoutBtn} onClick={() => imageViewerRef.current?.reset()} disabled={!hasImage}>重置</button>
+        <label className={Style.v2LayoutCheck}>
+          <input
+            type="checkbox"
+            checked={!!layout.border}
+            onChange={(e) => (layout.border = e.target.checked)}
+          />
+          <span>显示边框</span>
+        </label>
+        <div className={Style.v2LayoutMeta}>
+          {image.url ? image.width + '×' + image.height : ''}
+        </div>
+      </div>
       <div className={className('panel-body', Style.body)}>
         <LunaSplitPane onResize={(weights) => layout.set('weights', weights)}>
           <LunaSplitPaneItem minSize={250} weight={layout.weights[0]}>
@@ -244,6 +203,9 @@ function transformHierarchy(hierarchy: Document, windowHierarchy: string) {
   })
 
   const transformRecursively = (el: Element) => {
+    if (!el || el.nodeType !== 1) {
+      return
+    }
     const className = el.getAttribute('class')
     if (className) {
       el = changeElType(hierarchy, el, className)
@@ -277,10 +239,15 @@ function transformHierarchy(hierarchy: Document, windowHierarchy: string) {
     } else {
       each(el.childNodes, (child) => transformRecursively(child as Element))
       // for xpath
-      ;(el as any).children = filter(
-        el.childNodes,
-        (child) => child.nodeType === 1
-      )
+      // xmldom exposes children as a getter only; assign only when writable.
+      try {
+        ;(el as any).children = filter(
+          el.childNodes,
+          (child) => child.nodeType === 1
+        )
+      } catch {
+        // ignore read-only children
+      }
     }
   }
 

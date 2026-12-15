@@ -26,3 +26,48 @@
 :global(.panel-body) {
   background: #fff;
 }
+
+.v2LayoutChrome {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  flex: none;
+}
+.v2LayoutBtn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover { background: #f5f6f8; border-color: #d0d5dd; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+.v2LayoutSep {
+  width: 1px;
+  height: 20px;
+  background: #e5e7eb;
+  margin: 0 2px;
+}
+.v2LayoutCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #344054;
+  white-space: nowrap;
+  input { width: 16px; height: 16px; accent-color: #2563eb; }
+}
+.v2LayoutMeta {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #667085;
+}

@@ -35,7 +35,19 @@ export default observer(function Tree(props: IProps) {
 
   let content: JSX.Element | null = null
   if (props.isLoading) {
-    content = <PannelLoading />
+    content = (
+      <div className={Style.empty}>
+        <div className={Style.emptyTitle}>正在读取布局</div>
+        <div className={Style.emptyDesc}>正在获取界面层级…</div>
+      </div>
+    )
+  } else if (!props.hierarchy) {
+    content = (
+      <div className={Style.empty}>
+        <div className={Style.emptyTitle}>暂无布局</div>
+        <div className={Style.emptyDesc}>刷新后显示界面层级。当前没有可展示的布局数据。</div>
+      </div>
+    )
   } else if (props.hierarchy) {
     content = (
       <LunaDomViewer

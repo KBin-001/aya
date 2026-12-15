@@ -123,3 +123,11 @@
   background: #f7f8fa !important;
   border-bottom: 1px solid #e5e7eb !important;
 }
+
+/* round2i-no-vlines */
+.v2Process :global(.luna-data-grid td),
+.v2Process :global(.luna-data-grid th),
+.v2Process :global(.luna-data-grid-filler-row td) {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}

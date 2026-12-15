@@ -124,6 +124,12 @@ export default observer(function Webview() {
           </button>
         </div>
       </div>
+      {webviews.length === 0 ? (
+        <div className={Style.v2WebEmpty}>
+          <h3>暂无 WebView</h3>
+          <p>当前设备没有可调试的 WebView。</p>
+        </div>
+      ) : (
       <LunaDataGrid
         onSelect={async (node) => setSelected(node.data as any)}
         onDeselect={() => setSelected(null)}
@@ -138,6 +144,7 @@ export default observer(function Webview() {
           dataGrid.fit()
         }}
       />
+      )}
     </div>
   )
 })
