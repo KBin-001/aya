@@ -7,7 +7,6 @@ import LunaSetting, {
   LunaSettingButton,
   LunaSettingCheckbox,
   LunaSettingMarkdown,
-  LunaSettingSelect,
   LunaSettingSeparator,
   LunaSettingTitle,
 } from 'luna-setting/react'
@@ -17,6 +16,7 @@ import { t } from 'common/util'
 import store from '../../store'
 import logSession from '../../store/logSession'
 import Style from './SettingsPage.module.scss'
+import AppSelect from './AppSelect'
 import { IConfigImportMode } from 'common/types'
 import { DISPLAY_NAME, DISPLAY_SUBTITLE } from 'common/brand'
 
@@ -113,29 +113,43 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'appearance' && (
             <>
               <LunaSettingTitle title={t('appearance')} />
-              <LunaSettingSelect
-                keyName="theme"
-                value={store.settings.theme}
-                title={t('theme')}
-                description="界面配色。跟随系统时与操作系统外观保持一致。"
-                options={{
-                  [t('sysPreference')]: 'system',
-                  [t('light')]: 'light',
-                  [t('dark')]: 'dark',
-                }}
-              />
-              <LunaSettingSelect
-                keyName="language"
-                value={store.settings.language}
-                title={t('language')}
-                description="界面语言。修改后需要重新加载应用。"
-                options={{
-                  [t('sysPreference')]: 'system',
-                  English: 'en-US',
-                  ['中文']: 'zh-CN',
-                  ['繁體中文']: 'zh-TW',
-                }}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('theme')}</div>
+                  <div className={Style.customDesc}>
+                    界面配色。跟随系统时与操作系统外观保持一致。
+                  </div>
+                </div>
+                <AppSelect
+                  ariaLabel={t('theme')}
+                  value={store.settings.theme}
+                  options={[
+                    { label: t('sysPreference'), value: 'system' },
+                    { label: t('light'), value: 'light' },
+                    { label: t('dark'), value: 'dark' },
+                  ]}
+                  onChange={(val) => onChange('theme', val)}
+                />
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('language')}</div>
+                  <div className={Style.customDesc}>
+                    界面语言。修改后需要重新加载应用。
+                  </div>
+                </div>
+                <AppSelect
+                  ariaLabel={t('language')}
+                  value={store.settings.language}
+                  options={[
+                    { label: t('sysPreference'), value: 'system' },
+                    { label: 'English', value: 'en-US' },
+                    { label: '中文', value: 'zh-CN' },
+                    { label: '繁體中文', value: 'zh-TW' },
+                  ]}
+                  onChange={(val) => onChange('language', val)}
+                />
+              </div>
               <LunaSettingCheckbox
                 keyName="useNativeTitlebar"
                 value={store.settings.useNativeTitlebar}

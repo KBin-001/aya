@@ -1,0 +1,81 @@
+.root {
+  position: relative;
+  min-width: 200px;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 200px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  &:hover { border-color: #d0d5dd; }
+}
+
+.triggerOpen {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.caret {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: #667085;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(24, 29, 37, 0.12);
+  max-height: 260px;
+  overflow: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #181d25;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  &:hover { background: #f5f6f8; }
+}
+
+.optionActive {
+  background: #eaf2ff;
+  color: #2563eb;
+  font-weight: 600;
+}

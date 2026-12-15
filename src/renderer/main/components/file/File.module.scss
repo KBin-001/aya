@@ -16,18 +16,44 @@
   :global(.luna-data-grid) {
     border: none !important;
     height: 100% !important;
+    min-height: 0 !important;
   }
   :global(.luna-data-grid-body),
   :global(.luna-file-list),
-  :global(.luna-data-grid-table-container) {
+  :global(.luna-data-grid-table-container),
+  :global(.luna-data-grid-data-container),
+  :global(.luna-data-grid-data-space) {
     height: 100% !important;
+    min-height: 0 !important;
   }
+  /* aya-file-fill-lines: keep list chrome through filler area */
   :global(.luna-data-grid-data-container) {
+    background-color: #ffffff !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      #ffffff 0,
+      #ffffff 33px,
+      #eef0f3 33px,
+      #eef0f3 34px
+    ) !important;
+    background-attachment: local !important;
     tr:nth-child(even),
     tr:nth-child(odd) {
       background: transparent !important;
       background-color: transparent !important;
     }
+  }
+  :global(.luna-data-grid-filler-row),
+  :global(.luna-data-grid-filler-row td) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  :global(table.luna-data-grid-data),
+  :global(.luna-data-grid-data table),
+  :global(.luna-data-grid-data-space > table) {
+    height: 100% !important;
+    min-height: 100% !important;
   }
   :global(.luna-data-grid-row),
   :global(tr.luna-data-grid-node),
@@ -290,5 +316,17 @@
   :global(.luna-split-pane-item) {
     height: 100% !important;
     min-height: 0 !important;
+  }
+}
+
+
+/* round2d file zebra kill — beat luna theme-light even-row */
+:global(.aya-v2) :global(.luna-data-grid-theme-light) :global(.luna-data-grid-data-container) {
+  tr:nth-child(even),
+  tr:nth-child(odd),
+  .luna-data-grid-node:nth-child(even),
+  .luna-data-grid-node:nth-child(odd) {
+    background: transparent !important;
+    background-color: transparent !important;
   }
 }

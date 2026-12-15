@@ -82,8 +82,9 @@ export default observer(function File() {
   }, [])
 
   // aya-file-resize: Luna FileList measures once; refill after panel/layout changes.
+  // aya-file-resize-round2d: also observe container size so filler fills workspace.
   useEffect(() => {
-    const id = window.setTimeout(() => {
+    const runFit = () => {
       window.dispatchEvent(new Event('resize'))
       try {
         const fl = fileListRef.current as { fit?: () => void; update?: () => void } | null
@@ -92,8 +93,24 @@ export default observer(function File() {
       } catch {
         /* ignore */
       }
-    }, 80)
-    return () => window.clearTimeout(id)
+    }
+    const id = window.setTimeout(runFit, 80)
+    const id2 = window.setTimeout(runFit, 320)
+    const el =
+      document.querySelector('[data-testid="file-page"]') ||
+      document.querySelector('.luna-file-list')
+    let ro: ResizeObserver | undefined
+    if (el && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => runFit())
+      ro.observe(el)
+    }
+    window.addEventListener('resize', runFit)
+    return () => {
+      window.clearTimeout(id)
+      window.clearTimeout(id2)
+      window.removeEventListener('resize', runFit)
+      ro?.disconnect()
+    }
   }, [device?.id, path, file.listView, file.showPreview, file.showTransfer])
 
   useEffect(() => {

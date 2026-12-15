@@ -166,21 +166,29 @@ body.custom-titlebar {
     background: transparent !important;
     box-shadow: none !important;
     border: 0 !important;
+    /* only window controls should paint; bar itself is overlay */
   }
   .cet-title,
   .cet-icon,
-  .cet-menubar {
+  .cet-menubar,
+  .cet-menubar-menu-button {
     display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   .cet-drag-region {
-    /* AppShell topbar already provides drag */
     -webkit-app-region: no-drag;
   }
   .cet-window-controls {
     height: var(--aya-topbar-height, 54px) !important;
+    margin-left: auto;
   }
   .cet-control-icon {
     height: var(--aya-topbar-height, 54px) !important;
   }
 }
+
 
