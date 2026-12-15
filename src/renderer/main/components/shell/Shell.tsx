@@ -964,7 +964,7 @@ export default observer(function Shell() {
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       logSession.setExportState({ phase: 'failed', message: '导出失败', error: message })
-      notify(`导出失败: ${message}`, { icon: 'error' })
+      notify('导出失败，详细原因见「导出现场」面板', { icon: 'error' })
     } finally {
       setLogExporting(false)
     }

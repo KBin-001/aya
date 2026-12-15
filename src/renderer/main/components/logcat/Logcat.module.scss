@@ -387,7 +387,9 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  flex: 1 1 auto;
+  /* Keep the chips at their natural width and let the search box shrink first,
+     so at 1280 wide every chip fits. Narrower windows still scroll the chips. */
+  flex: 1 0 auto;
   min-width: 0;
   overflow-x: auto;
   font-size: 12px;
@@ -414,8 +416,8 @@
   }
 }
 .v2LogSearch {
-  flex: 0 1 220px;
-  min-width: 120px;
+  flex: 0 100 220px;
+  min-width: 72px;
 }
 .v2LogActions {
   margin-left: auto;
