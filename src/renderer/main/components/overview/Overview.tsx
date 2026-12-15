@@ -203,7 +203,7 @@ export default observer(function Overview() {
         <section className={Style.hero}>
           <div className={Style.heroLeft}>
             <div className={Style.deviceArt} aria-hidden>
-              <svg viewBox="0 0 88 118" width="112" height="148" fill="none">
+              <svg viewBox="0 0 88 118" className={Style.deviceArtSvg} fill="none" aria-hidden="true">
                 <rect x="5" y="3" width="78" height="112" rx="14" stroke="#667085" strokeWidth="2.4" fill="#F8FAFC" />
                 <rect x="13" y="14" width="62" height="84" rx="5" fill="url(#ayaDeviceGrad)" stroke="#A5B4FC" strokeWidth="1.2" />
                 <rect x="36" y="7" width="16" height="3" rx="1.5" fill="#D0D5DD" />

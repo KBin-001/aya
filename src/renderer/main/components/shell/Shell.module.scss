@@ -1353,10 +1353,18 @@
 }
 
 .dualDebugOn {
-  background: var(--shell-active);
-  color: var(--shell-accent);
-  border-color: #c9dbff;
+  background: #eaf2ff;
+  color: var(--shell-text);
+  border-color: #bfdbfe;
   font-weight: 600;
+}
+
+.splitGlyph {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M4 4h16v16H4z'/%3E%3Cpath d='M4 14h16'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Dual-debug stacks log dock under workspace in .body (column).
@@ -1379,10 +1387,10 @@
 .logDockHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  height: 40px;
-  padding: 0 12px;
+  gap: 12px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--shell-border);
   flex: none;
   background: #fafbfc;
@@ -1449,7 +1457,8 @@
 }
 
 .dockSearch {
-  height: 32px;
+  height: 30px !important;
+  font-size: 13px !important;
   min-width: 160px;
   flex: 1;
   max-width: 360px;

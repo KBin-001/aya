@@ -4,10 +4,7 @@ import className from 'licia/className'
 import contain from 'licia/contain'
 import debounce from 'licia/debounce'
 import LunaSetting, {
-  LunaSettingButton,
-  LunaSettingCheckbox,
   LunaSettingMarkdown,
-  LunaSettingSeparator,
   LunaSettingTitle,
 } from 'luna-setting/react'
 import SettingPath from 'share/renderer/components/SettingPath'
@@ -17,6 +14,7 @@ import store from '../../store'
 import logSession from '../../store/logSession'
 import Style from './SettingsPage.module.scss'
 import AppSelect from './AppSelect'
+import AppSwitch from './AppSwitch'
 import { IConfigImportMode } from 'common/types'
 import { DISPLAY_NAME, DISPLAY_SUBTITLE } from 'common/brand'
 
@@ -103,11 +101,19 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
             <>
               <LunaSettingTitle title="通用" />
               <LunaSettingMarkdown markdown="设备锁定、语言与启动行为。更多终端/日志选项见对应分区。" />
-              <LunaSettingCheckbox
-                keyName="killAdbWhenExit"
-                value={store.settings.killAdbWhenExit}
-                description={t('killAdbWhenExit')}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('killAdbWhenExit')}</div>
+                  <div className={Style.customDesc}>退出应用时结束本机 ADB 服务。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel={t('killAdbWhenExit')}
+                  checked={!!store.settings.killAdbWhenExit}
+                  onChange={(val) => onChange('killAdbWhenExit', val)}
+                />
+              </div>
+              </div>
             </>
           )}
           {section === 'appearance' && (
@@ -120,6 +126,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                     界面配色。跟随系统时与操作系统外观保持一致。
                   </div>
                 </div>
+                <div className={Style.controlSlot}>
                 <AppSelect
                   ariaLabel={t('theme')}
                   value={store.settings.theme}
@@ -131,6 +138,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                   onChange={(val) => onChange('theme', val)}
                 />
               </div>
+              </div>
               <div className={Style.customRow}>
                 <div className={Style.customText}>
                   <div className={Style.customTitle}>{t('language')}</div>
@@ -138,6 +146,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                     界面语言。修改后需要重新加载应用。
                   </div>
                 </div>
+                <div className={Style.controlSlot}>
                 <AppSelect
                   ariaLabel={t('language')}
                   value={store.settings.language}
@@ -150,11 +159,22 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                   onChange={(val) => onChange('language', val)}
                 />
               </div>
-              <LunaSettingCheckbox
-                keyName="useNativeTitlebar"
-                value={store.settings.useNativeTitlebar}
-                description={t('useNativeTitlebar')}
-              />
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('useNativeTitlebar')}</div>
+                  <div className={Style.customDesc}>
+                    使用系统原生窗口标题栏。修改后需要重新加载应用。
+                  </div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel={t('useNativeTitlebar')}
+                  checked={!!store.settings.useNativeTitlebar}
+                  onChange={(val) => onChange('useNativeTitlebar', val)}
+                />
+              </div>
+              </div>
             </>
           )}
           {section === 'adb' && (
@@ -169,38 +189,72 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 }}
                 options={{ properties: ['openFile'] }}
               />
-              <LunaSettingCheckbox
-                keyName="killAdbWhenExit"
-                value={store.settings.killAdbWhenExit}
-                description={t('killAdbWhenExit')}
-              />
-              <LunaSettingButton
-                description={t('restartAya')}
-                onClick={() => main.relaunch()}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('killAdbWhenExit')}</div>
+                  <div className={Style.customDesc}>退出应用时结束本机 ADB 服务。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel={t('killAdbWhenExit')}
+                  checked={!!store.settings.killAdbWhenExit}
+                  onChange={(val) => onChange('killAdbWhenExit', val)}
+                />
+              </div>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('restartAya')}</div>
+                  <div className={Style.customDesc}>重新加载应用以应用路径与语言等改动。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <button
+                  type="button"
+                  className={Style.rowAction}
+                  onClick={() => main.relaunch()}
+                >
+                  {t('restartAya')}
+                </button>
+              </div>
+              </div>
+
             </>
           )}
           {section === 'shell' && (
             <>
               <LunaSettingTitle title="终端" />
-              <LunaSettingCheckbox
-                keyName="shellDualDebug"
-                value={store.shellDualDebug}
-                description="同屏调试：终端底部显示日志面板"
-                onChange={(val) => store.setShellDualDebug(val)}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>同屏调试</div>
+                  <div className={Style.customDesc}>终端底部显示日志面板，便于边敲命令边看日志。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel="同屏调试"
+                  checked={!!store.shellDualDebug}
+                  onChange={(val) => store.setShellDualDebug(val)}
+                />
+              </div>
+              </div>
               <LunaSettingMarkdown markdown="字体、历史与快捷命令在终端页内调整。历史命令只回填，不会自动执行。" />
             </>
           )}
           {section === 'logs' && (
             <>
               <LunaSettingTitle title="日志" />
-              <LunaSettingCheckbox
-                keyName="logFollow"
-                value={logSession.follow}
-                description="日志自动跟随最新一行"
-                onChange={(val) => logSession.setFollow(val)}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>自动跟随</div>
+                  <div className={Style.customDesc}>日志自动滚动到最新一行。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel="自动跟随"
+                  checked={!!logSession.follow}
+                  onChange={(val) => logSession.setFollow(val)}
+                />
+              </div>
+              </div>
               <LunaSettingMarkdown markdown="Logcat 与内核日志共享筛选关键字。现场导出从日志页右侧抽屉发起；打开抽屉时锁定当时目标设备。" />
             </>
           )}
@@ -213,18 +267,32 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'files' && (
             <>
               <LunaSettingTitle title="文件传输" />
-              <LunaSettingCheckbox
-                keyName="fileShowPreview"
-                value={store.file.showPreview}
-                description="选中文件时显示预览"
-                onChange={(val) => store.file.set('showPreview', val)}
-              />
-              <LunaSettingCheckbox
-                keyName="fileListView"
-                value={store.file.listView}
-                description="文件列表使用列表视图"
-                onChange={(val) => store.file.set('listView', val)}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>文件预览</div>
+                  <div className={Style.customDesc}>选中文件时显示预览面板。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel="文件预览"
+                  checked={!!store.file.showPreview}
+                  onChange={(val) => store.file.set('showPreview', val)}
+                />
+              </div>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>列表视图</div>
+                  <div className={Style.customDesc}>文件页默认使用列表视图（行高更易读）。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <AppSwitch
+                  ariaLabel="列表视图"
+                  checked={!!store.file.listView}
+                  onChange={(val) => store.file.set('listView', val)}
+                />
+              </div>
+              </div>
               <LunaSettingMarkdown markdown="文件页左侧提供常用路径；未选中文件时预览栏收起。" />
             </>
           )}
@@ -238,15 +306,45 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'config' && (
             <>
               <LunaSettingTitle title="配置导入导出" />
-              <LunaSettingButton description={t('exportConfig')} onClick={handleExport} />
-              <LunaSettingButton
-                description={t('importConfigMerge')}
-                onClick={() => handleImport('merge')}
-              />
-              <LunaSettingButton
-                description={t('importConfigReplace')}
-                onClick={() => handleImport('replace')}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('exportConfig')}</div>
+                  <div className={Style.customDesc}>导出当前配置到本地文件。</div>
+                </div>
+                <button type="button" className={Style.rowAction} onClick={handleExport}>
+                  导出
+                </button>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('importConfigMerge')}</div>
+                  <div className={Style.customDesc}>与现有配置合并导入。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <button
+                  type="button"
+                  className={Style.rowAction}
+                  onClick={() => handleImport('merge')}
+                >
+                  合并导入
+                </button>
+              </div>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('importConfigReplace')}</div>
+                  <div className={Style.customDesc}>用导入文件替换现有配置。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                <button
+                  type="button"
+                  className={Style.rowAction}
+                  onClick={() => handleImport('replace')}
+                >
+                  替换导入
+                </button>
+              </div>
+              </div>
             </>
           )}
           {section === 'about' && (

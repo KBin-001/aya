@@ -1242,6 +1242,7 @@ export default observer(function Shell() {
             aria-pressed={store.shellDualDebug}
             onClick={() => store.setShellDualDebug(!store.shellDualDebug)}
           >
+            <span className={Style.splitGlyph} aria-hidden="true" />
             {t('dualDebug')}
           </button>
           <button
@@ -1260,6 +1261,7 @@ export default observer(function Shell() {
             aria-haspopup="menu"
             onClick={openToolsMenu}
           >
+            <span className="icon-setting" aria-hidden="true" />
             {t('tools')}
           </button>
         </div>

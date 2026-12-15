@@ -62,48 +62,63 @@ export default function CommandPalette(props: {
       desc: '应用设置',
       run: props.onOpenSettings,
     })
-    if (store.device) {
-      list.push({
-        id: 'screencast',
-        label: t('screencast'),
-        icon: 'monitor',
-        group: '设备操作',
-        desc: '打开投屏窗口',
-        run: () => main.showScreencast(),
-      })
-      list.push({
-        id: 'lock',
-        label: store.deviceLocked ? t('unlockDevice') : t('lockDevice'),
-        icon: store.deviceLocked ? 'unlock' : 'lock',
-        group: '设备操作',
-        desc: '防止误切换目标设备',
-        run: () => store.setDeviceLocked(!store.deviceLocked),
-      })
-      list.push({
-        id: 'devices',
-        label: t('deviceManager'),
-        icon: 'usb',
-        group: '设备操作',
-        desc: '管理已连接设备',
-        run: () => main.showDevices(),
-      })
-      list.push({
-        id: 'open-shell',
-        label: t('openTerminal'),
-        icon: 'terminal',
-        group: '快捷命令',
-        desc: '进入设备 Shell',
-        run: () => store.selectPanel('shell'),
-      })
-      list.push({
-        id: 'open-logcat',
-        label: t('viewLogs'),
-        icon: 'scrollText',
-        group: '快捷命令',
-        desc: '查看 Logcat / 内核日志',
-        run: () => store.selectPanel('logcat'),
-      })
-    }
+    // round2e-palette-groups: always expose device/shortcut groups (existing entries only)
+    list.push({
+      id: 'screencast',
+      label: t('screencast'),
+      icon: 'monitor',
+      group: '设备操作',
+      desc: '打开投屏窗口',
+      run: () => main.showScreencast(),
+    })
+    list.push({
+      id: 'lock',
+      label: store.deviceLocked ? t('unlockDevice') : t('lockDevice'),
+      icon: store.deviceLocked ? 'unlock' : 'lock',
+      group: '设备操作',
+      desc: '防止误切换目标设备',
+      run: () => store.setDeviceLocked(!store.deviceLocked),
+    })
+    list.push({
+      id: 'devices',
+      label: t('deviceManager'),
+      icon: 'usb',
+      group: '设备操作',
+      desc: '管理已连接设备',
+      run: () => main.showDevices(),
+    })
+    list.push({
+      id: 'open-shell',
+      label: t('openTerminal'),
+      icon: 'terminal',
+      group: '快捷命令',
+      desc: '进入设备 Shell',
+      run: () => store.selectPanel('shell'),
+    })
+    list.push({
+      id: 'open-logcat',
+      label: t('viewLogs'),
+      icon: 'scrollText',
+      group: '快捷命令',
+      desc: '查看 Logcat / 内核日志',
+      run: () => store.selectPanel('logcat'),
+    })
+    list.push({
+      id: 'open-files',
+      label: t('file'),
+      icon: 'folder',
+      group: '快捷命令',
+      desc: '浏览设备文件',
+      run: () => store.selectPanel('file'),
+    })
+    list.push({
+      id: 'export-scene',
+      label: t('exportScene'),
+      icon: 'package',
+      group: '调试工具',
+      desc: '打开日志现场导出',
+      run: () => store.selectPanel('logcat'),
+    })
     // Recent / frequent actions (shown even without query)
     list.unshift(
       {
@@ -178,7 +193,7 @@ export default function CommandPalette(props: {
   }, [actions, query])
 
   const grouped = useMemo(() => {
-    const order = ['最近使用', '页面导航', '设备操作', '快捷命令', '调试工具']
+    const order = ['最近使用', '设备操作', '快捷命令', '调试工具', '页面导航']
     const map = new Map<string, PaletteAction[]>()
     for (const a of filtered) {
       const g = a.group || '其他'

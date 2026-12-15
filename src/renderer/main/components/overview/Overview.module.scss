@@ -1,8 +1,10 @@
 .home {
   height: 100%;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--aya-bg-workspace, #fff);
   color: var(--aya-text-primary, #181d25);
+  scrollbar-gutter: auto;
 }
 
 .page {
@@ -22,14 +24,6 @@
     max-width: 960px;
     padding: 18px 20px 28px;
     gap: 16px;
-  }
-}
-
-@media (max-width: 1366px) {
-  .page {
-    max-width: none;
-    padding: 14px 16px 20px;
-    gap: 14px;
   }
 }
 
@@ -104,6 +98,13 @@
   flex: none;
   display: grid;
   place-items: center;
+  overflow: hidden;
+}
+
+.deviceArtSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .deviceArtScreen {
@@ -115,12 +116,6 @@
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
 }
 
-@media (max-width: 1366px) {
-  .deviceArt {
-    width: 88px;
-    height: 118px;
-  }
-}
 
 .deviceTitle {
   margin: 0;
@@ -139,6 +134,23 @@
     padding: 32px 36px 48px;
     gap: 26px;
   }
+  .propLabel { font-size: 14px; }
+  .propValue { font-size: 14.5px; }
+  .propGroupTitle { font-size: 15px; }
+}
+
+/* 2560-class large screens: keep max-width but lift type/spacing to baseline */
+@media (min-width: 2000px) and (max-width: 2199px) {
+  .page {
+    max-width: 1200px;
+    padding: 28px 32px 44px;
+    gap: 24px;
+  }
+  .deviceTitle {
+    font-size: 26px;
+  }
+  .propLabel { font-size: 14px; }
+  .propValue { font-size: 14px; }
 }
 
 .heroMeta {
@@ -472,4 +484,83 @@
   color: var(--aya-text-muted);
   font-size: 12.5px;
   line-height: 1.6;
+}
+
+/* round2e-1366: must follow base .deviceArt so cascade wins */
+@media (max-width: 1366px) {
+  .page {
+    max-width: none;
+    padding: 12px 14px 14px;
+    gap: 12px;
+  }
+  .hero {
+    gap: 16px;
+    padding: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .heroLeft {
+    gap: 14px;
+    align-items: center;
+  }
+  .deviceTitle {
+    font-size: 22px;
+  }
+  .deviceArt {
+    width: 88px !important;
+    height: 118px !important;
+    overflow: hidden;
+    flex: none;
+  }
+  .deviceArtSvg {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .deviceArtScreen {
+    width: 68px;
+    height: 92px;
+  }
+  .actionBar {
+    padding: 10px 0 10px;
+    gap: 2px;
+    position: relative;
+    z-index: 1;
+    margin-top: 4px;
+  }
+  .quickBtn {
+    height: 32px;
+    font-size: 13.5px;
+    padding: 0 12px;
+  }
+  .section,
+  .lastDebug {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .sectionHead h2 {
+    font-size: 15px;
+  }
+  .propGroupTitle {
+    margin-bottom: 4px;
+    font-size: 13.5px;
+  }
+  .prop {
+    min-height: 28px;
+    padding: 4px 8px;
+  }
+  .propLabel,
+  .propValue {
+    font-size: 13.5px;
+  }
+  .propGrid {
+    gap: 6px 10px;
+  }
+  .extraActions {
+    padding-top: 4px;
+    margin-top: 0;
+    gap: 6px;
+  }
+  .home {
+    overflow-y: auto;
+  }
 }

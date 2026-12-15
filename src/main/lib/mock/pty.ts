@@ -38,7 +38,7 @@ export class MockPty extends Emitter {
 
   private prompt() {
     this.out(
-      '\x1b]633;AYA;0;' + this.cwd + '\x07' + this.serial + ':' + this.cwd + ' # '
+      '\x1b]633;AYA;0;' + this.cwd + '\x07\x1b[38;2;37;99;235m' + this.serial + ':' + this.cwd + ' # \x1b[0m'
     )
   }
 

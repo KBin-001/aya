@@ -26,17 +26,12 @@
     height: 100% !important;
     min-height: 0 !important;
   }
-  /* aya-file-fill-lines: keep list chrome through filler area */
+  /* round2e: clean white list surface — no fake lined-paper fill */
+  /* round2e-no-lines */
   :global(.luna-data-grid-data-container) {
-    background-color: #ffffff !important;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      #ffffff 0,
-      #ffffff 33px,
-      #eef0f3 33px,
-      #eef0f3 34px
-    ) !important;
-    background-attachment: local !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 0 !important;
     tr:nth-child(even),
     tr:nth-child(odd) {
       background: transparent !important;
@@ -44,16 +39,20 @@
     }
   }
   :global(.luna-data-grid-filler-row),
-  :global(.luna-data-grid-filler-row td) {
+  :global(.luna-data-grid-filler-row td),
+  :global(tr.luna-data-grid-filler-row),
+  :global(.luna-data-grid-filler-row.luna-data-grid-node) {
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
+    height: auto !important;
   }
-  :global(table.luna-data-grid-data),
-  :global(.luna-data-grid-data table),
-  :global(.luna-data-grid-data-space > table) {
-    height: 100% !important;
-    min-height: 100% !important;
+  :global(.luna-data-grid),
+  :global(.luna-data-grid-data-space) {
+    background: #ffffff !important;
+    border: 0 !important;
   }
   :global(.luna-data-grid-row),
   :global(tr.luna-data-grid-node),
@@ -179,10 +178,12 @@
 }
 
 .v2FileRail {
+  /* round2e rail clean */
   flex: 0 0 200px;
   width: 200px;
   border-right: 1px solid #e5e7eb;
   background: #f7f8fa;
+  background-image: none !important;
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
