@@ -427,6 +427,9 @@ export default observer(function Application() {
         <span className={Style.v2AppMeta}>
           {t('totalPackage', { total: packageInfos.length })}
         </span>
+        <div className={Style.v2AppSceneSlot}>
+          <ScenePanel embedded />
+        </div>
         <div className={Style.v2AppActions}>
           <button
             type="button"
@@ -474,7 +477,6 @@ export default observer(function Application() {
         })}
       >
         <div className={Style.appContainer}>
-          <ScenePanel />
           <div className={Style.appContent}>
             {isLoading && isEmpty(packageInfos) ? (
               <PannelLoading />

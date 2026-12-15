@@ -1,11 +1,5 @@
 import { observer } from 'mobx-react-lite'
 import Style from './Screenshot.module.scss'
-import LunaToolbar, {
-  LunaToolbarButton,
-  LunaToolbarSeparator,
-  LunaToolbarSpace,
-  LunaToolbarText,
-} from 'luna-toolbar/react'
 import dataUrl from 'licia/dataUrl'
 import toBool from 'licia/toBool'
 import fileSize from 'licia/fileSize'
@@ -16,11 +10,9 @@ import loadImg from 'licia/loadImg'
 import className from 'licia/className'
 import LunaImageViewer from 'luna-image-viewer/react'
 import ImageViewer from 'luna-image-viewer'
-import ToolbarIcon from 'share/renderer/components/ToolbarIcon'
 import { useEffect, useRef, useState } from 'react'
 import store from '../../store'
 import { t } from 'common/util'
-import CopyButton from 'share/renderer/components/CopyButton'
 import { copyData } from 'share/renderer/lib/util'
 import dateFormat from 'licia/dateFormat'
 
@@ -78,57 +70,79 @@ export default observer(function Screenshot() {
 
   return (
     <div
-      className={className('panel-with-toolbar', Style.container, Style.v2Screen)}
+      className={className(Style.container, Style.v2Screen)}
       data-testid="screen-page"
     >
-      <LunaToolbar className="panel-toolbar">
-        <ToolbarIcon
-          icon="refresh"
-          title={t('recapture')}
-          onClick={recapture}
+      <div className={Style.v2ScreenChrome}>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
           disabled={!store.device}
-        />
-        <ToolbarIcon
-          icon="save"
-          title={t('save')}
+          onClick={recapture}
+        >
+          {t('recapture')}
+        </button>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
+          disabled={!hasImage}
           onClick={save}
+        >
+          {t('save')}
+        </button>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
           disabled={!hasImage}
-        />
-        <LunaToolbarButton onClick={() => {}} disabled={!hasImage}>
-          <CopyButton className="toolbar-icon" onClick={copy} />
-        </LunaToolbarButton>
-        <LunaToolbarSeparator />
-        <ToolbarIcon
-          icon="rotate-left"
-          title={t('rotateLeft')}
+          onClick={copy}
+        >
+          复制图像
+        </button>
+        <span className={Style.v2ScreenToolSep} aria-hidden />
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
+          disabled={!hasImage}
           onClick={() => imageViewerRef.current?.rotate(-90)}
+          title={t('rotateLeft')}
+        >
+          左转
+        </button>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
           disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="rotate-right"
-          title={t('rotateRight')}
           onClick={() => imageViewerRef.current?.rotate(90)}
+          title={t('rotateRight')}
+        >
+          右转
+        </button>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
           disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="zoom-in"
-          title={t('zoomIn')}
           onClick={() => imageViewerRef.current?.zoom(0.1)}
+          title={t('zoomIn')}
+        >
+          放大
+        </button>
+        <button
+          type="button"
+          className={Style.v2ScreenToolBtn}
           disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="zoom-out"
-          title={t('zoomOut')}
           onClick={() => imageViewerRef.current?.zoom(-0.1)}
-          disabled={!hasImage}
-        />
-        <LunaToolbarSpace />
-        {hasImage && (
-          <LunaToolbarText
-            text={image!.width + ' x ' + image!.height + '  ' + fileSize(image!.size)}
-          />
-        )}
-      </LunaToolbar>
+          title={t('zoomOut')}
+        >
+          缩小
+        </button>
+        <div className={Style.v2ScreenToolMeta}>
+          {hasImage
+            ? image!.width + ' × ' + image!.height + '  ' + fileSize(image!.size)
+            : store.device
+              ? '尚未截取'
+              : t('deviceNotConnected')}
+        </div>
+      </div>
       <div className={Style.v2ScreenLayout}>
         <div className={className('panel-body', Style.v2ScreenStage)}>
           {hasImage ? (
@@ -163,45 +177,19 @@ export default observer(function Screenshot() {
           )}
         </div>
         {hasImage && (
-        <aside className={Style.v2ScreenSide}>
-          <h3 className={Style.v2ScreenSideTitle}>截图信息</h3>
-          <dl className={Style.v2ScreenMeta}>
-            <dt>状态</dt>
-            <dd>{hasImage ? '已截取' : '未截取'}</dd>
-            <dt>分辨率</dt>
-            <dd>{hasImage ? image!.width + ' x ' + image!.height : '—'}</dd>
-            <dt>大小</dt>
-            <dd>{hasImage ? fileSize(image!.size) : '—'}</dd>
-            <dt>设备</dt>
-            <dd>{store.device ? store.device.name : t('deviceNotConnected')}</dd>
-          </dl>
-          <div className={Style.v2ScreenActions}>
-            <button
-              type="button"
-              className={Style.v2ScreenAction}
-              disabled={!store.device}
-              onClick={recapture}
-            >
-              {t('recapture')}
-            </button>
-            <button
-              type="button"
-              className={Style.v2ScreenAction}
-              disabled={!hasImage}
-              onClick={save}
-            >
-              {t('save')}
-            </button>
-            <button
-              type="button"
-              className={Style.v2ScreenAction}
-              disabled={!hasImage}
-              onClick={copy}
-            >
-              复制图像
-            </button>
-          </div>
-        </aside>
+          <aside className={Style.v2ScreenSide}>
+            <h3 className={Style.v2ScreenSideTitle}>截图信息</h3>
+            <dl className={Style.v2ScreenMeta}>
+              <dt>状态</dt>
+              <dd>已截取</dd>
+              <dt>分辨率</dt>
+              <dd>{image!.width + ' × ' + image!.height}</dd>
+              <dt>大小</dt>
+              <dd>{fileSize(image!.size)}</dd>
+              <dt>设备</dt>
+              <dd>{store.device ? store.device.name : t('deviceNotConnected')}</dd>
+            </dl>
+          </aside>
         )}
       </div>
     </div>

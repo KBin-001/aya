@@ -277,12 +277,12 @@
 .card,
 .metric,
 .core {
-  /* round2g-card */
+  /* round2h-card */
   min-width: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgba(24, 29, 37, 0.04);
+  background: var(--raised);
+  box-shadow: none;
 }
 
 .card {
@@ -882,7 +882,9 @@
 .overviewLinks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
   margin-top: 4px;
 }
 
@@ -890,18 +892,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: #fff;
-  color: #181d25;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  strong { font-size: 13px; font-weight: 650; }
-  span { color: #667085; font-size: 12px; font-variant-numeric: tabular-nums; }
-  &:hover { background: #f7f8fa; border-color: #d0d5dd; }
+  box-shadow: none;
+  & + & {
+    border-left: 1px solid var(--border);
+    padding-left: 16px;
+  }
+  strong {
+    font-size: 14px;
+    font-weight: 650;
+  }
+  span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  &:hover {
+    color: var(--blue);
+  }
 }
 
 .v2PerfDense {
@@ -911,10 +926,10 @@
   }
   .metric {
     padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    border: 0;
     box-shadow: none;
-    background: #fff;
+    background: #f5f6f8;
     min-height: 0;
   }
   .pair {
@@ -925,3 +940,27 @@
   }
 }
 
+
+/* round2h-empty */
+.card :global(.empty),
+.emptyState,
+.chartEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  max-height: 96px;
+  margin: 8px 0 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.summaryRow,
+.jumpRow {
+  border-top: 1px solid var(--border);
+  background: transparent;
+}

@@ -1,19 +1,12 @@
+import className from 'licia/className'
 import { observer } from 'mobx-react-lite'
 import Style from './Webview.module.scss'
-import LunaToolbar, {
-  LunaToolbarCheckbox,
-  LunaToolbarInput,
-  LunaToolbarSeparator,
-  LunaToolbarSpace,
-  LunaToolbarText,
-} from 'luna-toolbar/react'
 import { useEffect, useRef, useState } from 'react'
 import { t } from 'common/util'
 import toEl from 'licia/toEl'
 import LunaDataGrid from 'luna-data-grid/react'
 import map from 'licia/map'
 import store from '../../store'
-import ToolbarIcon from 'share/renderer/components/ToolbarIcon'
 import DataGrid from 'luna-data-grid'
 import { useWindowResize } from 'share/renderer/lib/hooks'
 import { IWebview } from 'common/types'
@@ -85,48 +78,52 @@ export default observer(function Webview() {
   useWindowResize(() => dataGridRef.current?.fit())
 
   return (
-    <div className="panel-with-toolbar">
-      <LunaToolbar className="panel-toolbar">
-        <LunaToolbarInput
-          keyName="filter"
+    <div className={className("panel-with-toolbar", Style.v2Web)} data-testid="webview-page">
+      <div className={Style.v2WebChrome}>
+        <input
+          className={Style.v2WebSearch}
           value={filter}
           placeholder={t('filter')}
-          onChange={(val) => setFilter(val)}
+          onChange={(e) => setFilter(e.target.value)}
+          aria-label={t('filter')}
         />
-        <LunaToolbarText text={topPackage ? topPackage.label : ''} />
-        <LunaToolbarSpace />
-        <LunaToolbarCheckbox
-          keyName="useLocalInspector"
-          value={store.webview.useLocalInspector}
-          label={t('useLocalInspector')}
-          onChange={(val) => {
-            store.webview.set('useLocalInspector', val)
-          }}
-        />
-        <ToolbarIcon
-          disabled={selected === null}
-          icon="debug"
-          title={t('inspect')}
-          onClick={() => {
-            let url = selected!.devtoolsFrontendUrl
-            if (store.webview.useLocalInspector) {
-              url = 'devtools://devtools/bundled/inspector.html'
-              url += `?ws=${selected!.webSocketDebuggerUrl.replace(
-                'ws://',
-                ''
-              )}`
-            }
-            main.openWindow(url, 'devtools')
-          }}
-        />
-        <LunaToolbarSeparator />
-        <ToolbarIcon
-          disabled={selected === null}
-          icon="browser"
-          title={t('openWithBrowser')}
-          onClick={() => main.openExternal(selected!.url)}
-        />
-      </LunaToolbar>
+        <span className={Style.v2WebMeta}>{topPackage ? topPackage.label : ''}</span>
+        <label className={Style.v2WebCheck}>
+          <input
+            type="checkbox"
+            checked={!!store.webview.useLocalInspector}
+            onChange={(e) => store.webview.set('useLocalInspector', e.target.checked)}
+          />
+          <span>{t('useLocalInspector')}</span>
+        </label>
+        <div className={Style.v2WebActions}>
+          <button
+            type="button"
+            className={Style.v2WebBtn}
+            disabled={selected === null}
+            title={t('inspect')}
+            onClick={() => {
+              let url = selected!.devtoolsFrontendUrl
+              if (store.webview.useLocalInspector) {
+                url = 'devtools://devtools/bundled/inspector.html'
+                url += `?ws=${selected!.webSocketDebuggerUrl.replace('ws://', '')}`
+              }
+              main.openWindow(url, 'devtools')
+            }}
+          >
+            {t('inspect')}
+          </button>
+          <button
+            type="button"
+            className={Style.v2WebBtn}
+            disabled={selected === null}
+            title={t('openWithBrowser')}
+            onClick={() => main.openExternal(selected!.url)}
+          >
+            {t('openWithBrowser')}
+          </button>
+        </div>
+      </div>
       <LunaDataGrid
         onSelect={async (node) => setSelected(node.data as any)}
         onDeselect={() => setSelected(null)}

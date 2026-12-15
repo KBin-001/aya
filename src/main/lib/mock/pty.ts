@@ -9,6 +9,7 @@ export class MockPty extends Emitter {
   private buffer = ''
   private cwd = '/'
   private killed = false
+  private bannerSent = false
   private unsubscribe: () => void
 
   constructor(private world: MockWorld, private serial: string) {
@@ -23,11 +24,13 @@ export class MockPty extends Emitter {
 
   init() {
     setTimeout(() => {
-      this.out(
-        '\x1b[33m[MOCK] 模拟设备 shell · ' +
-          this.serial +
-          ' · 所有输出均为模拟数据，不来自真实设备\x1b[0m\r\n'
-      )
+      if (!this.bannerSent && !this.killed) {
+        this.bannerSent = true
+        // One short line — avoid wrap looking like a duplicated tip
+        this.out(
+          '\x1b[33m[MOCK] 模拟 shell · ' + this.serial + '（非真实设备）\x1b[0m\r\n'
+        )
+      }
       this.prompt()
     }, 80)
   }

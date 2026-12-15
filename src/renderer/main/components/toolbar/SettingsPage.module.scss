@@ -276,9 +276,9 @@
 .page input.pathInput,
 .pathInput {
   box-sizing: border-box;
-  width: 320px !important;
-  min-width: 240px !important;
-  max-width: min(420px, 46vw);
+  width: 420px !important;
+  min-width: 420px !important;
+  max-width: min(520px, 52vw);
   flex: 0 0 auto !important;
   flex-shrink: 0 !important;
   height: 34px;

@@ -44,7 +44,7 @@ export default function AppSelect(props: {
         onClick={() => setOpen((v) => !v)}
       >
         <span className={Style.value}>{current?.label}</span>
-        <span className={Style.caret} aria-hidden />
+        <span className={Style.caret} aria-hidden="true" />
       </button>
       {open && (
         <ul className={Style.menu} role="listbox">

@@ -198,21 +198,23 @@
   border-color: #e5e7eb;
 }
 .v2App :global(.luna-icon-list-item img) {
-  width: 56px !important;
-  height: 56px !important;
-  border-radius: 14px;
-  background: #f7f8fa;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 16px;
+  background: #eef2f7;
   box-shadow: 0 1px 2px rgba(24, 29, 37, 0.08);
   object-fit: cover;
+  padding: 8px;
+  box-sizing: border-box;
 }
 .v2App :global(.luna-icon-list-item .name),
 .v2App :global(.luna-icon-list .name) {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   color: #181d25;
   line-height: 1.35;
-  max-width: 96px;
+  max-width: 120px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -257,4 +259,12 @@
 }
 .v2App :global(.luna-data-grid-filler-row) {
   display: none !important;
+}
+
+.v2AppSceneSlot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  overflow: auto;
 }

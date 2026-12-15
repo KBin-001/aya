@@ -190,8 +190,8 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                     className={Style.pathInput}
                     /* round2g-path-inline */
                     style={{
-                      width: 320,
-                      minWidth: 240,
+                      width: 420,
+                      minWidth: 320,
                       height: 34,
                       boxSizing: 'border-box',
                       padding: '0 12px',
@@ -202,7 +202,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                       fontSize: 13.5,
                     }}
                     value={store.settings.adbPath || ''}
-                    placeholder="例如 /usr/bin/adb 或 C:\\platform-tools\\adb.exe"
+                    placeholder="/usr/bin/adb 或 adb.exe 路径"
                     spellCheck={false}
                     aria-label={t('adbPath')}
                     onChange={(e) => {

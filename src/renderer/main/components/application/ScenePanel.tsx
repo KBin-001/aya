@@ -9,7 +9,7 @@ import NewSceneModal from './NewSceneModal'
 import contextMenu from 'share/renderer/lib/contextMenu'
 import className from 'licia/className'
 
-export default observer(function ScenePanel() {
+export default observer(function ScenePanel(props: { embedded?: boolean } = {}) {
   const [scenes, setScenes] = useState<IScene[]>([])
   const [running, setRunning] = useState(false)
   const [runningScene, setRunningScene] = useState<IScene | null>(null)
@@ -97,9 +97,9 @@ export default observer(function ScenePanel() {
   const stepIcon = (type: string) => stepIcons[type] || '●'
 
   return (
-    <div className={Style.container}>
+    <div className={className(Style.container, { [Style.embedded]: !!props.embedded })}>
       <div className={Style.header}>
-        <span className={Style.title}>{t('quickScenes')}</span>
+        {!props.embedded && <span className={Style.title}>{t('quickScenes')}</span>}
         <div className={Style.scenes}>
           {scenes.map((scene) => (
             <button

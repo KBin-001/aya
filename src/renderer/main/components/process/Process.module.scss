@@ -53,3 +53,73 @@
 .v2Process {
   background: #fff;
 }
+
+.v2ProcessChrome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  flex: none;
+}
+.v2ProcessSearch {
+  height: 34px;
+  width: min(280px, 32vw);
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  outline: none;
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+}
+.v2ProcessCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #344054;
+  cursor: pointer;
+  user-select: none;
+  input {
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
+  }
+}
+.v2ProcessMeta {
+  font-size: 13px;
+  color: #667085;
+}
+.v2ProcessActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.v2ProcessBtn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  cursor: pointer;
+  &:hover { background: #f5f6f8; border-color: #d0d5dd; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+.v2Process :global(.luna-data-grid) {
+  border: none !important;
+  background: #fff;
+}
+.v2Process :global(.luna-data-grid-header) {
+  background: #f7f8fa !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}

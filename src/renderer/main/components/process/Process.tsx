@@ -4,14 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import store from '../../store'
 import LunaDataGrid from 'luna-data-grid/react'
 import Style from './Process.module.scss'
-import LunaToolbar, {
-  LunaToolbarCheckbox,
-  LunaToolbarInput,
-  LunaToolbarSeparator,
-  LunaToolbarSpace,
-  LunaToolbarText,
-} from 'luna-toolbar/react'
-import ToolbarIcon from 'share/renderer/components/ToolbarIcon'
 import fileSize from 'licia/fileSize'
 import has from 'licia/has'
 import isEmpty from 'licia/isEmpty'
@@ -144,34 +136,49 @@ export default observer(function Process() {
         <h2>{t('process')}</h2>
         <span>{device ? device.name || device.id : '未连接设备'}</span>
       </div>
-      <LunaToolbar className="panel-toolbar">
-        <LunaToolbarInput
-          keyName="filter"
+      <div className={Style.v2ProcessChrome}>
+        <input
+          className={Style.v2ProcessSearch}
           value={filter}
           placeholder={t('filter')}
-          onChange={(val) => setFilter(val)}
+          onChange={(e) => setFilter(e.target.value)}
+          aria-label={t('filter')}
         />
-        <LunaToolbarCheckbox
-          keyName="onlyPackage"
-          value={store.process.onlyPackage}
-          label={t('onlyPackage')}
-          onChange={(val) => {
-            store.process.set('onlyPackage', val)
-            getProcesses()
-          }}
-        />
-        <LunaToolbarSeparator />
-        <LunaToolbarText
-          text={t('totalProcess', { total: processes.length })}
-        />
-        <LunaToolbarSpace />
-        <ToolbarIcon
-          disabled={selected === null || !has(selected, 'packageName')}
-          icon="delete"
-          title={t('stop')}
-          onClick={stop}
-        />
-      </LunaToolbar>
+        <label className={Style.v2ProcessCheck}>
+          <input
+            type="checkbox"
+            checked={!!store.process.onlyPackage}
+            onChange={(e) => {
+              store.process.set('onlyPackage', e.target.checked)
+              getProcesses()
+            }}
+          />
+          <span>{t('onlyPackage')}</span>
+        </label>
+        <span className={Style.v2ProcessMeta}>
+          {t('totalProcess', { total: processes.length })}
+        </span>
+        <div className={Style.v2ProcessActions}>
+          <button
+            type="button"
+            className={Style.v2ProcessBtn}
+            disabled={selected === null || !has(selected, 'packageName')}
+            onClick={stop}
+            title={t('stop')}
+          >
+            {t('stop')}
+          </button>
+          <button
+            type="button"
+            className={Style.v2ProcessBtn}
+            disabled={!device}
+            onClick={() => getProcesses()}
+            title={t('refresh')}
+          >
+            {t('refresh')}
+          </button>
+        </div>
+      </div>
       <LunaDataGrid
         onSelect={(node) => setSelected(node.data)}
         onDeselect={() => setSelected(null)}

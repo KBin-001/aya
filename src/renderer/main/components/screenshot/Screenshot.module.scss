@@ -132,3 +132,43 @@
   opacity: 0;
   pointer-events: none;
 }
+
+.v2ScreenChrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  flex: none;
+}
+
+.v2ScreenToolBtn {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover { background: #f5f6f8; border-color: #d0d5dd; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.v2ScreenToolSep {
+  width: 1px;
+  height: 20px;
+  background: #e5e7eb;
+  margin: 0 4px;
+  flex: none;
+}
+
+.v2ScreenToolMeta {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: #667085;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

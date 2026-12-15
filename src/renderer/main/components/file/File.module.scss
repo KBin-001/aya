@@ -331,3 +331,24 @@
     background-color: transparent !important;
   }
 }
+
+/* round2h-fill */
+.fileListFill {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+.v2FileMain .fileList,
+.fileListFill .fileList {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100% !important;
+}
+.v2File :global(.luna-data-grid-filler-row) {
+  /* occupy leftover height as plain white, no lines */
+  background: #ffffff !important;
+  box-shadow: none !important;
+}

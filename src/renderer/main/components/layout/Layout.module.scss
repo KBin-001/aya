@@ -1,3 +1,28 @@
 .body {
   overflow: hidden;
 }
+
+/* round2h-layout */
+:global(.panel-with-toolbar) {
+  background: #fff;
+  color: #181d25;
+}
+:global(.panel-toolbar) {
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 8px 12px !important;
+  background: #f7f8fa !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  align-items: center;
+}
+:global(.panel-toolbar .luna-toolbar-item-button button),
+:global(.panel-toolbar .toolbar-icon) {
+  height: 34px !important;
+  min-width: 34px;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+}
+:global(.panel-body) {
+  background: #fff;
+}
