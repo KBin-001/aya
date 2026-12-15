@@ -77,6 +77,7 @@ export default observer(function ShellLogDock() {
   // Only subscribe to the high-churn entries observable while the terminal is
   // visible, so hidden docks do not re-render on every log flush.
   const entries = panelActive ? logSession.entries : cachedEntriesRef.current
+  const entriesVersion = panelActive ? logSession.entriesVersion : 0
   if (panelActive) {
     cachedEntriesRef.current = entries
   }
@@ -109,7 +110,7 @@ export default observer(function ShellLogDock() {
         }
         logcatIdRef.current = id
         logSession.logcatId = id
-        if (store.panel !== 'shell' || logSession.paused) {
+        if (logSession.paused) {
           await main.pauseLogcat(id)
         }
       } catch (err) {
@@ -137,17 +138,6 @@ export default observer(function ShellLogDock() {
     return off
   }, [])
 
-  // Pause capture while the shell panel is hidden (same idea as Logcat page).
-  useEffect(() => {
-    const id = logcatIdRef.current || logSession.logcatId
-    if (!id || logSession.paused) return
-    if (panelActive) {
-      main.resumeLogcat(id).catch(() => undefined)
-    } else {
-      main.pauseLogcat(id).catch(() => undefined)
-    }
-  }, [panelActive, logSession.paused, logSession.logcatId])
-
   useEffect(() => {
     const el = listRef.current
     if (!el) return
@@ -162,7 +152,7 @@ export default observer(function ShellLogDock() {
   useEffect(() => {
     if (!panelActive || !logSession.follow || !listRef.current) return
     listRef.current.scrollTop = listRef.current.scrollHeight
-  }, [entries.length, logSession.follow, panelActive])
+  }, [entries.length, entriesVersion, logSession.follow, panelActive])
 
   useEffect(() => {
     function onMove(e: MouseEvent) {
@@ -196,7 +186,7 @@ export default observer(function ShellLogDock() {
     })
     cachedVisibleRef.current = next
     return next
-  }, [panelActive, entries, logSession.keyword, logSession.priority])
+  }, [panelActive, entries, entriesVersion, logSession.keyword, logSession.priority])
 
   const start = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN)
   const end = Math.min(
@@ -343,7 +333,7 @@ export default observer(function ShellLogDock() {
                     <span className={Style.logSrc} title={src}>
                       {src}
                     </span>
-                    <span className={Style.logMsg}>
+                    <span className={Style.logMsg} title={String(e.message || '')}>
                       {highlight(String(e.message || ''), logSession.keyword)}
                     </span>
                   </div>

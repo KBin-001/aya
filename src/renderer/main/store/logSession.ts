@@ -52,6 +52,8 @@ class LogSessionStore {
   paused = false
   follow = true
   entries: LogEntryLike[] = []
+  /** Increments when `entries` is republished, including when the array reference stays the same. */
+  entriesVersion = 0
   logcatId: string | null = null
   /** Device id locked into the export drawer when it opens. */
   exportLockedDeviceId: string | null = null
@@ -74,6 +76,7 @@ class LogSessionStore {
       paused: observable,
       follow: observable,
       entries: observable.shallow,
+      entriesVersion: observable,
       logcatId: observable,
       exportLockedDeviceId: observable,
       exportDrawerOpen: observable,
@@ -125,6 +128,7 @@ class LogSessionStore {
     this.pending = []
     this.buffer = []
     this.entries = []
+    this.entriesVersion++
   }
 
   /**
@@ -164,13 +168,11 @@ class LogSessionStore {
         buf.push(pending[i])
       }
       if (buf.length > MAX_ENTRIES) {
-        // One trim per frame instead of per IPC batch.
-        this.buffer = buf.slice(buf.length - MAX_ENTRIES)
-        this.entries = this.buffer
-      } else {
-        // New reference so observable.shallow subscribers notice the growth.
-        this.entries = buf.slice()
+        // Drop the oldest rows in place. One trim per frame, no full-table copy.
+        buf.splice(0, buf.length - MAX_ENTRIES)
       }
+      this.entries = buf
+      this.entriesVersion++
     })
   }
 

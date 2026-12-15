@@ -25,12 +25,13 @@ export default observer(function Screencast() {
     setIsLoading(true)
     setError(null)
 
+    let timer: ReturnType<typeof setTimeout> | undefined
     async function start() {
       try {
         const video = await Promise.race([
           client.getVideo(),
           new Promise<never>((_, reject) => {
-            setTimeout(() => reject(new Error('timeout')), START_TIMEOUT_MS)
+            timer = setTimeout(() => reject(new Error('timeout')), START_TIMEOUT_MS)
           }),
         ])
         if (cancelled) return
@@ -47,6 +48,8 @@ export default observer(function Screencast() {
         setIsLoading(false)
         const timedOut = err instanceof Error && err.message === 'timeout'
         setError(timedOut ? t('screencastTimeout') : t('screencastFailed'))
+      } finally {
+        if (timer) clearTimeout(timer)
       }
     }
     start()
