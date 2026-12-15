@@ -1538,3 +1538,74 @@
   &:hover { filter: brightness(1.05); }
 }
 
+.drawerCats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px 4px;
+  flex: none;
+}
+.catChip {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--shell-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--shell-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+.catChipActive {
+  background: var(--shell-active);
+  border-color: #bfdbfe;
+  color: var(--shell-accent);
+  font-weight: 600;
+}
+.drawerItemTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--shell-text);
+}
+.drawerItemCmd {
+  font-size: 11px;
+  color: var(--shell-muted);
+  font-family: theme.$font-family-code;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drawerDraft {
+  width: 100%;
+  min-height: 52px;
+  resize: vertical;
+  padding: 8px 10px;
+  border: 1px solid var(--shell-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--shell-text);
+  font-size: 12px;
+  font-family: theme.$font-family-code;
+  box-sizing: border-box;
+}
+.drawerActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.drawerSecBtn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--shell-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--shell-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+.drawerComposer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px 12px 12px;
+}
+

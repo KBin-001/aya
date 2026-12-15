@@ -281,3 +281,34 @@
   .layout { grid-template-columns: 1fr; }
   .deviceRail { border-right: 0; border-bottom: 1px solid var(--aya-border); }
 }
+
+.emptyPro {
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 0 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.emptyHero {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 8px 4px 4px;
+  h1 { margin: 0 0 8px; font-size: 24px; }
+}
+.emptyLead {
+  margin: 0 0 14px;
+  color: var(--aya-text-secondary, #667085);
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 560px;
+}
+.emptyActions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.emptyHints {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--aya-text-muted, #8a94a3);
+  font-size: 13px;
+  line-height: 1.6;
+}

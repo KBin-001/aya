@@ -145,6 +145,18 @@ export default observer(function LogSceneExportDrawer() {
         <p className={Style.exportStatus}>无真实设备时仅预览导出面板，不会写入假设备数据。</p>
       )}
       {status && <p className={Style.exportStatus}>{status}</p>}
+      <div className={Style.exportMetaBox}>
+        <div>进度：空闲（连接设备并开始导出后显示真实进度）</div>
+        <div>失败原因：—</div>
+        <div className={Style.exportMetaActions}>
+          <button type="button" className={Style.exportSecBtn} disabled>
+            重试
+          </button>
+          <button type="button" className={Style.exportSecBtn} disabled={!outputDir}>
+            打开目录
+          </button>
+        </div>
+      </div>
 
 
       <button

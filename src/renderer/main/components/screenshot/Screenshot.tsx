@@ -141,6 +141,7 @@ export default observer(function Screenshot() {
             </div>
           )}
         </div>
+        {hasImage && (
         <aside className={Style.v2ScreenSide}>
           <h3 className={Style.v2ScreenSideTitle}>截图信息</h3>
           <dl className={Style.v2ScreenMeta}>
@@ -180,6 +181,7 @@ export default observer(function Screenshot() {
             </button>
           </div>
         </aside>
+        )}
       </div>
     </div>
   )

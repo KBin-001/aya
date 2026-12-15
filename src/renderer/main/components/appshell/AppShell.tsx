@@ -7,7 +7,7 @@ import TopBar from './TopBar'
 import StatusBar from './StatusBar'
 import CommandPalette from './CommandPalette'
 import store from '../../store'
-import SettingsModal from '../toolbar/SettingsModal'
+import SettingsPage from '../toolbar/SettingsPage'
 
 export default observer(function AppShell(props: PropsWithChildren) {
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -50,7 +50,7 @@ export default observer(function AppShell(props: PropsWithChildren) {
           setSettingsOpen(true)
         }}
       />
-      <SettingsModal visible={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      {settingsOpen && <SettingsPage onClose={() => setSettingsOpen(false)} />}
     </div>
   )
 })

@@ -139,7 +139,7 @@ export default observer(function Process() {
   }
 
   return (
-    <div className={className('panel-with-toolbar', Style.v2Tools)} data-testid="process-page">
+    <div className={className('panel-with-toolbar', Style.v2Tools, Style.v2Process)} data-testid="process-page">
       <LunaToolbar className="panel-toolbar">
         <LunaToolbarInput
           keyName="filter"

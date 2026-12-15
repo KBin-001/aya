@@ -661,7 +661,7 @@ export default observer(function File() {
             <LunaSplitPaneItem
               minSize={180}
               weight={file.weights[1]}
-              visible={file.showPreview}
+              visible={file.showPreview && !!selected}
             >
               <FilePreview
                 file={file.showPreview ? selected : undefined}

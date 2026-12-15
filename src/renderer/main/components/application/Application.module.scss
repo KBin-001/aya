@@ -64,3 +64,9 @@
   background: #ffffff;
   :global(.panel-toolbar) { background: #f7f8fa; border-bottom: 1px solid #e5e7eb; }
 }
+.v2App {
+  background: #ffffff;
+  color: #181d25;
+  :global(.panel-toolbar) { background: #f7f8fa; border-bottom: 1px solid #e5e7eb; }
+  :global(.panel-body) { background: #ffffff; }
+}

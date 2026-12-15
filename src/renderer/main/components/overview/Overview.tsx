@@ -117,12 +117,67 @@ export default observer(function Overview() {
   if (!device) {
     return (
       <div className={className('panel-body', Style.home)} data-testid="device-home">
-        <div className={Style.empty}>
-          <h1>{t('deviceHome')}</h1>
-          <p>{t('deviceNotConnected')}</p>
-          <button type="button" className={Style.primaryBtn} onClick={() => main.showDevices()}>
-            {t('deviceManager')}
-          </button>
+        <div className={Style.emptyPro}>
+          <div className={Style.emptyHero}>
+            <div className={Style.deviceArt} aria-hidden>
+              <div className={Style.deviceArtScreen} />
+            </div>
+            <div>
+              <h1>{t('deviceHome')}</h1>
+              <p className={Style.emptyLead}>
+                尚未连接调试设备。用 USB 或无线 ADB 连接后，这里会显示设备信息、快捷操作与上次调试现场。
+              </p>
+              <div className={Style.emptyActions}>
+                <button type="button" className={Style.primaryBtn} onClick={() => main.showDevices()}>
+                  {t('deviceManager')}
+                </button>
+                <button
+                  type="button"
+                  className={Style.ghostBtn}
+                  onClick={() => store.selectPanel('shell')}
+                >
+                  打开终端（待连接）
+                </button>
+              </div>
+              <ul className={Style.emptyHints}>
+                <li>确认设备已开启 USB 调试，并授权本机。</li>
+                <li>无线调试需先在设备管理器中配对 IP:端口。</li>
+                <li>锁定设备可防止多设备时误切换目标。</li>
+              </ul>
+            </div>
+          </div>
+          <section className={Style.card}>
+            <div className={Style.cardHead}>
+              <h2>快捷操作</h2>
+              <span className={Style.muted}>连接设备后可用</span>
+            </div>
+            <div className={Style.quickRow} style={{ justifyContent: 'flex-start' }}>
+              <button type="button" className={Style.quickBtn} disabled>
+                打开终端
+              </button>
+              <button type="button" className={Style.quickBtn} disabled>
+                查看日志
+              </button>
+              <button type="button" className={Style.quickBtn} disabled>
+                拉取文件
+              </button>
+              <button type="button" className={Style.quickBtn} disabled>
+                截屏
+              </button>
+              <button type="button" className={Style.quickBtn} disabled>
+                导出现场
+              </button>
+            </div>
+          </section>
+          <section className={Style.card}>
+            <div className={Style.cardHead}>
+              <h2>{t('lastDebug')}</h2>
+              <span className={Style.muted}>无设备时不显示历史</span>
+            </div>
+            <p className={Style.muted} style={{ margin: 0 }}>
+              不会填充虚假命令或日志筛选。连接真实设备后，这里会恢复该设备的上次调试摘要。
+            </p>
+          </section>
         </div>
       </div>
     )

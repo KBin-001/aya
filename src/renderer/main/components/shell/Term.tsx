@@ -593,10 +593,10 @@ function getTheme(dark = false): ITheme {
   }
 
   return {
-    background: '#fbf7f4',
+    background: '#ffffff',
     foreground: '#1c1b1a',
     cursor: '#3a6494',
-    cursorAccent: '#fbf7f4',
+    cursorAccent: '#ffffff',
     selectionForeground: '#1c1b1a',
     selectionBackground: '#d7e2f1',
   }

@@ -407,6 +407,42 @@ export default observer(function Shell() {
     requestAnimationFrame(() => selectedShell?.terminal?.focus())
   }
 
+  function fillShellCommand(command: string) {
+    if (!selectedShell?.setInput) {
+      notify(t('deviceNotConnected'), { icon: 'error' })
+      return
+    }
+    selectedShell.setInput(command)
+  }
+
+  function runShellCommand(command: string) {
+    if (!selectedShell?.sessionId || !selectedShell.setInput) {
+      notify(t('deviceNotConnected'), { icon: 'error' })
+      return
+    }
+    const trimmed = command.trim()
+    if (!trimmed) return
+    selectedShell.setInput(trimmed)
+    main.writeShell(selectedShell.sessionId, '\r')
+  }
+
+  function copyShellCommand(command: string) {
+    void preload.writeClipboardText(command).then((ok: boolean) => {
+      notify(t(ok ? 'shellHistory.copied' : 'shellHistory.copyFailed'), {
+        icon: ok ? 'success' : 'error',
+      })
+    })
+  }
+
+  function toggleFavoriteCommand(command: string) {
+    const cmd = command.trim()
+    if (!cmd) return
+    setFavorites((items) =>
+      items.includes(cmd) ? items.filter((x) => x !== cmd) : [cmd, ...items].slice(0, 50)
+    )
+  }
+
+
   function selectPaletteCommand(command: string) {
     if (!selectedShell?.sessionId || !selectedShell.setInput) {
       notify(t('deviceNotConnected'), { icon: 'error' })
@@ -1209,7 +1245,13 @@ export default observer(function Shell() {
             <CommandDrawer
               id={COMMAND_DRAWER_ID}
               searchRef={drawerSearchRef}
+              history={history}
+              favorites={favorites}
               onClose={closeDrawer}
+              onFill={fillShellCommand}
+              onRun={runShellCommand}
+              onCopy={copyShellCommand}
+              onToggleFavorite={toggleFavoriteCommand}
             />
           )}
         </div>

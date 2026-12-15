@@ -9,7 +9,8 @@ import { NavIcon } from './NavIcon'
 import { deviceLabel, serialTail } from './nav'
 import type { IDevice } from 'common/types'
 
-function transportLabel(device: IDevice): string {
+function transportLabel(device: IDevice | null): string {
+  if (!device) return '—'
   if (device.type === 'emulator') return t('shellChrome.emulator')
   if (device.id.includes(':') || device.id.includes('.')) return t('shellChrome.wifi')
   return t('shellChrome.usb')
@@ -20,6 +21,9 @@ function statusInfo(device: IDevice | null): {
   dot: string
 } {
   if (!device) return { label: t('deviceNotConnected'), dot: Style.statusDotOff }
+  if (store.disconnectedDeviceId && store.disconnectedDeviceId === device.id) {
+    return { label: t('deviceOffline'), dot: Style.statusDotErr }
+  }
   if (device.type === 'offline') return { label: t('deviceOffline'), dot: Style.statusDotErr }
   if (device.type === 'unauthorized')
     return { label: t('deviceUnauthorized'), dot: Style.statusDotWarn }
@@ -48,46 +52,61 @@ export default observer(function TopBar(props: {
     return () => document.removeEventListener('mousedown', onDoc)
   }, [menuOpen])
 
+  const name = device ? device.name || device.id : t('deviceNotConnected')
+  const sn = device ? serialTail(device.serialno || device.id) : '····'
+  const platform = props.overviewPlatform || (device ? '—' : '—')
+  const android = device?.androidVersion ? 'Android ' + device.androidVersion : 'Android —'
+
   return (
     <header className={Style.topbar}>
       <button
         ref={chipRef}
         type="button"
         className={Style.deviceChip}
-        disabled={isEmpty(devices) && !device}
         title={device ? device.id : t('deviceNotConnected')}
         onClick={() => setMenuOpen((v) => !v)}
       >
-        <NavIcon name={device && (device.id.includes(':') || device.id.includes('.')) ? 'wifi' : 'usb'} size={14} />
+        <NavIcon
+          name={
+            device && (device.id.includes(':') || device.id.includes('.'))
+              ? 'wifi'
+              : 'usb'
+          }
+          size={14}
+        />
         <span className={Style.navLabel}>
-          {device
-            ? deviceLabel(device.name, device.serialno || device.id)
-            : t('deviceNotConnected')}
+          {device ? deviceLabel(device.name, device.serialno || device.id) : name}
         </span>
         <NavIcon name="chevronDown" size={14} />
       </button>
 
-      <div className={Style.deviceMeta}>
-        {device && (
-          <>
-            <span className={Style.metaItem}>
-              <span className={className(Style.statusDot, status.dot)} />
-              {transportLabel(device)} {status.label}
-            </span>
-            <span className={Style.metaItem}>
-              <NavIcon name={store.deviceLocked ? 'lock' : 'unlock'} size={13} />
-              {store.deviceLocked ? t('deviceLocked') : t('deviceUnlocked')}
-            </span>
-            {props.overviewPlatform && (
-              <span className={className(Style.metaItem, Style.mono)} title={props.overviewPlatform}>
-                {props.overviewPlatform}
-              </span>
-            )}
-            <span className={Style.metaItem}>
-              Android {device.androidVersion || '—'}
-            </span>
-          </>
-        )}
+      <div className={Style.deviceMeta} data-testid="topbar-device-meta">
+        <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
+          <span className={className(Style.statusDot, status.dot)} />
+          {device ? transportLabel(device) + ' ' + status.label : '连接 —'}
+        </span>
+        <span className={className(Style.metaItem, Style.mono, { [Style.metaUnavailable]: !device })}>
+          SN {sn}
+        </span>
+        <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
+          <NavIcon name={store.deviceLocked ? 'lock' : 'unlock'} size={13} />
+          {device
+            ? store.deviceLocked
+              ? t('deviceLocked')
+              : t('deviceUnlocked')
+            : '锁定 —'}
+        </span>
+        <span
+          className={className(Style.metaItem, Style.mono, {
+            [Style.metaUnavailable]: !device || !props.overviewPlatform,
+          })}
+          title={platform}
+        >
+          {device ? (props.overviewPlatform || '平台 —') : '平台 —'}
+        </span>
+        <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
+          {android}
+        </span>
       </div>
 
       <button type="button" className={Style.searchBtn} onClick={props.onOpenPalette}>
