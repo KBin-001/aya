@@ -1,4 +1,5 @@
 import types from 'licia/types'
+import { mockActive, MOCK_PACKAGES } from '../mock'
 import uuid from 'licia/uuid'
 import { Client } from '@devicefarmer/adbkit'
 import { handleEvent, resolveResources } from 'share/main/lib/util'
@@ -118,6 +119,22 @@ const getPackageInfos: IpcGetPackageInfos = singleton(async function (
   deviceId,
   packageNames
 ) {
+  if (mockActive(deviceId)) {
+    return MOCK_PACKAGES.filter(([name]) => packageNames.includes(name)).map(
+      ([packageName, label, versionName, minSdk, targetSdk]) =>
+        ({
+          packageName,
+          label: label + ' [模拟]',
+          versionName,
+          minSdkVersion: minSdk,
+          targetSdkVersion: targetSdk,
+          appSize: 12_000_000,
+          dataSize: 3_000_000,
+          cacheSize: 500_000,
+          icon: '',
+        }) as any
+    )
+  }
   const client = await getAyaClient(deviceId)
   const result = await client.sendMessage('getPackageInfos', {
     packageNames,

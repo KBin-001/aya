@@ -8,6 +8,7 @@ import Style from './AppShell.module.scss'
 import { NavIcon } from './NavIcon'
 import { deviceLabel, serialTail } from './nav'
 import type { IDevice } from 'common/types'
+import { MOCK_BADGE } from 'common/mock'
 
 function transportLabel(device: IDevice | null): string {
   if (!device) return '—'
@@ -79,6 +80,16 @@ export default observer(function TopBar(props: {
         </span>
         <NavIcon name="chevronDown" size={14} />
       </button>
+
+      {store.mockEnabled && (
+        <span
+          className={Style.mockBadge}
+          data-testid="mock-badge-topbar"
+          title="AYA_MOCK_DEVICE：模拟设备模式，数据均为模拟"
+        >
+          {MOCK_BADGE}
+        </span>
+      )}
 
       <div className={Style.deviceMeta} data-testid="topbar-device-meta">
         <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>

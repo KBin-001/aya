@@ -18,6 +18,7 @@ import { getSettingsStore } from '../store'
 import childProcess from 'node:child_process'
 import contain from 'licia/contain'
 import { IpcGetProcesses, IpcReverseTcp, IProcess } from 'common/types'
+import { mockActive, getMockWorld, mockSpawnAdb } from '../mock'
 
 const logger = log('adbBase')
 
@@ -196,6 +197,10 @@ export function spawnAdb(args: string[]): Promise<{
   stderr: string
   code: number | null
 }> {
+  const sIdx = args.indexOf('-s')
+  if (sIdx >= 0 && mockActive(args[sIdx + 1])) {
+    return mockSpawnAdb(getMockWorld(), args)
+  }
   const bin = getAdbPath()
 
   return new Promise((resolve, reject) => {

@@ -8,6 +8,8 @@ export interface IDevice {
   androidVersion: string
   sdkVersion: string
   type: 'emulator' | 'device' | 'offline' | 'unauthorized' | 'unknown'
+  /** Simulated device from AYA_MOCK_DEVICE mode. */
+  mock?: boolean
 }
 
 export interface IAvd {
@@ -75,6 +77,12 @@ export type IpcGetFps = (deviceId: string, pkg: string) => Promise<number>
 /** One call per tick returns everything the performance panel shows. */
 export type IpcGetMetrics = (deviceId: string) => Promise<IMetricsSnapshot>
 export type IpcGetDevices = () => Promise<IDevice[]>
+export type IpcGetMockInfo = () => Promise<import('./mock').IMockInfo>
+export type IpcMockSetConnected = (
+  serial: string,
+  connected: boolean
+) => Promise<void>
+export type IpcMockFailNextExport = () => Promise<void>
 export type IpcSetScreencastAlwaysOnTop = (alwaysOnTop: boolean) => void
 export type IpcListForwards = (
   deviceId: string

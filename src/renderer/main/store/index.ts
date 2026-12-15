@@ -12,6 +12,9 @@ import { installPackages, setMainStore } from '../../lib/util'
 import { setMemStore } from 'share/renderer/lib/util'
 import isEmpty from 'licia/isEmpty'
 import { IDevice } from 'common/types'
+import type { IMockInfo } from 'common/mock'
+import { reconcileDevices } from './deviceSelection'
+import logSession from './logSession'
 
 const SIDEBAR_KEY = 'aya.v2.sidebarCollapsed'
 const LOCK_KEY = 'aya.v2.deviceLocked'
@@ -38,6 +41,9 @@ class Store extends BaseStore {
   devicePlatformHint = ''
   /** Device id that disappeared while selected — do not silent-switch. */
   disconnectedDeviceId: string | null = null
+  /** AYA_MOCK_DEVICE mode: simulated devices, separate profile. */
+  mockEnabled = false
+  mockInfo: IMockInfo | null = null
 
   constructor() {
     super()
@@ -54,6 +60,8 @@ class Store extends BaseStore {
       statusMessage: observable,
       devicePlatformHint: observable,
       disconnectedDeviceId: observable,
+      mockEnabled: observable,
+      mockInfo: observable,
       selectDevice: action,
       selectPanel: action,
       setDeviceLocked: action,
@@ -157,6 +165,8 @@ class Store extends BaseStore {
     if (device) {
       runInAction(() => (this.device = device))
     }
+    logSession.attachExportEvents()
+    await this.loadMockInfo()
     await this.refreshDevices()
 
     this.ready = true
@@ -167,7 +177,20 @@ class Store extends BaseStore {
     }
   }
 
+  loadMockInfo = async () => {
+    try {
+      const info = await main.getMockInfo()
+      runInAction(() => {
+        this.mockEnabled = !!info.enabled
+        this.mockInfo = info.enabled ? info : null
+      })
+    } catch {
+      /* older main process: mock mode simply stays off */
+    }
+  }
+
   refreshDevices = async () => {
+    if (this.mockEnabled) await this.loadMockInfo()
     let devices: IDevice[] = []
     try {
       devices = await main.getDevices()
@@ -183,43 +206,32 @@ class Store extends BaseStore {
       setMemStore('devices', devices)
     })
 
-    if (isEmpty(devices)) {
-      if (this.device) {
-        // Keep the selected target identity; mark disconnected instead of clearing
-        // so shell/log sessions stay bound and we do not silent-switch later.
-        runInAction(() => {
-          this.disconnectedDeviceId = this.device!.id
-          this.statusMessage = 'Target device disconnected'
-        })
-      }
+    const result = reconcileDevices(this.device, devices, this.deviceLocked)
+    if (result.action === 'select') {
+      this.selectDevice(result.device)
       return
     }
-
-    if (!this.device) {
-      if (!this.deviceLocked) {
-        this.selectDevice(devices[0])
-      }
-      return
-    }
-
-    const stillThere = find(devices, ({ id }) => id === this.device!.id)
-    if (stillThere) {
+    if (result.action === 'keep') {
       runInAction(() => {
-        this.device = stillThere
+        this.device = result.device
         this.disconnectedDeviceId = null
-        if (this.statusMessage === 'Target device disconnected') {
+        if (this.statusMessage.startsWith('Target device disconnected')) {
           this.statusMessage = ''
         }
       })
       setMainStore('device', this.device)
       return
     }
-
-    // Selected device gone: NEVER silent-switch to another device.
-    runInAction(() => {
-      this.disconnectedDeviceId = this.device!.id
-      this.statusMessage = 'Target device disconnected — reconnect or unlock to pick another'
-    })
+    if (result.action === 'disconnected') {
+      // Keep the selected target identity and flag it: shell/log sessions stay
+      // bound to it, and we never silently switch to another device.
+      runInAction(() => {
+        this.disconnectedDeviceId = result.disconnectedDeviceId
+        this.statusMessage = isEmpty(devices)
+          ? 'Target device disconnected'
+          : 'Target device disconnected — reconnect or unlock to pick another'
+      })
+    }
   }
 
   private bindEvent() {

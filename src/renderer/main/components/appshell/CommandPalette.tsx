@@ -64,8 +64,37 @@ export default function CommandPalette(props: {
         run: () => store.setDeviceLocked(!store.deviceLocked),
       })
     }
+    if (store.mockEnabled && store.mockInfo) {
+      for (const d of store.mockInfo.devices) {
+        list.push({
+          id: 'mock-toggle-' + d.serial,
+          label: (d.connected ? '模拟：断开 ' : '模拟：重新连接 ') + d.name + ' (' + d.serial + ')',
+          icon: 'usb',
+          run: () => {
+            void main.mockSetConnected(d.serial, !d.connected)
+          },
+        })
+      }
+      list.push({
+        id: 'mock-fail-export',
+        label:
+          '模拟：让下一次导出失败' +
+          (store.mockInfo.exportFailuresPending > 0 ? '（已设置）' : ''),
+        icon: 'download',
+        run: () => {
+          void main.mockFailNextExport().then(() => store.loadMockInfo())
+        },
+      })
+    }
     return list
-  }, [props.onOpenSettings, store.device, store.deviceLocked, store.language])
+  }, [
+    props.onOpenSettings,
+    store.device,
+    store.deviceLocked,
+    store.language,
+    store.mockEnabled,
+    store.mockInfo,
+  ])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

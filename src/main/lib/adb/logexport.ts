@@ -3,6 +3,8 @@ import { app } from 'electron'
 import { handleEvent } from 'share/main/lib/util'
 import * as window from 'share/main/lib/window'
 import { getAdbPath, spawnAdb } from './base'
+import { isMockEnabled } from 'common/mock'
+import { mockActive, getMockWorld, mockPull } from '../mock'
 import { matchPlatform } from 'common/logexport'
 import type { LogPlatform } from 'common/logexport'
 import fs from 'fs-extra'
@@ -52,7 +54,10 @@ function formatTime(date: Date) {
  * `adb pull` on systems whose desktop is a non-ASCII path.
  */
 function getDefaultLogOutputDir() {
-  return path.join(app.getPath('downloads'), 'AYA_LOG')
+  return path.join(
+    app.getPath('downloads'),
+    isMockEnabled() ? 'AYA_LOG_MOCK' : 'AYA_LOG'
+  )
 }
 
 const getLogExportDefaultDir: IpcGetLogExportDefaultDir = async function () {
@@ -161,6 +166,26 @@ function pullContents(
   stderr: string
   killed: boolean
 }> {
+  if (mockActive(deviceId)) {
+    killed = false
+    let cancelled = false
+    running = { kill: () => (cancelled = true) } as unknown as childProcess.ChildProcess
+    return mockPull(getMockWorld(), deviceId, sourcePath, dest, {
+      onLine: (line) => sendProgress(line),
+      isCancelled: () => cancelled,
+    }).then((r) => {
+      running = null
+      const wasKilled = killed || r.cancelled
+      killed = false
+      return {
+        code: r.code,
+        stdout: r.stdout,
+        stderr: r.stderr,
+        killed: wasKilled,
+      }
+    })
+  }
+
   return new Promise((resolve, reject) => {
     killed = false
     const cp = childProcess.spawn(
@@ -215,7 +240,7 @@ const exportLog: IpcExportLog = async function (
   if (!sourcePath) {
     throw new Error('日志源路径为空')
   }
-  outputDir = trim(outputDir) || DEFAULT_LOG_OUTPUT_DIR
+  outputDir = trim(outputDir || '') || getDefaultLogOutputDir()
 
   if (exporting) {
     throw new Error('已有导出任务正在进行')

@@ -5,6 +5,7 @@ import uniqId from 'licia/uniqId'
 import * as window from 'share/main/lib/window'
 import { Client } from '@devicefarmer/adbkit'
 import { handleEvent } from 'share/main/lib/util'
+import { mockActive, getMockWorld, MockPty } from '../mock'
 import {
   IpcCreateShell,
   IpcKillShell,
@@ -207,6 +208,20 @@ class AdbPty extends Emitter {
 const ptys: types.PlainObj<AdbPty> = {}
 
 const createShell: IpcCreateShell = async function (deviceId) {
+  if (mockActive(deviceId)) {
+    const world = getMockWorld()
+    world.require(deviceId)
+    const pty = new MockPty(world, deviceId)
+    const sessionId = uniqId('shell')
+    pty.on('data', (data) => window.sendTo('main', 'shellData', sessionId, data))
+    pty.on('close', () => {
+      delete ptys[sessionId]
+      window.sendTo('main', 'shellClose', sessionId)
+    })
+    ptys[sessionId] = pty as unknown as AdbPty
+    pty.init()
+    return sessionId
+  }
   const device = await client.getDevice(deviceId)
 
   const transport = await device.transport()

@@ -196,6 +196,32 @@ export default observer(function Shell() {
   }, [])
 
 
+  // Logs drawer clicked 开始导出 / 重试 while this panel is already mounted.
+  const handledRunRequest = useRef(logSession.exportRunRequest)
+  useEffect(() => {
+    if (logSession.exportRunRequest === handledRunRequest.current) return
+    handledRunRequest.current = logSession.exportRunRequest
+    try {
+      sessionStorage.removeItem('aya.v2.runLogExport')
+    } catch {
+      /* ignore */
+    }
+    void runLogExport()
+  }, [logSession.exportRunRequest])
+
+  // Same request when this panel mounts after the click.
+  useEffect(() => {
+    if (!device || platform === 'unknown' || !pathConfig || logExporting) return
+    try {
+      if (sessionStorage.getItem('aya.v2.runLogExport') === '1') {
+        sessionStorage.removeItem('aya.v2.runLogExport')
+        void runLogExport()
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [device?.id, platform, pathConfig])
+
   useEffect(() => {
     if (logSession.exportDrawerOpen && !logPanelVisible) {
       setLogPanelVisible(true)
@@ -909,6 +935,12 @@ export default observer(function Shell() {
     setLogExporting(true)
     setLogExportResult(null)
     setLogExportStatus('')
+    logSession.setExportState({
+      phase: 'running',
+      message: '准备导出…',
+      error: '',
+      outputDir: logConfig.outputDir,
+    })
     try {
       const result = await main.exportLog(
         device.id,
@@ -918,12 +950,20 @@ export default observer(function Shell() {
       )
       setLogExportResult(result)
       if (result.status === 'cancelled') {
+        logSession.setExportState({ phase: 'cancelled', message: '已取消导出', error: '' })
         notify('已取消导出', { icon: 'info' })
       } else {
+        logSession.setExportState({
+          phase: 'success',
+          message: '导出完成，共 ' + result.files.length + ' 项',
+          error: '',
+          outputDir: result.outputDir,
+        })
         notify(`导出完成: ${result.outputDir}`, { icon: 'success' })
       }
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
+      logSession.setExportState({ phase: 'failed', message: '导出失败', error: message })
       notify(`导出失败: ${message}`, { icon: 'error' })
     } finally {
       setLogExporting(false)

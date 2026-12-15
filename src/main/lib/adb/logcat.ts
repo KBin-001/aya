@@ -7,6 +7,7 @@ import uniqId from 'licia/uniqId'
 import * as window from 'share/main/lib/window'
 import { handleEvent } from 'share/main/lib/util'
 import childProcess from 'node:child_process'
+import { mockActive, getMockWorld, MockLogStream } from '../mock'
 import {
   IpcCloseLogcat,
   IpcOpenLogcat,
@@ -44,6 +45,29 @@ class Logcat extends Emitter {
   }
   close() {
     this.reader.end()
+  }
+  pause() {
+    this.paused = true
+  }
+  resume() {
+    this.paused = false
+  }
+}
+
+/** Mock kernel log: same entries as KernelLog, fed by the in-memory stream. */
+class MockKernelLog extends Emitter {
+  private paused = false
+  constructor(private stream: MockLogStream) {
+    super()
+    stream.on('line', (line: string) => {
+      if (!this.paused) this.emit('entry', toKernelEntry(line))
+    })
+  }
+  init() {
+    this.stream.begin()
+  }
+  close() {
+    this.stream.end()
   }
   pause() {
     this.paused = true
@@ -157,15 +181,20 @@ class EntryBatcher {
 }
 
 interface ILogcatSession {
-  logcat: Logcat | KernelLog
+  logcat: Logcat | KernelLog | MockKernelLog
   batcher: EntryBatcher
 }
 
 const logcats: types.PlainObj<ILogcatSession> = {}
 
 const openLogcat: IpcOpenLogcat = async function (deviceId, source = 'logcat') {
-  let logcat: Logcat | KernelLog
-  if (source === 'kernel') {
+  let logcat: Logcat | KernelLog | MockKernelLog
+  if (source === 'kernel' && mockActive(deviceId)) {
+    const world = getMockWorld()
+    world.require(deviceId)
+    logcat = new MockKernelLog(new MockLogStream(world, deviceId, 'kernel'))
+    logcat.init()
+  } else if (source === 'kernel') {
     logcat = new KernelLog(deviceId)
     logcat.init()
   } else {

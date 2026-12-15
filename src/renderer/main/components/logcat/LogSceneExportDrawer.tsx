@@ -21,6 +21,7 @@ export default observer(function LogSceneExportDrawer() {
   )
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
+  const progress = logSession.exportState
 
   if (!logSession.exportDrawerOpen) return null
 
@@ -39,6 +40,8 @@ export default observer(function LogSceneExportDrawer() {
       // Prefer shell export panel flow for full MTK/path export when available.
       try {
         sessionStorage.setItem('aya.v2.openLogExport', '1')
+        sessionStorage.setItem('aya.v2.runLogExport', '1')
+        logSession.requestExportRun()
       } catch {
         /* ignore */
       }
@@ -146,13 +149,30 @@ export default observer(function LogSceneExportDrawer() {
       )}
       {status && <p className={Style.exportStatus}>{status}</p>}
       <div className={Style.exportMetaBox}>
-        <div>进度：空闲（连接设备并开始导出后显示真实进度）</div>
-        <div>失败原因：—</div>
+        <div data-testid="export-progress">
+          进度：
+          {progress.phase === 'idle'
+            ? '空闲（连接设备并开始导出后显示真实进度）'
+            : progress.message || '…'}
+        </div>
+        <div data-testid="export-error">失败原因：{progress.error || '—'}</div>
         <div className={Style.exportMetaActions}>
-          <button type="button" className={Style.exportSecBtn} disabled>
+          <button
+            type="button"
+            className={Style.exportSecBtn}
+            disabled={
+              busy || !device || (progress.phase !== 'failed' && progress.phase !== 'cancelled')
+            }
+            onClick={() => void startExport()}
+          >
             重试
           </button>
-          <button type="button" className={Style.exportSecBtn} disabled={!outputDir}>
+          <button
+            type="button"
+            className={Style.exportSecBtn}
+            disabled={!(progress.outputDir || outputDir)}
+            onClick={() => main.openPath(progress.outputDir || outputDir)}
+          >
             打开目录
           </button>
         </div>
@@ -162,7 +182,7 @@ export default observer(function LogSceneExportDrawer() {
       <button
         type="button"
         className={className(Style.exportStart, { [Style.exportStartBusy]: busy })}
-        disabled={busy || !device}
+        disabled={busy || !device || progress.phase === 'running'}
         onClick={() => void startExport()}
       >
         开始导出

@@ -53,6 +53,8 @@ import path from 'node:path'
 import childProcess from 'node:child_process'
 import isMac from 'licia/isMac'
 import sleep from 'licia/sleep'
+import { isMockEnabled, isMockSerial } from 'common/mock'
+import { createMockClient, getMockWorld } from './mock'
 
 const logger = log('adb')
 
@@ -85,6 +87,7 @@ const getDevices: IpcGetDevices = async function () {
           name,
           androidVersion: properties['ro.build.version.release'] || '',
           sdkVersion: properties['ro.build.version.sdk'] || '',
+          ...(isMockEnabled() && isMockSerial(device.id) ? { mock: true } : {}),
         }
       } catch {
         return getUnavailableDevice(device)
@@ -788,6 +791,18 @@ export async function init() {
   client = Adb.createClient({
     bin: getAdbPath(),
   })
+  if (isMockEnabled()) {
+    // Opt-in (AYA_MOCK_DEVICE=1): mock serials are served in memory, every
+    // other call still goes to the real adb client.
+    const world = getMockWorld()
+    client = createMockClient(client, world)
+    world.onChange(() => {
+      logger.info('mock device change')
+      metrics.forgetDevices()
+      window.sendAll('changeDevice')
+    })
+    logger.info('mock device mode enabled')
+  }
   async function track() {
     logger.info('track devices')
     try {
@@ -832,6 +847,17 @@ export async function init() {
   port.init(client)
 
   handleEvent('getDevices', getDevices)
+  handleEvent('getMockInfo', async () =>
+    isMockEnabled()
+      ? getMockWorld().info()
+      : { enabled: false, devices: [], exportFailuresPending: 0 }
+  )
+  handleEvent('mockSetConnected', async (serial: string, connected: boolean) => {
+    if (isMockEnabled()) getMockWorld().setConnected(serial, connected)
+  })
+  handleEvent('mockFailNextExport', async () => {
+    if (isMockEnabled()) getMockWorld().failNextExport(2)
+  })
   handleEvent('getOverview', getOverview)
   handleEvent('setFontScale', setFontScale)
   handleEvent('screencap', screencap)

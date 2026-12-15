@@ -22,6 +22,9 @@ import {
   IpcForward,
   IpcGetAvds,
   IpcGetDevices,
+  IpcGetMockInfo,
+  IpcMockSetConnected,
+  IpcMockFailNextExport,
   IpcGetFileUrl,
   IpcGetFps,
   IpcGetMetrics,
@@ -73,6 +76,9 @@ import { invoke } from 'share/preload/util'
 
 export default Object.assign(mainObj, {
   getDevices: invoke<IpcGetDevices>('getDevices'),
+  getMockInfo: invoke<IpcGetMockInfo>('getMockInfo'),
+  mockSetConnected: invoke<IpcMockSetConnected>('mockSetConnected'),
+  mockFailNextExport: invoke<IpcMockFailNextExport>('mockFailNextExport'),
   getMainStore: invoke<IpcGetStore>('getMainStore'),
   setMainStore: invoke<IpcSetStore>('setMainStore'),
   getScreencastStore: invoke<IpcGetStore>('getScreencastStore'),

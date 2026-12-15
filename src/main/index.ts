@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import './lib/mock/profile'
 import * as menu from './lib/menu'
 import * as main from './window/main'
 import * as adb from './lib/adb'

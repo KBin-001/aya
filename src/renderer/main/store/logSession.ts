@@ -16,6 +16,18 @@ export interface LogEntryLike {
 
 const MAX_ENTRIES = 20000
 
+export type ExportPhase = 'idle' | 'running' | 'success' | 'failed' | 'cancelled'
+
+/** Progress of the real log export (runs in the Shell export panel). */
+export interface IExportState {
+  phase: ExportPhase
+  message: string
+  error: string
+  outputDir: string
+}
+
+const IDLE_EXPORT: IExportState = { phase: 'idle', message: '', error: '', outputDir: '' }
+
 /** Shared log session between Logs page and Shell dual-debug dock. */
 class LogSessionStore {
   deviceId: string | null = null
@@ -29,6 +41,10 @@ class LogSessionStore {
   /** Device id locked into the export drawer when it opens. */
   exportLockedDeviceId: string | null = null
   exportDrawerOpen = false
+  exportState: IExportState = IDLE_EXPORT
+  /** Bumped by the Logs drawer to ask a mounted Shell panel to run an export. */
+  exportRunRequest = 0
+  private exportEventsAttached = false
 
   constructor() {
     makeObservable(this, {
@@ -42,6 +58,10 @@ class LogSessionStore {
       logcatId: observable,
       exportLockedDeviceId: observable,
       exportDrawerOpen: observable,
+      exportState: observable,
+      exportRunRequest: observable,
+      requestExportRun: action,
+      setExportState: action,
       setSource: action,
       setKeyword: action,
       setPriority: action,
@@ -90,6 +110,25 @@ class LogSessionStore {
     const next = this.entries.concat(batch)
     this.entries =
       next.length > MAX_ENTRIES ? next.slice(next.length - MAX_ENTRIES) : next
+  }
+
+  requestExportRun() {
+    this.exportRunRequest++
+  }
+
+  setExportState(patch: Partial<IExportState>) {
+    this.exportState = { ...this.exportState, ...patch }
+  }
+
+  /** Mirror main-process export progress so the Logs drawer sees it too. */
+  attachExportEvents() {
+    if (this.exportEventsAttached) return
+    this.exportEventsAttached = true
+    main.on('logExportProgress', (progress: { message: string }) => {
+      if (this.exportState.phase === 'running') {
+        this.setExportState({ message: progress.message })
+      }
+    })
   }
 
   openExportDrawer(deviceId: string) {
