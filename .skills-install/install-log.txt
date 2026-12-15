@@ -1,0 +1,17 @@
+﻿[09:25:49] TARGET : C:\Users\PC\.dsh\skills
+[09:25:49] PLAN   : 31 skills
+[09:25:49] 
+[09:25:49] INSTALL ponytail  [ponytail]
+[09:25:49] INSTALL ponytail-audit  [ponytail]
+[09:25:50] INSTALL ponytail-debt  [ponytail]
+[09:25:50] INSTALL ponytail-gain  [ponytail]
+[09:25:50] INSTALL ponytail-help  [ponytail]
+[09:25:50] INSTALL ponytail-review  [ponytail]
+[09:25:51] 
+[09:25:51] RESULT : 6 installed, 25 already current, 0 backed up, 0 failed
+[09:25:51] 
+[09:25:51] VERIFY : C:\Users\PC\.dsh\skills
+[09:25:51]   result: ALL CHECKS PASSED
+[09:25:51]   total skill dirs in target: 89
+[09:25:51] 
+[09:25:51] DONE

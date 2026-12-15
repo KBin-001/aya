@@ -1,0 +1,19 @@
+﻿[17:33:41] SOURCE: D:\桌面\AYA\aya\.mattpocock-skills\source\skills  (mattpocock/skills @ 3cca18b (2026-09-04))
+[17:33:41] PLAN: 25 promoted skills x 2 targets
+[17:33:41] 
+[17:33:41] MIGRATE DSH: 'tdd-rules' already present, skipping backup+rename
+[17:33:41] MIGRATE CODEX: 'tdd-rules' already present, skipping backup+rename
+[17:33:41] 
+[17:33:43] INSTALL DSH: 25/25 copied to C:\Users\PC\.dsh\skills
+[17:33:44] INSTALL CODEX: 25/25 copied to C:\Users\PC\.codex\skills
+[17:33:44] 
+[17:33:44] VERIFY  DSH (C:\Users\PC\.dsh\skills)
+[17:33:44]         tdd-rules frontmatter OK
+[17:33:45]         result: ALL CHECKS PASSED
+[17:33:45]         total skill dirs now: 83
+[17:33:45] VERIFY  CODEX (C:\Users\PC\.codex\skills)
+[17:33:45]         tdd-rules frontmatter OK
+[17:33:45]         result: ALL CHECKS PASSED
+[17:33:45]         total skill dirs now: 86
+[17:33:45] 
+[17:33:45] DONE

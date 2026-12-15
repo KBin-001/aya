@@ -1,0 +1,5020 @@
+  is not existes, do copy failed!
+ , and old CurrentRunningStage = 
+ , value: 
+ -$$Nest$fgetmClearLogImageButton
+ -$$Nest$fgetmCurrentRunningStage
+ -$$Nest$fgetmNotificationBuilder
+ -$$Nest$fputmCurrentRunningStage
+ -$$Nest$mcovertArrayListToString
+ -$$Nest$mcreateTagProgressDialog
+ -->onReceive(), action=
+ -->prepareNeededLogFiles() start
+ -->updateLogFilesInMediaProvider
+ <-----> destFileName: 
+ <--getDefalueInternalSdPath() = 
+ <--getDefaultExternalSdPath() = 
+ <--isAnyControlledLogRunning()? 
+ An \
+ An@>
+ Calibration data is downloaded: 
+ Configure taglog value invalid: 
+ Current init status is 
+ DebugLoggerUI/ConnsysLogSettings
+ DebugLoggerUI/LogControllerUtils
+ DebugLoggerUI/ModemLogController
+ DebugLoggerUI/NetworkLogSettings
+ DebugLoggerUI/TagLog/LogTManager
+ DebugLoggerUI/TagLog/TagLogUtils
+ DebugLoggerUIServiceManager.java
+ Do not start logs after confime.
+ Dynamic Files from 
+ DynamicNotificationReceiver.java
+ EXTRA_RUNNING_STAGE_CHANGE_EVENT
+ IQDump not started, no need stop
+ Init log config, modemLogMode ? 
+ Init log config, taglogEnable ? 
+ Invalid set log size parameter: 
+ Landroid/app/Notification$Style;
+ Landroid/content/pm/PackageInfo;
+ Landroid/net/LocalSocketAddress;
+ Lcom/debug/loggerui/utils/Utils;
+ Lcom/dynamic/settings/DsDecoder;
+ Ljava/lang/InterruptedException;
+ Ljava/lang/NoSuchFieldException;
+ Ljava/lang/NullPointerException;
+ Ljava/util/concurrent/Executors;
+ Log 
+ LogHandler/AbstractLogConnection
+ Minutes
+ Modem dump cost too much time!
+ Nq@?
+ OnReceive function exit.
+ SelfdefinedSwitchPreference.java
+ SettingsPreferenceFragement.java
+ StatusBarHandler start, title = 
+ The extra from mdlog is error : 
+ affectedLog=
+ and waiting time remaining = 
+ android.hardware.type.automotive
+ android.permission.SET_DEBUG_APP
+ at taglog/file_tree
+ be rename to 
+ build
+ com.mediatek.log.gpshost.enabled
+ com.mediatek.log.taglog.duration
+ configuration file already OK.
+ data = 
+ doParser() done! mIsAvailable = 
+ error for len <= 0!
+ fail, Id=
+ fileList.size = 
+ fileSystem fail for IOException,
+ fileTree = 
+ find index = 
+ for Taglog.
+ format is error!
+ getAutoStartValue(), value=
+ getModemLogFilterFileInformation
+ getStartCommand() dumpCCIndex = 
+ getStartCommand() senciaVaule = 
+ has been exist!
+ in config file is invalid
+ is changed
+ is failed!
+ is filter out! For expTime = 
+ is mounted!
+ is not exist!
+ is not existes, do cut failed!
+ is not existes, do zip failed!
+ is not mounted!
+ is not support!
+ is not supported!
+ isNeedDoTag ? false. mLogType = 
+ mSDCardPathStr=
+ networklog_limit_package_enabler
+ new value :
+ newValue : 
+ no need out put modem ee report.
+ pls_monitor_modem_abnormal_event
+ rename to 
+ runs exception happened!
+ serverData = 
+ setMobileLogSmartLoggingStatus()
+ setNetworkLogRohcTotalFileNumber
+ set_mini_dump_muxz_size_ size = 
+ shared_prefs/syslink_config.prop
+ should be 
+ startRecording(), logTypeAffect=
+ timeout in 3sec!
+ to %s 
+ usbConfigured?
+ with 
+!"n Y
+!(ET3$
+!, for beforeTime = null or empty!
+!-$$Nest$fgetmAvailableStorageSize
+!-$$Nest$fgetmLastZippedFilesCount
+!-$$Nest$fputmAvailableStorageSize
+!-$$Nest$fputmLastZippedFilesCount
+!-$$Nest$mdismissTagProgressDialog
+!-$$Nest$mshowMemoryDumpDoneDialog
+!-$$Nest$sfgetsNotificationManager
+!-->getNeededTagLogFiles() from db
+!.n Y
+!3n Y
+!<--restartRecording(), result =  
+!CheckFileState, totalFileCount = 
+!Cp e
+!DEFAULT_CONFIG_LOG_AUTO_START_MAP
+!DebugLoggerUI/BTHostLogController
+!DebugLoggerUI/LogFileListActivity
+!DebugLoggerUI/MDLogFilterActivity
+!DebugLoggerUI/MobileLogController
+!DebugLoggerUI/dynamic/ActionsItem
+!DebugLoggerUI/dynamic/CommandItem
+!DynamicNotificationReceiverThread
+!Fail to close customization file.
+!Fail to instert fileinfo record: 
+!Landroid/app/AlertDialog$Builder;
+!Landroid/app/FragmentTransaction;
+!Landroid/app/NotificationChannel;
+!Landroid/app/NotificationManager;
+!Landroid/content/ContentResolver;
+!Landroid/content/DialogInterface;
+!Landroid/graphics/LinearGradient;
+!Landroid/text/method/KeyListener;
+!Landroid/util/SparseBooleanArray;
+!LbsAIDLService SecurityException!
+!Lcom/debug/loggerui/MainActivity;
+!Lcom/log/handler/LogHandlerUtils;
+!Ldalvik/annotation/MemberClasses;
+!Ljava/lang/IllegalStateException;
+!Ljava/lang/NoSuchMethodException;
+!Ljava/lang/NumberFormatException;
+!Modem not start dump, wait for 5s
+!Receive tag_log command, target= 
+!Response from native byte size = 
+!SettingsActivity onCreate() start
+!SharedPreference instance is null
+!Taglog compress finished, wait 3s
+!_fail_not_find_EE_folder_in_ftree
+!android.intent.action.GET_CONTENT
+!android.intent.action.MEDIA_EJECT
+!com.debug.loggerui.ADB_CMD_RESULT
+!com.mediatek.log.gps.totalmaxsize
+!com.mediatek.log.net.totalmaxsize
+!drop table if exists taglog_table
+!execute_dynamic_settings_command_
+!get server fail for serverName = 
+!getStartCommand() dump2CCIndex = 
+!getWaitingDoingLogInformationList
+!initViews() BuildType is not eng.
+!isStoppedInShortTime() logType = 
+!mChannel is null or can not find!
+!mDefaultSharedPreferences is null
+!mLbsAIDLCallbackService get fail!
+!read customize config file error!
+!s#3q
+!searchRightFileToCopy new path = 
+!sendDataToServer() mServerName = 
+!sendToServer done! sendSuccess = 
+!setNotificationsEnabledForPackage
+!showLogNotControlledWarningDialog
+!updateLogFilesInMediaProviderSync
+!vendor$mediatek$hardware$lbs$ILbs
+!vendor$mediatek$hardware$log$ILog
+!waitMdLogReady, modemLogStatus = 
+!wrong db string format, length = 
+" Cancel Taglog operation manually.
+" mShutdonwReceiver intent action: 
+", mLogFolderMonitorThreadStopFlag=
+"-$$Nest$fgetmStartStopToggleButton
+"-$$Nest$fgetmStorageChartLabelText
+"-$$Nest$mcallOnStateChangeListener
+"-$$Nest$mshowLogSettingsInfoDialog
+"-->updateEndRecordingTime(), time=
+"/data/vendor/aee_exp/file_tree.txt
+"/system_ext/etc/mtklog-config.prop
+"/vendor/etc/firmware/customfilter/
+"<--getRunningLogPath(), logType = 
+"<--startRecordingDone(), result = 
+"CONDITION_AS_RX_PATH_ENTRIS_VALUES
+"CRDISPATCH_KEY:ADSP exception/call
+"DEFAULT_NOTIFICATION_ENABLED_VALUE
+"DebugLoggerUI/DebugLoggerUIService
+"DebugLoggerUI/DeviceStorageLogFile
+"DebugLoggerUI/NetworkLogController
+"DebugLoggerUI/ServiceStatusManager
+"DebugLoggerUI/TagLog/TagLogManager
+"DebugLoggerUI/dynamic/CategoryItem
+"DebugLoggerUI/dynamic/DynamicUtils
+"Error format for log folder name: 
+"KEY_LOG_TITLE_RES_IN_STSTUSBAR_MAP
+"Landroid/app/INotificationManager;
+"Landroid/app/Notification$Builder;
+"Landroid/content/res/AssetManager;
+"Landroid/graphics/Shader$TileMode;
+"Landroid/hidl/base/V1_0/DebugInfo;
+"Landroid/os/storage/StorageVolume;
+"Landroid/provider/Settings$Global;
+"Landroid/provider/Settings$System;
+"Landroid/view/ActionMode$Callback;
+"Lcom/debug/loggerui/MyApplication;
+"Lcom/debug/loggerui/file/ILogFile;
+"Lcom/debug/loggerui/taglog/TagLog;
+"Lcom/debug/loggerui/utils/Utils$1;
+"Lcom/debug/loggerui/utils/Utils$2;
+"Ldalvik/annotation/EnclosingClass;
+"Ljava/lang/ClassNotFoundException;
+"Ljava/lang/IllegalAccessException;
+"Ljava/util/NoSuchElementException;
+"LogAIDLConnection RemoteException!
+"No need show notification bar for 
+"Query TAGLOG_TABLE selectionStr = 
+"The command from mdlog is error : 
+"Unsupported set NOTIFICATION value
+"before tag need restart logType = 
+"check find EE path, reset it to : 
+"com.mediatek.log.connsysfw.enabled
+"com.mediatek.log.connsysfw.maxsize
+"com.mediatek.syslogger.taglog.size
+"createTargetFolderForFileInfoTable
+"doZip fail fro listLogInfo == null
+"drop table if exists loginfo_table
+"getSavingPath() modemSavingPath = 
+"isNetworkLogRohcCompressionSupport
+"other exception no need modem logs
+"ro.vendor.mtk_protocol1_rat_config
+"set_iq_dump_running_time_ value = 
+"showLogNotControlledWarningDialog.
+"showWaitingDialog() ->  message = 
+"wait time out for file dependence!
+"waitMdLogReady, isModemLogReady = 
+# MyHandler handleMessage --> start 
+# is not existes, no need do delete!
+# is showing, no need show any more!
+#-$$Nest$fgetmClientSocketThreadList
+#-$$Nest$mcurrentStorageStatusChange
+#-$$Nest$sfgetsUpdateMediaFileResult
+#-$$Nest$sfputsUpdateMediaFileResult
+#-->getAvailableStorageSize(), path=
+#-->getLogPath() isNeedParentPath = 
+#-->getRunningLogPath(), mLogType = 
+#-->getValueFromServer(), command = 
+#-->stopRecording(), logTypeCluster=
+#/sys/class/BOOT/BOOT/boot/boot_type
+#Can not zip file into a null stream
+#Click OK in memory dump done dialog
+#DebugLoggerUI/LogFolderListActivity
+#FFE4E1
+#It is not device owner, do nothing!
+#Landroid/content/BroadcastReceiver;
+#Landroid/content/ServiceConnection;
+#Landroid/content/SharedPreferences;
+#Landroid/content/pm/PackageManager;
+#Landroid/content/res/Configuration;
+#Landroid/os/IBinder$DeathRecipient;
+#Landroid/os/storage/StorageManager;
+#Landroid/preference/ListPreference;
+#Landroid/view/View$OnClickListener;
+#Lcom/debug/loggerui/LinearColorBar;
+#Lcom/debug/loggerui/MainActivity$1;
+#Lcom/debug/loggerui/MainActivity$2;
+#Lcom/debug/loggerui/MainActivity$3;
+#Lcom/debug/loggerui/MainActivity$4;
+#Lcom/debug/loggerui/MainActivity$5;
+#Lcom/debug/loggerui/MainActivity$6;
+#Lcom/debug/loggerui/MainActivity$7;
+#Lcom/debug/loggerui/MainActivity$8;
+#Lcom/debug/loggerui/MainActivity$9;
+#Lcom/log/handler/instance/ModemLog;
+#Ldalvik/annotation/EnclosingMethod;
+#Lvendor/mediatek/hardware/lbs/ILbs;
+#Lvendor/mediatek/hardware/log/ILog;
+#Something format error eventType = 
+#[Landroid/os/storage/StorageVolume;
+#android.intent.action.MEDIA_MOUNTED
+#android.intent.action.MEDIA_REMOVED
+#com.mediatek.log.modem.ee.autoreset
+#com.mediatek.log.modem.totalmaxsize
+#com.mediatek.log.taglog.zipfilepath
+#create fail as NullPointerException
+#delete(), file.getAbsolutePath() = 
+#fileTree is null or does not exist!
+#getStartCommand() conditionAsRat = 
+#getStartCommand() conditionRsRat = 
+#getStartCommand() txbsrpRatVaule = 
+#getStopCommand() rxTypeParameter = 
+#initCCBGearList(), currentGearId = 
+#isNeedTag ? true, for just copy db!
+#mLogAIDLService.setCallback() done!
+#mLogHIDLService.setCallback() done!
+#mUIHandler -> handleMessage what = 
+#new excepion from db_history, exp =
+#send expception happened broadcast.
+#set_file_size_ newLogFileSizeStr = 
+#showLogSettingsInfoDialog titile = 
+#startTagLogManager--> isInitDone = 
+$-$$Nest$fgetmAlwaysTagModemLogEnable
+$-$$Nest$fgetmClearLogProgressHandler
+$-$$Nest$fputmWaitingRefreshStatusBar
+$-->changeLogRunningStatus(), enable?
+$-->getLogPath(), setNewSourcePath = 
+$-->mTaglogManagerHandler msg.what = 
+$-->outputBufferLogs, targetFolder = 
+$-->startRecording(), logTypeCluster=
+$-->updateLogFilesInMediaProviderSync
+$-->updateStartRecordingTime(), time=
+$<--getPathFromFileTree() fileTree = 
+$Before show dialog, isFinishingFlag=
+$CheckFileState, break for timeOut = 
+$DebugLoggerUI/DynamicNotificationBar
+$DebugLoggerUI/TagLog/LogFilesManager
+$DebugLoggerUI/dynamic/DynamicHandler
+$Landroid/bluetooth/BluetoothAdapter;
+$Landroid/content/pm/ApplicationInfo;
+$Landroid/graphics/drawable/Drawable;
+$LbsAIDLConnection get binder failed!
+$Lcom/debug/loggerui/MainActivity$10;
+$Lcom/debug/loggerui/MainActivity$11;
+$Lcom/debug/loggerui/MainActivity$12;
+$Lcom/debug/loggerui/MainActivity$13;
+$Lcom/debug/loggerui/MainActivity$14;
+$Lcom/debug/loggerui/MainActivity$15;
+$Lcom/debug/loggerui/MainActivity$16;
+$Lcom/debug/loggerui/MainActivity$17;
+$Lcom/debug/loggerui/MainActivity$18;
+$Lcom/debug/loggerui/MainActivity$19;
+$Lcom/debug/loggerui/MainActivity$20;
+$Lcom/debug/loggerui/MainActivity$21;
+$Lcom/debug/loggerui/taglog/TagLog$1;
+$Lcom/debug/loggerui/taglog/TagLog$2;
+$Lcom/log/handler/instance/BTHostLog;
+$Lcom/log/handler/instance/MobileLog;
+$Ldalvik/annotation/MethodParameters;
+$Ljava/lang/IllegalArgumentException;
+$LogAIDLConnection SecurityException!
+$LogAIDLConnection get binder failed!
+$MSG_IQ_DUMP_COPY iqDumpCopyReason = 
+$MSG_IQ_DUMP_STOP iqDumpStopReason = 
+$Method setCallback is unimplemented.
+$Modem Log is not Ready , wait for 5s
+$Please input a valid integer value (
+$Query FILEINFO_TABLE selectionStr = 
+$Receive clear_log command,, target= 
+$SENCIA_LTE_START_COMMAND_FORMAT_MAPS
+$VALUES
+$android.intent.action.BOOT_COMPLETED
+$com.mediatek.log.bthost.totalmaxsize
+$com.mediatek.log.mobile.totalmaxsize
+$executeCommand -> restoreAllCommands
+$finally Fail to close linkfile file.
+$getNeedTagPath() modemNeedTagPath = 
+$getStartCommand() rxTypeParameter = 
+$mClearLogProgressHandler msg.what = 
+$ro.vendor.connsys.dedicated.log.port
+$setCustomSelectionActionModeCallback
+$set_iq_dump_auto_stop_mdlog_enabled_
+$values
+% is not a Command or Actions name in 
+%-$$Nest$fgetmDefaultSharedPreferences
+%-$$Nest$fgetmNtRohcTotalFileNumberPre
+%-$$Nest$minitLogsForServiceFirstStart
+%-$$Nest$misCurrentRunningStageChanged
+%<--insertTaglogInfo() done, result = 
+%ArrayIndexOutOfBoundsException error!
+%Begin to monitor log folder status...
+%DebugLoggerUI/TagLog/ExceptionMonitor
+%DebugLoggerUI/TagLog/StatusBarHandler
+%DebugLoggerUI/dynamic/DynamicActivity
+%Fail to get application version name.
+%IQDump get stop cmd null, just return
+%Init log config, logCustomizedPath ? 
+%Is emulated and volumeInfo.getId() : 
+%KEY_LOG_RUNNING_STATUS_IN_SYSPROP_MAP
+%Landroid/os/IHwBinder$DeathRecipient;
+%Landroid/preference/PreferenceScreen;
+%Landroid/text/style/RelativeSizeSpan;
+%Landroid/view/ViewGroup$LayoutParams;
+%Lcom/debug/loggerui/taglog/ModemLogT;
+%Lcom/log/handler/instance/GPSHostLog;
+%Lcom/log/handler/instance/NetworkLog;
+%LogStatus is changed. newLogStatus = 
+%Method sendToServer is unimplemented.
+%No log infor need to do, just return!
+%RefreshStorageAsyncTask is cancelled.
+%Storage status changed, update UI now
+%There is no any sub-node for Group : 
+%^(\d+\(\d+(\.\d+)?,\d+(\.\d+)?\);?)+$
+%android.bluetooth.adapter.extra.STATE
+%android.hardware.usb.action.USB_STATE
+%android.intent.action.ACTION_SHUTDOWN
+%android.intent.action.MEDIA_UNMOUNTED
+%checkConfigFileUpdated: the value of 
+%checkZip FileNotFoundException happen
+%com.android.externalstorage.documents
+%com.mediatek.log.notification.enabled
+%executeCommand result, sendSuccess = 
+%executeDynamicCommand() start. file: 
+%expTime not match, mZzInternalTime = 
+%finally Fail to close sysConfig file.
+%getNeedTagPath() isExistBootBinFile? 
+%getSavingParentPath() mdParentPath = 
+%receiveFromServer timeout, command = 
+%set_modem_log_configure_ configure = 
+%showServiceNotification(), context = 
+%targetFile is null or doesn't exist: 
+%vendor.mdl_coll.mtk.sd_logging_status
+&, 1:starting; 2:stopping; 3:restarting
+&-$$Nest$fgetmClearLogWaitingStopDialog
+&-$$Nest$fputmClearLogWaitingStopDialog
+&-$$Nest$fputmIsModemResetDialogShowing
+&-$$Nest$mgetIQDumpTimeFromMdlog1Folder
+&-->getFilesFromFolder() parent = null!
+&-->getLogInformationFromDB, logPath = 
+&-->getPathFromFileTree() beforeTime = 
+&-->restartRecording(), logTypeCluster=
+&-->treatLogFiles() logInfoList.size = 
+&;L@L
+&<--executeCommand result, isSuccess = 
+&CheckFileState, break for isAllDone = 
+&DebugLoggerUI/TagLog/TagEEResultReport
+&Fail to select the given mode, ignore.
+&Invalid configuration from adb command
+&Invalid set total log size parameter: 
+&Landroid/media/MediaScannerConnection;
+&Landroid/preference/PreferenceManager;
+&Landroid/util/AndroidRuntimeException;
+&LbsAIDLService NoSuchElementException!
+&Lcom/debug/loggerui/MainActivity$21$1;
+&Lcom/debug/loggerui/taglog/BTHostLogT;
+&Lcom/debug/loggerui/taglog/MobileLogT;
+&Lcom/debug/loggerui/taglog/TagLogData;
+&Lcom/debug/loggerui/utils/FileMonitor;
+&Lcom/debug/loggerui/utils/ThinmdUtils;
+&Lcom/log/handler/instance/MobileLog$1;
+&Ljava/util/concurrent/ExecutorService;
+&Receive String Value from client is : 
+&Receive dynamic settings adb command: 
+&SocketServer is not running, start it!
+&UpdateAdvancedSettings for mode index:
+&android.provider.Telephony.SECRET_CODE
+&com.debug.loggerui.taglog.notification
+&fail for mdlog not start dump in 3mins
+&isAutoTest()-> Monkey running flag is 
+&mExpPath = null or empty, just return!
+&mdlog start fail, no need start IQDump
+&modemLogMode in config file is invalid
+&params are not valid! exp_path is null
+&parser limitedPackageSizeStr failed : 
+&restartRecording() affectLogCluster = 
+&ro.vendor.mtk_single_bin_modem_support
+&setBTFirmwareLogLevel. btFWLogLevel = 
+&setResponseFromServer() mServerName = 
+&set_iq_dump_delay_start_time_ value = 
+&syncHistoryInfoToDB() : historyPath = 
+&vendor.mediatek.hardware.lbs@1.0::ILbs
+&vendor.mediatek.hardware.log@1.0::ILog
+&wait modemlog dump start, wait time = 
+' all file is filter out! For expTime = 
+' and 
+', contain in zzInternal file zzWords = 
+', neededLogFolder.listFiles().length = 
+'-$$Nest$fgetmNtPackageSizeLimitationPre
+'-->needStartLogAtBootTime(), needStart=
+'-->showMemoryDumpDone(), modemEEPath = 
+'<--getValueFromServer(), serverValue = 
+'DebugLoggerUI/TagLog/TagLogIntentParser
+'DebugLoggerUI/dynamic/DynamicController
+'Is not emulated and diskInfo.getId() : 
+'Is not emulated and diskInfo.getId() = 
+'It is Thin Modem Project, iqDumpTime = 
+'Landroid/app/INotificationManager$Stub;
+'Landroid/app/Notification$BigTextStyle;
+'Landroid/preference/CheckBoxPreference;
+'Landroid/preference/EditTextPreference;
+'Landroid/preference/PreferenceActivity;
+'Landroid/preference/PreferenceCategory;
+'Landroid/preference/PreferenceFragment;
+'Landroid/text/method/NumberKeyListener;
+'Lcom/debug/loggerui/taglog/GPSHostLogT;
+'Lcom/debug/loggerui/taglog/LogTManager;
+'Lcom/debug/loggerui/taglog/ModemLogT$1;
+'Lcom/debug/loggerui/taglog/NetworkLogT;
+'Lcom/debug/loggerui/taglog/TagLogUtils;
+'Lcom/log/handler/instance/ConnsysFWLog;
+'Lcom/log/handler/instance/VendorHalLog;
+'Lorg/xmlpull/v1/XmlPullParserException;
+'Press cancel in memory dump done dialog
+'The min size for modem log file is 50M.
+'There is no any sub-node for Actions : 
+'Waiting currentLogPath timeout for 15s!
+'advanced_rx_iq_dump_settings_preference
+'android.intent.action.DEVICE_STORAGE_OK
+'android.intent.action.MEDIA_BAD_REMOVAL
+'com.debug.loggerui.dynamic.notification
+'com.mediatek.log.connsysfw.totalmaxsize
+'create fail as IllegalArgumentException
+'createLinkFiles: linkFilesMap count = 0
+'fail for mdlog stopped when ee happened
+'finally Fail to close localConfig file.
+'isAffectCurrentLogType = false, ignore.
+'isReceiveDumpStart ? true,exceptTime : 
+'success for MD_BOOT_UP_FAIL,not do dump
+'zipFile(), LogInformation, srcRootPath=
+()TV;
+(-$$Nest$mupdateClearLogImageButtonStatus
+(-->dealWithAdbCommand(), logTypeCluster=
+(-->getPathFromFileTree() isFromReboot = 
+(-->reportTaglogResult(), isSuccessful = 
+(-->resumeTag(), taglogDataList.size() = 
+(1T#t
+(8c062e3044dfa782aa50cbe7757b73c0b831e5fd
+(<T00
+(>n )
+(ACTION_LOG_STATE_CHANGED : failReason = 
+(BTPI
+(Ep u
+(Fail to close opened customization file.
+(IQDump get check cmd null, return false.
+(Invalid value from set_iq_dump_mode_ cmd
+(Landroid/database/sqlite/SQLiteDatabase;
+(Lcom/debug/loggerui/LogFileListActivity;
+(Lcom/debug/loggerui/file/LogFileManager;
+(Lcom/debug/loggerui/framework/LogConfig;
+(Lcom/debug/loggerui/taglog/CommonTagLog;
+(Lcom/debug/loggerui/taglog/db/DBManager;
+(Lcom/debug/loggerui/utils/ExceptionInfo;
+(Ljava/nio/file/attribute/GroupPrincipal;
+(Lvendor/mediatek/hardware/lbs/ILbs$Stub;
+(Lvendor/mediatek/hardware/lbs/V1_0/ILbs;
+(Lvendor/mediatek/hardware/log/ILog$Stub;
+(Lvendor/mediatek/hardware/log/V1_0/ILog;
+(Please input a valid integer value (100~
+(Please input a valid integer value (600~
+(Service is not bind ok in 300000 seconds
+(The format of Action is error! action = 
+(The max size for modem log file is 200M.
+(There is no any sub-node for category : 
+(Unsupported set ENVIRONMENT CHECK value!
+([Ljava/nio/file/attribute/FileAttribute;
+(addAdditionalFiles(), connsysDumpFile = 
+(android.intent.action.DEVICE_STORAGE_LOW
+(bte exception happened when show dialog!
+(checkBinValid fail for read IOException 
+(checkItBeFilter() = true, filterwords = 
+(com.debug.loggerui.REMAINING_STORAGE_LOW
+(com.debug.loggerui.framework.LogReceiver
+(com.mediatek.log.modem.autoreset.enabled
+(com.mediatek.mdlogger.AUTOSTART_COMPLETE
+(d253174e3797cf8e912493fd18a7b0dc9336cbe3
+(fail for mdlog not finish dump in 10mins
+(iae exception happened when show dialog!
+(initLogItemList() mLogItemList.size() = 
+(initLogsForBootup(), mIsDoingInitLogs = 
+(isNeedZipModemLog ? false. mIsModemEE = 
+(no need stop logs for mLogTypeRestart = 
+(recordFilterPath exception happened for 
+(setBTStackLogEnable. btStackLogEnable = 
+) is error!
+), RAT (
+)-->getPathFromFileTree() logFolderPath = 
+)-->insertFileInfo(), fileinfoList length=
+)/data/bt_log/debuglogger/connsyslog/bthci
+)<--getRunningLogPath(), runningLogPath = 
+)DebugLoggerUI/DebugLoggerUIServiceManager
+)DebugLoggerUI/SettingsPreferenceFragement
+)DebugLoggerUI/TagLog/LogInstanceForTaglog
+)DebugLoggerUI/dynamic/DynamicMenuActivity
+)DebugLoggerUI/dynamic/NotificationManager
+)Fail to queryTaglogTable! selectionStr = 
+)Init log config, isModemLogAutoResetEE ? 
+)It is not device owner, do not stop logs!
+)Landroid/database/sqlite/SQLiteException;
+)Landroid/preference/MultiCheckPreference;
+)Landroid/view/WindowManager$LayoutParams;
+)Lcom/debug/loggerui/taglog/ConnsysFWLogT;
+)Lcom/debug/loggerui/taglog/TagLogManager;
+)Lcom/log/handler/LogHandlerUtils$LogType;
+)Ljava/lang/UnsupportedOperationException;
+)LogAIDLConnection NoSuchElementException!
+)LogNotControlledWarningDialog is clicked!
+)Monitor bt statue changed event. State = 
+)No log type was enabled in settings page.
+)Service is init! and mHasDoneInitServe = 
+)Unsupported set PACKAGE LIMITATION value!
+)at+egcmd=4897,6,"FE000000DUMP_CC_INDEX03"
+)at+egcmd=4897,6,"FE000000DUMP_CC_INDEX0F"
+)at+egcmd=4897,6,"FE010000DUMP_CC_INDEX0F"
+)at+egcmd=4897,6,"FE020000DUMP_CC_INDEX03"
+)at+egcmd=4898,RX_TYPE,"01DUMP_CC_INDEX00"
+)at+egcmd=4898,RX_TYPE,"01DUMP_CC_INDEX01"
+)checkConfigFileUpdated: keys are not same
+)com.mediatek.log2server.EXCEPTION_HAPPEND
+)expType = null,so isSpecialMdExp = false!
+)getBootUpLogPath(), allMdBootUpLogPath = 
+)getCanBeDeletedFileList() taglogFolder = 
+)getTaglogFromDb, listTaglogData.size() = 
+)hy<<Zx<<ZzyZZZZZZZ
+)md_log_iq_dump_settings_preference_screen
+)monitor modem abnormal event, iMonitor ? 
+)new excepion from t_taglog history, exp =
+)no need start logs for mLogTypeRestart = 
+)replaceText fail for file content is null
+)request new taglog from db_history, path=
+)update fail, for database or disk is full
+)vendor$mediatek$hardware$lbs$ILbsCallback
+)vendor$mediatek$hardware$log$ILogCallback
+* error for responseStr include +CME ERROR!
+* wait Modem dump start cost too much time!
+*-$$Nest$mshowLogNotControlledWarningDialog
+*-->insertTaglogInfo(), taglogtable is null
+*-->updateLogFolderMonitor(), isLogRunning=
+*<--getGlobalRunningStage(), current stage=
+*<--insertFileInfo() done. fileIndexlist = 
+*>;)V
+*>;>;
+*AT+EGCMD=6, 255, "NL1_NL1_TX_SIB_DUMP_LEN"
+*DebugLoggerUI/TagLog/DatabaseManagerHelper
+*Exception happended while closing socket: 
+*Invalid for click a hidden UI type hidden.
+*It is not device owner, do not start logs!
+*Landroid/content/SharedPreferences$Editor;
+*Landroid/database/sqlite/SQLiteOpenHelper;
+*Landroid/net/LocalSocketAddress$Namespace;
+*Landroid/widget/LinearLayout$LayoutParams;
+*Lcom/debug/loggerui/LogFileListActivity$1;
+*Lcom/debug/loggerui/LogFileListActivity$2;
+*Lcom/debug/loggerui/LogFileListActivity$3;
+*Lcom/debug/loggerui/LogFileListActivity$4;
+*Lcom/debug/loggerui/LogFileListActivity$5;
+*Lcom/debug/loggerui/LogFolderListActivity;
+*Lcom/debug/loggerui/framework/LogReceiver;
+*Lcom/debug/loggerui/taglog/LogInformation;
+*Lcom/debug/loggerui/taglog/db/TaglogTable;
+*Ljava/lang/ArrayIndexOutOfBoundsException;
+*Log service is ready, release UI blocking.
+*There is something wrong with time record!
+*Waiting check log folder been interrupted.
+*[Lcom/log/handler/LogHandlerUtils$LogType;
+*dealWithCommandParameters() start. value: 
+*fail for not find dump folder in file tree
+*fail to isContentEquals(), exception info:
+*fields count in ZZ_INTERNAL file are not 9
+*fileList size is 0, no need update MTP db.
+*get lbs server fail for mtk_mnld2mtklogger
+*getCanBeDeletedFileList() logParentPath = 
+*getStartCommand() conditionTsParameter1 = 
+*insert fail, for SQLiteException happened!
+*isNeedTag ? false, for taglog is disabled!
+*security exception save config file error!
++ mNativeStateHandler receive message, what=
++-$$Nest$fgetmLogFolderMonitorThreadStopFlag
++-$$Nest$smupdateLogFilesInMediaProviderSync
++Array element is not of the expected length
++CME ERROR
++Device is shutdown, ignore storage changes!
++Fail to query queryFileIds! selectionStr = 
++Init log config, notificationEnableValue ? 
++Landroid/content/ActivityNotFoundException;
++Lcom/debug/loggerui/taglog/Customer1TagLog;
++Lcom/debug/loggerui/taglog/LogFilesManager;
++Lcom/debug/loggerui/taglog/StatusBarNotify;
++Lcom/debug/loggerui/taglog/TagLogManager$1;
++Lcom/log/handler/connection/ILogConnection;
++Ljava/nio/file/attribute/FileAttributeView;
++Log is running, so start monitor log folder
++Lvendor/mediatek/hardware/lbs/ILbsCallback;
++Lvendor/mediatek/hardware/log/ILogCallback;
++Service is not connect & re-connect failed!
++Show waiting checking log files dialog now.
++The format for mFilterFileInfoStr is error!
++[Lcom/debug/loggerui/taglog/db/TaglogTable;
++advanced_tx_bsp_iq_dump_settings_preference
++com.android.documentsui.files.FilesActivity
++getTriggerTime format is error,zzTimeStr = 
++mLbsAIDLCallbackService.setCallback() done!
++set_mblog_sub_node,/proc/net/wlan/dbgLevel,
++startGetMDParams(), isGpsLocationSupport = 
++stop connsys log,for SD card is almost full
++stopNotificationBar, startTotalFileCount = 
+,  itemPath: 
+, .arch = 
+, .ptr = 
+, File = 
+, LogFileaName = 
+, UiType = 
+, add the latest file = 
+, affectLogPathType :
+, allModemLogPath = 
+, and logType = 
+, applicationInfo.uid = 
+, arg1=
+, arg2=
+, autoStart?
+, autostart = 
+, beforTime = 
+, beforeTime=
+, but it is 
+, by selectstr = 
+, cmdValue: 
+, command=
+, conditionAsCcIndex = 
+, conditionAsRxCaptureMode = 
+, conditionAsRxPath = 
+, conditionPdChannelType = 
+, conditionPdPoint = 
+, conditionPdStartSymbol = 
+, conditionRsDssrc = 
+, conditionRsEndTime = 
+, conditionRsStartTime = 
+, conditionTsParameter2 = 
+, conditionTsParameter3 = 
+, conditionTsParameter4 = 
+, currentLogPath :
+, currentLogPathType :
+, data = 
+, dbFileName = 
+, dbName=
+, dbPath = 
+, dest = 
+, dumpCCIndex = 
+, dumpCCIndexParameter = 
+, duration = 
+, emmcSupport = 
+, exist?
+, externalLogPath :
+, failLogTypes = 
+, failType = 
+, fgsType: 
+, file.lastModified() = 
+, fileList = 
+, fileList.size = 
+, fileListStr = 
+, fileRelativePath = 
+, fileid = 
+, filelist = 
+, for 
+, for file 
+, for it is other taglog
+, for logtype = 
+, free size=
+, getEntry() = 
+, in 
+, inforStr = 
+, internalLogPath :
+, intervalTime = 
+, isFileInDependence ? 
+, isModemLogControlled ? 
+, isModemResetDialogShowing=
+, isStackLogEnabled = 
+, isUnmountEvent :
+, isUserAMonkey=
+, isWaitingResponse = 
+, itemPath: 
+, logCluster= 
+, logSize=
+, mAvailableStorageSize = 
+, mDBFileName:
+, mDBPath:
+, mDBZZFileName:
+, mExpPath = 
+, mExpTime = 
+, mExpTime: 
+, mFileCount:
+, mFileList:
+, mFileProgress:
+, mFromWhere:
+, mIsAlreadySendShutDown ?
+, mIsFromException = 
+, mIsNeedAllLogs = 
+, mIsNeedAllLogs:
+, mIsNeedZip = 
+, mIsNeedZip:
+, mIsSpecialModemExp = 
+, mIsTimeoutFlushLog=
+, mLastSDStatusChangedTime = 
+, mLevel:
+, mLogType:
+, mNeedTag:
+, mNeedlogType:
+, mOriginalPath:
+, mReason:
+, mSourcePath:
+, mState:
+, mTaglogFolderSuffix = 
+, mTaglogTargetFolder = 
+, mTaglogType = 
+, mTargetFile:
+, mTargetfolder:
+, mTreatment:
+, message = 
+, modemLogRunningMode = 
+, modemLogStatus = 
+, msg = 
+, needLogType = 
+, needNotifyModemLog=
+, neededLogFolder = 
+, new state = 
+, newUsbConnected=
+, newUsbMode=
+, no need zip again.
+, number = 
+, old status = 
+, oldUSBModeValue=
+, oldUsbConnected=
+, path = 
+, reason=
+, reason=[
+, responseStr = 
+, runningLogPath = 
+, rxType = 
+, senciaVaule = 
+, size=
+, string=
+, sucessLogTypes = 
+, sucessType = 
+, tagFolder = 
+, taglogFolder =
+, taglogState = 
+, targetFilePath = 
+, targetFolder = 
+, timeout = 
+, to 
+, totalLogSize=
+, treatMent = 
+, txbsrpBBLayerNum1 = 
+, txbsrpBBLayerNum2 = 
+, txdfeCC = 
+, txdfePath = 
+, txdfePoint = 
+, usbConnected=
+, value: 
+, zzName=
+, zzTime = 
+,-->treatLogFilesStart() get fielList from DB
+,<--setLogFolderToFileTree() fileList.size = 
+,<--updateLogFilesInMediaProviderSync() Done.
+,APK private file root sConfigFilePathRoot = 
+,Action is null or format is error! action = 
+,Can not find config file, use default value.
+,Fail to query fileinfoTable! selectionStr = 
+,Get a self-kill command. Need to kill me now
+,IOException while sending command to native.
+,Invalid set network package size parameter: 
+,LbsAIDLConnection get callbackBinder failed!
+,Lcom/debug/loggerui/LogFileListActivity$5$1;
+,Lcom/debug/loggerui/LogFolderListActivity$1;
+,Lcom/debug/loggerui/LogFolderListActivity$2;
+,Lcom/debug/loggerui/LogFolderListActivity$3;
+,Lcom/debug/loggerui/LogFolderListActivity$4;
+,Lcom/debug/loggerui/LogFolderListActivity$5;
+,Lcom/debug/loggerui/framework/AEEConnection;
+,Lcom/debug/loggerui/taglog/ExceptionMonitor;
+,Lcom/debug/loggerui/taglog/db/FileInfoTable;
+,Lcom/debug/loggerui/taglog/db/TaglogTable$1;
+,Phone storage is low now. What should I do? 
+,Please set FR1 total CC number for scenario(
+,SocketListenHandler receive message, what = 
+,Stop IQ Dump failed for ATCMD excute failed!
+,Taglog duration format error! durationStr = 
+,The intent for taglog is error, just return!
+,The modemEEPath is null or formart is error!
+,Zy=yKK
+,Zz=yKK
+,ccbBufferConfigureListStr=
+,ccbID=
+,com.mediatek.log.always.tag.modemlog.enabled
+,com.mediatek.telephony.MtkTelephonyManagerEx
+,controlledStatus=
+,expTimeInHistory = 
+,for value =
+,getAllRunningLogTypes() runningTypes.Size = 
+,i-iKiK
+,isAGOProject ? 
+,isCCBFeatureSupport =
+,lastTimeReceiveDumpStart : 
+,mIsNeedAllLogs = 
+,newValue:
+,obj = 
+,onCreateContextMenu sSwitchPre.getTitle() = 
+,retry as RESERVED
+,set_iq_dump_auto_stop_mdlog_enabled value = 
+,xZZZZ
+,zZyii
+-$$Nest$fgetmActivity
+-$$Nest$fgetmAdapter
+-$$Nest$fgetmBTStackLogCheckBox
+-$$Nest$fgetmBtnMore
+-$$Nest$fgetmBtnRestore
+-$$Nest$fgetmBtnUpdate
+-$$Nest$fgetmCmdNode
+-$$Nest$fgetmContext
+-$$Nest$fgetmDialogShowingMaps
+-$$Nest$fgetmFileManagerHandler
+-$$Nest$fgetmFilterFileInfoStr
+-$$Nest$fgetmFilterPath
+-$$Nest$fgetmFreeStorageText
+-$$Nest$fgetmHandler
+-$$Nest$fgetmIQDumpHandler
+-$$Nest$fgetmIsAutoTest
+-$$Nest$fgetmIsClearing
+-$$Nest$fgetmIsDestroyed
+-$$Nest$fgetmIsServiceInitDone
+-$$Nest$fgetmIsTaglogClicked
+-$$Nest$fgetmListView
+-$$Nest$fgetmLock
+-$$Nest$fgetmLogFolderMap
+-$$Nest$fgetmLogItemList
+-$$Nest$fgetmLogStatusMaps
+-$$Nest$fgetmLogSwitchPreMap
+-$$Nest$fgetmMbLogSizeLimitPre
+-$$Nest$fgetmMdLogSizeLimitPre
+-$$Nest$fgetmMessageHandler
+-$$Nest$fgetmNtLogSizeLimitPre
+-$$Nest$fgetmNumSelected
+-$$Nest$fgetmSDCardPathStr
+-$$Nest$fgetmSavePathStr
+-$$Nest$fgetmSavePathText
+-$$Nest$fgetmSdcardRatioBar
+-$$Nest$fgetmSdcardSize
+-$$Nest$fgetmServiceHandler
+-$$Nest$fgetmSettingsMenuItem
+-$$Nest$fgetmSharedPreferences
+-$$Nest$fgetmStatusBarId
+-$$Nest$fgetmSubMessageHandler
+-$$Nest$fgetmTagImageButton
+-$$Nest$fgetmTaglogEnable
+-$$Nest$fgetmTaglogList
+-$$Nest$fgetmTimeMillisecond
+-$$Nest$fgetmTypeLogLayout
+-$$Nest$fgetmUIHandler
+-$$Nest$fgetmUILockNumber
+-$$Nest$fgetmUsedStorageText
+-$$Nest$fgetmZipFileTotalCount
+-$$Nest$fgetmZippedFileCount
+-$$Nest$fputmFilterFileInfoStr
+-$$Nest$fputmIsAutoTest
+-$$Nest$fputmIsClearing
+-$$Nest$fputmIsExecuteSuccess
+-$$Nest$fputmIsIqDumpStarted
+-$$Nest$fputmIsTaglogClicked
+-$$Nest$fputmNumSelected
+-$$Nest$fputmSDCardPathStr
+-$$Nest$fputmSavePathStr
+-$$Nest$fputmSdcardSize
+-$$Nest$fputmService
+-$$Nest$fputmSubLogList
+-$$Nest$fputmTimeMillisecond
+-$$Nest$fputmTimeout
+-$$Nest$fputmUILockNumber
+-$$Nest$manalyzeReason
+-$$Nest$mchangeLogRunningStatus
+-$$Nest$mchangeWaitingDialog
+-$$Nest$mcheckBinValid
+-$$Nest$mcheckPath
+-$$Nest$mcheckRemainingStorage
+-$$Nest$mclearLogs
+-$$Nest$mcreateProgressDialog
+-$$Nest$mdisabledAllButton
+-$$Nest$mdismissProgressDialog
+-$$Nest$mdoInit
+-$$Nest$mgetMDFilterName
+-$$Nest$minitLogItemList
+-$$Nest$minitSubLogView
+-$$Nest$minitViewByMDParams
+-$$Nest$misIQDumpFeatureSupport
+-$$Nest$misLogStatusChanged
+-$$Nest$mlisten
+-$$Nest$mmanagerBTLog
+-$$Nest$mnotifyNewException
+-$$Nest$mreceiveDumpStart
+-$$Nest$mrecordFilterPath
+-$$Nest$mrefreshSdcardBar
+-$$Nest$mresetModem
+-$$Nest$mrestoreFilter
+-$$Nest$msetLogStorageEntries
+-$$Nest$msetTimeText
+-$$Nest$mshowFilterList
+-$$Nest$mshowLowStorageDialog
+-$$Nest$mshowToastMsg
+-$$Nest$mshowWaitingDialog
+-$$Nest$mshowWarningDialog
+-$$Nest$mstartLogs
+-$$Nest$mstartRecording
+-$$Nest$mstartTimer
+-$$Nest$mstopLogs
+-$$Nest$mstopRecording
+-$$Nest$mstopTimer
+-$$Nest$mstopWaitingDialog
+-$$Nest$mtagLogs
+-$$Nest$mupdateFilter
+-$$Nest$mupdateTitle
+-$$Nest$mupdateUI
+-$$Nest$sfgetsLock
+-$$Nest$sfputsInvokeOemDone
+-$$Nest$sfputsRespLen
+-$$Nest$smgetResLen
+-, return empty to avoid NullPointerException.
+-->ReceiverHandler msg.what = 
+-->beginTag
+-->beginTagLog(), tagString=
+-->checkConfig()
+-->checkDoFileManager
+-->checkPath(), path=
+-->copyFile() from 
+-->createSopFile
+-->createTagProgressDialog()
+-->dismissTagProgressDialog()
+-->doCopy() from 
+-->doCut() from 
+-->doDelete() for 
+-->doFilesManager
+-->doInit() for Intent
+-->doZip LogInformation for 
+-->doZip from 
+-->executeCommand(), command = 
+-->getDefalueInternalSdPath()
+-->getDefaultExternalSdPath()
+-->getLogPath(), logPath = 
+-->getPathFromFileTree()
+-->hideTagLogFromStatusBar()
+-->init start.
+-->initConfig() from 
+-->initDefaultConfig()
+-->initLogStatus()
+-->initViews()
+-->lockUI
+-->onBind()
+-->onCreate()
+-->onDestroy()
+-->onResume
+-->onStartCommand()
+-->prepareNeededLogFiles()
+-->refreshSdcardBar()
+-->releaseUI
+-->restartLogs
+-->resumeTag
+-->setCurrentMode(), newMode=
+-->setLogFolderToFileTree()
+-->setTargetForLogFiles
+-->setZipFilePath, zipFilePath=
+-->showZipProgressStatusBar()
+-->treatLogFilesStart()
+-->update db table: 
+-->updateUI(), Update UI Start
+--onTimeout(), startId: 
+-<K-=x=zy
+-AT+EGCMD=6, 2, "NL1_NL1_TX_SIB_DUMP_PORT_NUM"
+-Configure Always Tag ModemLog value invalid: 
+-Fail to get detail log path string for type: 
+-GPS log recycle size string parse to int fail
+-I?-K
+-I@-K
+-IL-IL-IL-IL-IL-IM-IL-IL-IL-IL
+-IL-IL-IL-IL-IL-IM-IL-IL-IL-IL-IL-IL
+-Init log config, autoResetModemEnableValue ? 
+-KK-.
+-KK/K
+-Landroid/view/inputmethod/InputMethodManager;
+-Lcom/debug/loggerui/taglog/LogFilesManager$1;
+-Lcom/debug/loggerui/taglog/StatusBarNotify$1;
+-Lcom/debug/loggerui/taglog/StatusBarNotify$2;
+-Lcom/debug/loggerui/taglog/TagEEResultReport;
+-Lcom/debug/loggerui/taglog/TagLogInformation;
+-Lcom/debug/loggerui/taglog/db/MySQLiteHelper;
+-Lcom/log/handler/LogHandlerUtils$ILogExecute;
+-Ljava/lang/reflect/InvocationTargetException;
+-Ljava/nio/file/attribute/PosixFilePermission;
+-Please input a valid integer value (0~65535).
+-Please input a valid integer value (2~65535).
+-Remove waiting checking log files dialog now.
+-SocketMessageHandler receive message, what = 
+-Start IQ Dump failed for ATCMD excute failed!
+-X=-X
+-[Lcom/debug/loggerui/taglog/db/FileInfoTable;
+-checkConfigFileUpdated: file size is not same
+-com.mediatek.log.monitor.modem.abnormal.event
+-exception happened when cancel waitingdialog.
+-getStartCommand() conditionPdBblayerRfpath = 
+-iiL-xiK
+-j\-K
+-not get any IQDump start command, just return
+-preference.getKey().equals(KEY_MD_MODE) mode=
+-restart fail, reset not do tag for logtype = 
+-typelogDone, just return! for fileInfo = null
+-updateLogFilesInMediaProviderSync() time out!
+-x-I=
+. -->RefreshStorageAsyncTask.refreshStatusBar()
+. Rs = 
+. isNeedFilter ? 
+., new excepion from db_history, dbFolderPath =
+.ClassCastException mNotificationManager error!
+.LZ<Z
+.Landroid/view/WindowManager$BadTokenException;
+.Lcom/debug/loggerui/LogFolderListActivity$5$1;
+.Lcom/debug/loggerui/MainActivity$UpdateUITask;
+.Lcom/debug/loggerui/file/DeviceStorageLogFile;
+.Lcom/debug/loggerui/framework/ReceiverHandler;
+.Lcom/debug/loggerui/framework/SecurityWarning;
+.Lcom/debug/loggerui/settings/LogLevelSettings;
+.Lcom/debug/loggerui/settings/ModemLogSettings;
+.Lcom/debug/loggerui/settings/SettingsActivity;
+.Lcom/debug/loggerui/settings/iqdump/RXCommand;
+.Lcom/debug/loggerui/settings/iqdump/TXCommand;
+.Lcom/debug/loggerui/taglog/ExceptionMonitor$1;
+.Lcom/debug/loggerui/taglog/ExceptionMonitor$2;
+.Lcom/debug/loggerui/taglog/ExceptionMonitor$3;
+.Lcom/debug/loggerui/taglog/db/FileInfoTable$1;
+.Lcom/log/handler/LogHandlerUtils$BTFWLogLevel;
+.Lcom/log/handler/LogHandlerUtils$MobileSubLog;
+.Lcom/log/handler/LogHandlerUtils$ModemLogMode;
+.Lcom/log/handler/LogHandlerUtils$WiFiLogLevel;
+.Lcom/log/handler/connection/LbsAidlConnection;
+.Lcom/log/handler/connection/LbsHidlConnection;
+.Lcom/log/handler/connection/LogAidlConnection;
+.Lcom/log/handler/connection/LogHidlConnection;
+.Lcom/log/handler/instance/AbstractLogInstance;
+.Lvendor/mediatek/hardware/lbs/ILbs$Stub$Proxy;
+.Lvendor/mediatek/hardware/lbs/V1_0/ILbs$Proxy;
+.Lvendor/mediatek/hardware/log/ILog$Stub$Proxy;
+.Lvendor/mediatek/hardware/log/V1_0/ILog$Proxy;
+.Service is On Destroying, juet do nothing for 
+.The resart done command from mdlog is error : 
+.Unsupported adb command modem_auto_reset value
+.Z\KxZZ
+.Z\i<ZZ
+.advanced_condition_iq_dump_settings_preference
+.android.bluetooth.adapter.action.STATE_CHANGED
+.com.debug.loggerui.intent.action.LOG_STOP_DONE
+.pid = 
+.setNotificationsEnabledForPackage() enabled = 
+.setNotificationsEnabledForPackage() enabled ? 
+.showNeedRestartBTWarningDialog. isBTEnabled = 
+.vendor.mediatek.hardware.lbs@1.0::ILbsCallback
+.vendor.mediatek.hardware.log@1.0::ILogCallback
+.wait modemlog ready, next getModemLogStatus = 
+.writeListContentToFile() contentList.size() = 
+.xZ<<<
+//data/vendor/t_taglog/history/eap_file_tree.txt
+//data/vendor/t_taglog/history/sap_file_tree.txt
+/AT+EGCMD=6, TX_FR, "NL1_NL1_TX_SIB_DUMP_IS_FR2"
+/DebugLoggerUIservice is not inited just return!
+/It is not device owner, set TagLog as disabled!
+/Landroid/hidl/base/V1_0/DebugInfo$Architecture;
+/Lcom/debug/loggerui/MainActivity$TypeLogLayout;
+/Lcom/debug/loggerui/settings/ISettingsActivity;
+/Lcom/debug/loggerui/settings/MobileLogSettings;
+/Lcom/debug/loggerui/settings/dynamic/GroupItem;
+/Lcom/debug/loggerui/settings/dynamic/GroupNode;
+/Lcom/debug/loggerui/settings/dynamic/XmlParser;
+/Lcom/debug/loggerui/settings/iqdump/RXSettings;
+/Lcom/debug/loggerui/settings/iqdump/TXSettings;
+/Lcom/log/handler/LogHandlerUtils$AbnormalEvent;
+/Lcom/log/handler/LogHandlerUtils$ICSFWLogLevel;
+/Reset modem log instance index format is error!
+/The format for adb command clear_logs is error!
+/[Lcom/log/handler/LogHandlerUtils$BTFWLogLevel;
+/[Lcom/log/handler/LogHandlerUtils$ModemLogMode;
+/[Lcom/log/handler/LogHandlerUtils$WiFiLogLevel;
+/[ik=
+/bin/sh
+/com.debug.loggerui.dynamic.notification.action.
+/com.debug.loggerui.intent.action.LOG_START_DONE
+/com.debug.loggerui/
+/data/
+/data/aee_exp/file_tree.txt
+/data/debuglogger/dynamic/
+/data/media/0
+/data/vendor/mdl_coll
+/debuglogger
+/debuglogger/
+/debuglogger/taglog
+/debuglogger/taglog/
+/doParser() for taglogdata done! mIsAvailable = 
+/dumpfiles
+/fail to getDsFilesFromAssets(), exception info:
+/initCCBGearList(), ccbBufferConfigureListStr = 
+/mdlogfilters/
+/mtk_mnld2mtklogger
+/proc/ccci_sib
+/shared_prefs/com.debug.loggerui_preferences.xml
+/startExceptionMonitor is not running, start it!
+/system/etc/
+/system/etc/mtklog-config.prop
+/vendor/etc/
+0(2,20);2(2,10);3(0,0)
+0-->handleGlobalRunningStageChange(), stageEvent=
+0000000
+0Configure monitor abnormal event value invalid: 
+0For USB mode modem log, ignore SD timeout event.
+0Given log size should bigger than zero, but got 
+0Init log config, alwaysTagModemLogEnableValue ? 
+0Invalid value from set_iq_dump_running_time_ cmd
+0Landroid/widget/AdapterView$OnItemClickListener;
+0Lcom/debug/loggerui/framework/ReceiverHandler$1;
+0Lcom/debug/loggerui/settings/ConnsysLogSettings;
+0Lcom/debug/loggerui/settings/LogLevelSettings$1;
+0Lcom/debug/loggerui/settings/ModemLogSettings$1;
+0Lcom/debug/loggerui/settings/ModemLogSettings$2;
+0Lcom/debug/loggerui/settings/ModemLogSettings$3;
+0Lcom/debug/loggerui/settings/ModemLogSettings$4;
+0Lcom/debug/loggerui/settings/ModemLogSettings$5;
+0Lcom/debug/loggerui/settings/ModemLogSettings$6;
+0Lcom/debug/loggerui/settings/NetworkLogSettings;
+0Lcom/debug/loggerui/settings/SettingsActivity$1;
+0Lcom/debug/loggerui/settings/SettingsActivity$2;
+0Lcom/debug/loggerui/settings/SettingsActivity$3;
+0Lcom/debug/loggerui/settings/SettingsActivity$4;
+0Lcom/debug/loggerui/settings/SettingsActivity$5;
+0Lcom/debug/loggerui/settings/SettingsActivity$6;
+0Lcom/debug/loggerui/settings/SettingsActivity$7;
+0Lcom/debug/loggerui/settings/SettingsActivity$8;
+0Lcom/debug/loggerui/settings/SettingsActivity$9;
+0Lcom/debug/loggerui/settings/dynamic/ActionItem;
+0Lcom/debug/loggerui/settings/dynamic/ActionNode;
+0Lcom/debug/loggerui/settings/iqdump/IQDumpUtils;
+0Lcom/debug/loggerui/taglog/LogInstanceForTaglog;
+0Lcom/log/handler/LogHandlerUtils$ModemLogStatus;
+0Lcom/log/handler/LogHandlerUtils$OnlyCfgLogType;
+0Lcom/log/handler/connection/LbsAidlConnection$1;
+0Lcom/log/handler/connection/LbsAidlConnection$2;
+0Lcom/log/handler/connection/LbsHidlConnection$1;
+0Lcom/log/handler/connection/LogAidlConnection$1;
+0Lcom/log/handler/connection/LogAidlConnection$2;
+0Lcom/log/handler/connection/LogHidlConnection$1;
+0Lcom/log/handler/connection/LogSocketConnection;
+0Ljava/nio/file/attribute/PosixFileAttributeView;
+0Lvendor/mediatek/hardware/lbs/ILbsCallback$Stub;
+0Lvendor/mediatek/hardware/lbs/V1_0/ILbsCallback;
+0Lvendor/mediatek/hardware/log/ILogCallback$Stub;
+0Lvendor/mediatek/hardware/log/V1_0/ILogCallback;
+0NullPointerException mNotificationManager error!
+0Receive modem EE dump message : MEMORYDUMP_START
+0RemoteException while sending command to native.
+0Some exception happened when show taglog dialog!
+0The new selected mode is the same as old, ignore
+0[Lcom/log/handler/LogHandlerUtils$AbnormalEvent;
+0[Lcom/log/handler/LogHandlerUtils$ICSFWLogLevel;
+0bte exception happened when show Waiting dialog!
+0changeWaitingDialog() -> currentRunningStage is 
+0com.debug.loggerui.intent.action.LOG_REBOOT_DONE
+0content://com.android.externalstorage.documents/
+0finally Fail to close linkfile file when getMap.
+0iae exception happened when show Waiting dialog!
+0initLogItemList() canBeDeletedFileList.size() = 
+0isNeedRestart ? false. getNeedTagPath  is empty.
+0isNeedZipModemLog ? false. Modem is in USB mode.
+0ise exception happened when show Waiting dialog!
+0xff:0x2f
+0xff:0x3f
+0xff:0x7f
+1-->daelWithADBCommand(), fail for command is null
+1-->dealWithAdbCommand(), fail for command is null
+10325476
+1DebugLoggerUI/dynamic/DynamicNotificationReceiver
+1Invalid mdlog size configuration from adb command
+1Landroid/content/DialogInterface$OnClickListener;
+1Lcom/debug/loggerui/MainActivity$UpdateUITask-IA;
+1Lcom/debug/loggerui/framework/SecretCodeReceiver;
+1Lcom/debug/loggerui/settings/MDLogFilterActivity;
+1Lcom/debug/loggerui/settings/MobileLogSettings$1;
+1Lcom/debug/loggerui/settings/MobileLogSettings$2;
+1Lcom/debug/loggerui/settings/MobileLogSettings$3;
+1Lcom/debug/loggerui/settings/MobileLogSettings$4;
+1Lcom/debug/loggerui/settings/SettingsActivity$10;
+1Lcom/debug/loggerui/settings/dynamic/ActionsItem;
+1Lcom/debug/loggerui/settings/dynamic/ActionsNode;
+1Lcom/debug/loggerui/settings/dynamic/CommandItem;
+1Lcom/debug/loggerui/settings/dynamic/CommandNode;
+1Lcom/log/handler/LogHandlerUtils$IModemEEMonitor;
+1Some exception happened when stop waiting dialog!
+1The SD card status changed time is currentTime = 
+1The format for newlogSize is error! newlogSize = 
+1Unsupported broadcast action for SD card. action=
+1[Lcom/log/handler/LogHandlerUtils$ModemLogStatus;
+1[Lcom/log/handler/LogHandlerUtils$OnlyCfgLogType;
+1debuglogger folder not exists, no need to update.
+1filter file not exit, not do filter for zzPath = 
+1getModemLogPath() = null,for modelog in PLS mode.
+1mDefaultSharedPreferences.getString(KEY_MD_MODE, 
+1monitor file change : /data/aee_exp/file_tree.txt
+1recordFilterPath fail for bin file not exist for 
+2$SwitchMap$com$log$handler$LogHandlerUtils$LogType
+2-->Customer1 reportTaglogResult(), isSuccessful = 
+20190217 pathname = 
+2Integer.parseInt exception for iqDumpTimeOfRunning
+2Landroid/content/DialogInterface$OnCancelListener;
+2Landroid/database/CursorWindowAllocationException;
+2Lcom/debug/loggerui/controller/LogControllerUtils;
+2Lcom/debug/loggerui/controller/ModemLogController;
+2Lcom/debug/loggerui/settings/ConnsysLogSettings$1;
+2Lcom/debug/loggerui/settings/ConnsysLogSettings$2;
+2Lcom/debug/loggerui/settings/ConnsysLogSettings$3;
+2Lcom/debug/loggerui/settings/NetworkLogSettings$1;
+2Lcom/debug/loggerui/settings/NetworkLogSettings$2;
+2Lcom/debug/loggerui/settings/NetworkLogSettings$3;
+2Lcom/debug/loggerui/settings/SettingsActivity$5$1;
+2Lcom/debug/loggerui/settings/dynamic/CategoryItem;
+2Lcom/debug/loggerui/settings/dynamic/CategoryNode;
+2Lcom/debug/loggerui/settings/dynamic/DynamicUtils;
+2Lcom/debug/loggerui/taglog/ModemLogT$SpecialMdExp;
+2Lcom/log/handler/connection/AbstractLogConnection;
+2Modem reset dialog is already showing, just return
+2Start file monitor for /data/aee_exp/file_tree.txt
+2com.debug.loggerui.intent.action.LOG_STATE_CHANGED
+2getCurrentRunningStage failed for service is null.
+3-->resumeTag(), no taglog need resume, just return!
+333333
+3AT+EGCMD = 6, PD_POINT, "NL1_NL1_TPC_IQ_DUMP_POINT"
+3Config file has not been initialized, create it now
+3Fail to init! exception for  IllegalStateException 
+3It is Thin Modem Project, lastModemLogFolderName = 
+3It is not device owner, ignore dealWithADBCommand()
+3Landroid/widget/AdapterView$OnItemSelectedListener;
+3Lcom/debug/loggerui/MainActivity$SubMessageHandler;
+3Lcom/debug/loggerui/controller/BTHostLogController;
+3Lcom/debug/loggerui/controller/MobileLogController;
+3Lcom/debug/loggerui/framework/DebugLoggerUIService;
+3Lcom/debug/loggerui/framework/ServiceStatusManager;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$1;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$2;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$3;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$4;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$5;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$6;
+3Lcom/debug/loggerui/settings/MDLogFilterActivity$7;
+3Lcom/debug/loggerui/settings/dynamic/ActionsItem$1;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$1;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$2;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$3;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$4;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$5;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$6;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$7;
+3Lcom/debug/loggerui/settings/dynamic/CommandItem$8;
+3Lcom/debug/loggerui/settings/iqdump/CommandManager;
+3Lcom/debug/loggerui/settings/iqdump/IQDumpSettings;
+3Service is not bind when Main Thread try to get it.
+3Some exception happened when show clear_dlg dialog!
+3bte exception happened when dismiss Waiting dialog!
+3clearLogs exception when get file getCanonicalPath!
+3iae exception happened when dismiss Waiting dialog!
+3initSubLogView fail for subLogList is null or empty
+3ise exception happened when dismiss Waiting dialog!
+3it's not support IQDump feature, cannot stop IQDump
+4, new excepion from t_taglog history, dbFolderPath =
+4After cancel, no need to show reset dialog next time
+4BadTokenException happened when show waiting dialog!
+4IllegalArgumentException mNotificationManager error!
+4Invalid value for UI type list. Value should be in [
+4Invalid value from set_iq_dump_delay_start_time_ cmd
+4Landroid/widget/AdapterView$OnItemLongClickListener;
+4Lcom/debug/loggerui/LogFileListActivity$LogFileItem;
+4Lcom/debug/loggerui/controller/GPSHostLogController;
+4Lcom/debug/loggerui/controller/LogControllerUtils$2;
+4Lcom/debug/loggerui/controller/LogControllerUtils$3;
+4Lcom/debug/loggerui/controller/LogControllerUtils$4;
+4Lcom/debug/loggerui/controller/LogControllerUtils$5;
+4Lcom/debug/loggerui/controller/ModemLogController$1;
+4Lcom/debug/loggerui/controller/ModemLogController$2;
+4Lcom/debug/loggerui/controller/ModemLogController$3;
+4Lcom/debug/loggerui/controller/NetworkLogController;
+4Lcom/debug/loggerui/settings/dynamic/CommandHandler;
+4Lcom/debug/loggerui/settings/dynamic/DynamicHandler;
+4Lcom/debug/loggerui/settings/iqdump/AbstractCommand;
+4Ljava/nio/file/attribute/UserPrincipalLookupService;
+4Selected log path is unavailable, reset storage info
+4it's not support IQDump feature, cannot start IQDump
+4mNotificationManager.getNotificationChannel is null!
+5 is stopped, just return null string for saving path!
+5After confirm, no need to show reset dialog next time
+5Fail to insert! exception for  IllegalStateException 
+5Fail to update! exception for  IllegalStateException 
+5Invalid value from set_auto_iq_dump_stop_enabled_ cmd
+5Is not device owner, no permission to send broadcast!
+5Lcom/debug/loggerui/controller/AbstractLogController;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$1;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$2;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$3;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$4;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$5;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$6;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$7;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$8;
+5Lcom/debug/loggerui/framework/DebugLoggerUIService$9;
+5Lcom/debug/loggerui/settings/OptionalActionBarSwitch;
+5Lcom/debug/loggerui/settings/dynamic/DynamicActivity;
+5Lcom/debug/loggerui/settings/iqdump/AdvancedSettings;
+5Lcom/debug/loggerui/settings/iqdump/CommandManager$1;
+5Lcom/debug/loggerui/settings/iqdump/ConditionCommand;
+5Lcom/debug/loggerui/settings/iqdump/IQDumpController;
+5Lcom/debug/loggerui/settings/iqdump/IQDumpSettings$1;
+5Lvendor/mediatek/hardware/lbs/V1_0/ILbsCallback$Stub;
+5Lvendor/mediatek/hardware/log/V1_0/ILogCallback$Stub;
+5Some exception happened when show bt warnning dialog!
+5Some exception happened when show low storage dialog!
+5Some exception happened when show waiting dialog for 
+5dynamicXmlFilePath is null or not exist, just return!
+5ignore mdlog stop command, because current status is 
+5mResult = -1, it not be seted. no need output report 
+6 failed! Maybe need to add se-linux permission for it!
+6BTLog is disabled in UI settings, so no need do start.
+6CurrentRunningStage is changed. newCurrentLogStatus = 
+6Data From AEE is null, maybe this is a resume progress
+6Given total log size should bigger than zero, but got 
+6Landroid/database/sqlite/SQLiteDatabase$CursorFactory;
+6Lcom/debug/loggerui/controller/ConnsysFWLogController;
+6Lcom/debug/loggerui/settings/dynamic/CommandHandler$1;
+6Lcom/debug/loggerui/settings/iqdump/ConditionSettings;
+6Lcom/debug/loggerui/taglog/ExceptionMonitor$MyHandler;
+6Lcom/debug/loggerui/utils/SelfdefinedSwitchPreference;
+6Stop BTHostLog for reason : BluetoothAdapter.STATE_ON!
+6not find taglog id, insert as new. for selectionStr = 
+6taglog result : %d, %s 
+6viewUpdate not run in main thread, call mUIHandler do!
+7$SwitchMap$com$log$handler$LogHandlerUtils$WiFiLogLevel
+7<--createCustomer1TagLogFolder() done! ,taglogFolder = 
+7Dialog button is already clicked, do not click OK again
+7Fail to select the given mode, just take the first one.
+7Invalid value for UI type button. Value should be CLICK
+7Landroid/widget/CompoundButton$OnCheckedChangeListener;
+7Lcom/debug/loggerui/LogFileListActivity$LogFileAdapter;
+7Lcom/debug/loggerui/controller/MultiLogTypesController;
+7Lcom/debug/loggerui/framework/DebugLoggerUIService$7$1;
+7Lcom/debug/loggerui/settings/ModemLogSettings$MdParams;
+7Lcom/debug/loggerui/settings/OptionalActionBarSwitch$1;
+7Lcom/debug/loggerui/settings/dynamic/DynamicActivity$1;
+7Lcom/debug/loggerui/settings/dynamic/DynamicController;
+7Lcom/debug/loggerui/settings/iqdump/IQDumpController$1;
+7Lcom/debug/loggerui/settings/iqdump/IQDumpController$2;
+7Lcom/debug/loggerui/settings/iqdump/IQDumpController$3;
+7Lcom/log/handler/LogHandlerUtils$IAbnormalEventMonitor;
+7Receive a Taglog configuration broadcast, target value=
+7Receive check existing log folder done message, result=
+7Start BTHostLog for reason : BluetoothAdapter.STATE_ON!
+7There is something wrong with time record! The hour is 
+8Already send stop to network for normal shutdown,return!
+8Execute dynamic settings command from Config isSuccess: 
+8In USB mode, force modem assert command is not supported
+8Integer.parseInt exception for iqDumpTimeDelayStaringStr
+8Landroid/database/sqlite/SQLiteDatabaseCorruptException;
+8Lcom/debug/loggerui/utils/SelfdefinedSwitchPreference$1;
+8Ljava/nio/file/attribute/UserPrincipalNotFoundException;
+8Maybe need to add se-linux permission to set property : 
+8Receive modem EE dump message : MEMORYDUMP_DONE, path = 
+8Some exception happened when show CCBGearWarning dialog!
+8TZqt
+8db file is already at db, no need insert again zzPath = 
+8isNeedTag ? false, for it's be filtered byfilter_out.txt
+8monitor file change : /data/vendor/aee_exp/file_tree.txt
+8showCCBGearWarningDialog(). isNeedShowMoreWarningInfo = 
+9$SwitchMap$com$log$handler$LogHandlerUtils$ModemLogStatus
+9$SwitchMap$com$log$handler$LogHandlerUtils$OnlyCfgLogType
+9-->updateLogFilesInMediaProviderSync(), pathArray.length=
+999999999999
+9Auto reset modem, does not need showMemoryDumpDoneDialog!
+9Landroid/content/pm/PackageManager$NameNotFoundException;
+9Landroid/preference/Preference$OnPreferenceClickListener;
+9Lcom/debug/loggerui/MainActivity$RefreshStorageAsyncTask;
+9Lcom/debug/loggerui/controller/MultiLogTypesController$1;
+9Lcom/debug/loggerui/controller/MultiLogTypesController$2;
+9Lcom/debug/loggerui/controller/MultiLogTypesController$3;
+9Lcom/debug/loggerui/controller/MultiLogTypesController$4;
+9Lcom/debug/loggerui/settings/SettingsPreferenceFragement;
+9Lcom/debug/loggerui/settings/dynamic/DynamicMenuActivity;
+9Lcom/debug/loggerui/settings/iqdump/IQDumpUtils$DumpMode;
+9Notification is disabled, does not show any notification.
+9Some exception happened when show LogSettingsInfo dialog!
+9Start a new thread to check whether existing any log now.
+9Start file monitor for /data/vendor/aee_exp/file_tree.txt
+9YzZZZZZ[yZZZZZ[zZZZ[Z[z<<<<<=
+9isTimeAfterFileModify = false for file not exist, file = 
+:AT+EGCMD=4897,7,"AS_RX_CAPTURE_MODEAS_RAT000AS_CC_RX_PATH"
+:ArrayIndexOutOfBoundsException mNotificationManager error!
+:Landroid/preference/Preference$OnPreferenceChangeListener;
+:Lcom/debug/loggerui/framework/DebugLoggerUIServiceManager;
+:Lcom/debug/loggerui/settings/iqdump/IQDumpUtils$MDVersion;
+:Some exception happened when show IQ Dump warnning dialog!
+:Some exception happened when show memory dump done dialog!
+:[Lcom/debug/loggerui/settings/iqdump/IQDumpUtils$DumpMode;
+:debuglogger
+:isNeedZipNetworkLog ? false. For the modem is in PLS mode.
+; Last refresh request not finished yet, just wait a moment.
+; modemType=
+;999999
+;<iK<j<
+;<i{Ki
+;Dialog button is already clicked, do not click Cancel again
+;Do not allow open activity from status bar when isAutoTest!
+;Exception happens when connect to ABSTRACT socket server : 
+;Exception happens when connect to RESERVED socket server : 
+;IllegalArgumentException happened when show waiting dialog!
+;Lcom/debug/loggerui/LogFolderListActivity$LogFolderAdapter;
+;Lcom/debug/loggerui/framework/SecurityWarning$AlertHandler;
+;Lcom/debug/loggerui/framework/SecurityWarning$DialogExcute;
+;Lcom/debug/loggerui/settings/dynamic/DynamicMenuActivity$1;
+;Receive a monitor abnormal event broadcast, iMonitor value=
+;Some exception happened when show alert Low Storage Dialog!
+;The DynamicActivity is onStop, no need show dialog anymore!
+;There is some thing error happend when serverSocket closed!
+;[@]W
+;[Lcom/debug/loggerui/settings/iqdump/IQDumpUtils$MDVersion;
+;bootupLog
+;createLinkFiles current log path is not in data partition: 
+;ix[-i<
+;xzzi<
+;yZZZZZ^yZZZZZ_z[ZZZZa
+;zZZZZZ`yZZZZZ
+<-----------
+<------------
+<--copyDumpFiles 
+<--getLogPath(), type=
+<--getNeededTagLogFiles() done
+<--isAnyConnsysLogRunning()? 
+<--isAnyLogRunning()? 
+<--restartLogs
+<--stopRecording(), result=
+<--syslink---> destFileName: 
+<<<<K
+<Given network package size should bigger than zero, but got 
+<Kjz[i
+<Landroid/content/DialogInterface$OnMultiChoiceClickListener;
+<Lcom/debug/loggerui/framework/DebugLoggerUIServiceManager$1;
+<Lcom/debug/loggerui/framework/DebugLoggerUIServiceManager$2;
+<Lcom/debug/loggerui/settings/MDLogFilterActivity$FilterInfo;
+<Lcom/debug/loggerui/taglog/TagLogUtils$LogInfoTreatmentEnum;
+<Log storage entry is null or empty, disable storage set item
+<N[L[<
+<Some exception happened when show clear_all warnning dialog!
+<ZK<Z
+<clinit>
+<init>
+<isFileInDependence = true, for no other taglog dependent it.
+<it is customer user load,cannot swith log path, just return.
+<jZZZK=
+<jZyZ<
+<j[j[
+<xZi=\xZZZ=<
+<yKX==
+<yKg=
+=-I>-I=
+===Build Version Information===
+=Kiii.Ki=i
+=LKILy
+=Lcom/debug/loggerui/framework/SecurityWarning$AlertHandler$1;
+=Lcom/debug/loggerui/framework/SecurityWarning$AlertHandler$2;
+=The number of Notification Items has exceeded the maximum : 6
+=There is some thing error happend when new LocalServerSocket!
+=ZZZ.i[<
+=[Lcom/debug/loggerui/taglog/TagLogUtils$LogInfoTreatmentEnum;
+=i=MZ
+=zxxxxx
+>;>;)V
+>;I)V
+><!{<
+>AT+EGCMD=6, BB_LAYER_NUM, "NL1_NL1_TX_SIB_DUMP_BSRP_HW_BITMAP"
+>Excute dynamic settings command from adb broadcast isSuccess: 
+>Landroid/media/MediaScannerConnection$OnScanCompletedListener;
+>Lcom/debug/loggerui/taglog/TagLogManager$TaglogManagerHandler;
+>Log storage resume upto water level, clear former notification
+>Some exception happened when show NeedRestartBTWarning dialog!
+>Some exception happened when show security_warning_dlg dialog!
+>The DynamicActivity is onDestroy, no need show dialog anymore!
+>The DynamicActivity is onStopped, no need show dialog anymore!
+>jHj=
+?Get a empty response from native layer, socket connection lost!
+?Lcom/debug/loggerui/framework/AEEConnection$ServerSocketThread;
+?Receive a modem log mode configuration broadcast, target value=
+?Taglog disabled and it not eng load, no need auto start service
+?setSdcardSize() : StatFs error, maybe currentLogPath is invalid
+@1[@n
+@2[@k
+@2[@l
+@Lcom/debug/loggerui/settings/ConnsysLogSettings$EditTextWatcher;
+@Lcom/debug/loggerui/taglog/db/MySQLiteHelper$MySQLiteOpenHelper;
+@Log is stopped, so need to stop log folder monitor if any exist.
+@Log storage drop down below water level, give out a notification
+@Proxy
+@Receive a log path swithc configuration broadcast, target value=
+@Stub
+@The SD card status changed time is < 15000. Ignore this changed!
+@addAdditionalFiles(), Do not add connsysDumpFile for it is null.
+@isNeedRestart ? false. Log is stopped before do tag. mLogType = 
+@isNeedRestartModemLog ? false. Modem is in PLS mode. mLogType = 
+@isNeedRestartModemLog ? false. Modem is in USB mode. mLogType = 
+@isNeedTag ? false, for all log is stopped and no need auto start
+AAT+EGCMD = 6, PD_CHANNEL_TYPE, "NL1_NL1_TPC_IQ_DUMP_CHANNEL_TYPE"
+AAT+EGCMD = 6, PD_START_SYMBOL, "NL1_NL1_TPC_IQ_DUMP_START_SYMBOL"
+ABSTRACT
+ACTION_LOG_STATE_CHANGED
+AEEConnection.java
+AFail to query queryFileIds! exception for  IllegalStateException 
+AFail to query queryFileIds! exception for  SQLiteDiskIOException 
+ALcom/debug/loggerui/framework/DebugLoggerUIService$ServiceBinder;
+ALcom/debug/loggerui/framework/ServiceStatusManager$ServiceStatus;
+ALcom/log/handler/connection/LbsHidlConnection$HidlDeathRecipient;
+ALcom/log/handler/connection/LogHidlConnection$HidlDeathRecipient;
+APK private file root path = 
+AS_CC_RX_PATH
+AS_RAT
+AS_RAT_NUB_MAPS
+AS_RAT_START_COMMAND_MAPS
+AS_RX_CAPTURE_MODE
+ASome SecurityException happened, no permission to send broadcast!
+AT command pending too long
+AT+EGCMD=4897,1,"FF"
+AT+EGCMD=4898, 257, "00"
+AT+EGCMD=4898, 258, "00"
+AT+EGCMD=4898,240,"06"
+AT+EGCMD=4898,252,"01"
+AT+EGCMD=51
+AT+EGCMD=53
+AT+EGCMD=91,0
+AT+EGCMD=92,0
+AT+EPDN
+AbnormalEvent
+AbstractCommand.java
+AbstractLogConnection.java
+AbstractLogController.java
+AbstractLogInstance.java
+Action
+ActionItem.java
+ActionNode.java
+Actions
+Actions getView() done for :
+ActionsItem.java
+ActionsNode.java
+Adb shell command : 
+Advance Setting
+AdvancedSettings.java
+AffectedPath=
+AgetSubLog fail at parseInt of get subType try to parse as string 
+AisNeedRestart ? false. getNeedTagPath not contains subSavingPath!
+AlertHandler
+And the baseband version is 
+AndroidLog
+Architecture
+B$SwitchMap$com$debug$loggerui$settings$iqdump$IQDumpUtils$DumpMode
+BB_LAYER_NUM
+BFail to query fileinfoTable! exception for  IllegalStateException 
+BFail to query fileinfoTable! exception for  SQLiteDiskIOException 
+BIn multi user case, only device owner can change log configuration
+BLcom/debug/loggerui/controller/ModemLogController$ModemLogHandler;
+BLcom/debug/loggerui/framework/AEEConnection$ServerSocketThread-IA;
+BLcom/debug/loggerui/framework/DebugLoggerUIService$ServiceHandler;
+BSome exception happened when show LogNotControlle warnning dialog!
+BTFWLogLevel
+BTHOST_LOG
+BTHostLog.java
+BTHostLogController.java
+BTHostLogT.java
+BUILD_TYPE
+BUTTON_INDEX_RES_ID_MAP
+B[Lcom/debug/loggerui/framework/ServiceStatusManager$ServiceStatus;
+Bind to service successfully
+Broadcast out : reportFile = 
+Broadcast out : taglogFolder = 
+Build Number: 
+Build number is 
+Build type is eng
+Build type is not eng
+CLAMP
+CLICK
+CLcom/debug/loggerui/settings/iqdump/IQDumpController$IQDumpHandler;
+CModem log is running in USB mode, need to send down switch command.
+CONDITION
+CONDITION_AS_RAT_ENTRIS_VALUES
+CONDITION_TYPE_ENTRIS_VALUES
+CONNSYSFW_LOG
+CONNSYS_LOG_TYPE_SET
+CONSYS FW CORE
+COPYING
+COPY_DELETE
+CREATOR
+CThe storage status changed not affect current log path, just igore!
+C[class or subclass of vendor.mediatek.hardware.lbs@1.0::ILbs]@Proxy
+C[class or subclass of vendor.mediatek.hardware.log@1.0::ILog]@Proxy
+Can not find storage!
+Catch InterruptedException
+Category
+Category getView() done for :
+CategoryItem.java
+CategoryNode.java
+Check SOP result:
+CheckFileState, mFileListStr = 
+ClearLogs button is clicked!
+Client from AEE
+Client from Modem_log
+CmMessageHandler->handleMessage() msg.what == MSG_MONITOR_SDCARD_BAR
+Command
+Command getView() done for :
+CommandHandler.java
+CommandHandlerThread
+CommandItem.java
+CommandManager.java
+CommandNode.java
+CommonTagLog.java
+Condition IQ Dump
+ConditionCommand.java
+ConditionSettings.java
+ConnsysFWLog.java
+ConnsysFWLogController.java
+ConnsysFWLogT.java
+ConnsysLogSettings.java
+ConnsysLog_
+Copy 
+Copy MD bootupLogs from 
+Copying;;;
+Create folder fail: 
+CreateSymbolicLink done
+CreateSymbolicLink:
+CreateViews() done!
+Customer1TagLog.java
+DBManager.java
+DEBUG
+DEFAULT
+DEFAULT_CONFIG_LOG_SIZE_MAP
+DELETE
+DESCRIPTOR
+DEVICE
+DISABLE
+DISABLED
+DISCONNECT
+DISPLAY
+DLcom/debug/loggerui/framework/DebugLoggerUIService$LogFolderMonitor;
+DLcom/log/handler/connection/LogSocketConnection$SocketListenHandler;
+DOING
+DOTAG
+DO_NOTHING
+DUMP_CC_INDEX
+DYNAMIC_FILE_FOLDERS
+DebugInfo.java
+DebugLoggerUI
+DebugLoggerUI/AEEConnection
+DebugLoggerUI/CommandHandler
+DebugLoggerUI/ConditionCommand
+DebugLoggerUI/ConditionSettings
+DebugLoggerUI/ExceptionInfo
+DebugLoggerUI/FileMonitor
+DebugLoggerUI/IQDumpController
+DebugLoggerUI/IQDumpSettings
+DebugLoggerUI/IQDumpUtils
+DebugLoggerUI/LogConfig
+DebugLoggerUI/LogController
+DebugLoggerUI/LogFileManager
+DebugLoggerUI/LogLevelSettings
+DebugLoggerUI/LogReceiver
+DebugLoggerUI/MainActivity
+DebugLoggerUI/MobileLogSettings
+DebugLoggerUI/ModemLogSettings
+DebugLoggerUI/MyApplication
+DebugLoggerUI/RXCommand
+DebugLoggerUI/RXSettings
+DebugLoggerUI/ReceiverHandler
+DebugLoggerUI/SecurityWarning
+DebugLoggerUI/SettingsActivity
+DebugLoggerUI/TXBSPSettings
+DebugLoggerUI/TXCommand
+DebugLoggerUI/TagLog/DBManager
+DebugLoggerUI/TagLog/ModemLogT
+DebugLoggerUI/TagLog/TagLog
+DebugLoggerUI/ThinmdUtils
+DebugLoggerUI/Utils
+DebugLoggerUI/dynamic/GroupItem
+DebugLoggerUI/dynamic/XmlParser
+DebugLoggerUIDynamic
+DebugLoggerUIService.java
+Deleting;;;
+Detelect log folder clear done
+DeviceStorageLogFile.java
+DialogExcute
+Disable IQ Dump
+Do Actions;;;
+DumpMode
+DynamicActivity.java
+DynamicController.java
+DynamicHandler.java
+DynamicMenuActivity.java
+DynamicNotificationBar.java
+DynamicNotificationItem.java
+DynamicNotificationManager.java
+DynamicUtils.java
+E$SwitchMap$com$debug$loggerui$taglog$TagLogUtils$LogInfoTreatmentEnum
+EAT+EGCMD = 6, PD_BBLAYER_RFPATH, "NL1_NL1_TPC_IQ_DUMP_BBLAYER_RFPATH"
+EE : 
+EE zz_internal time : 
+EEE MMM dd HH:mm:ss yyyy
+ELcom/debug/loggerui/settings/iqdump/IQDumpController$IQDumpHandler$1;
+ELcom/log/handler/connection/LogSocketConnection$SocketMessageHandler;
+ERemaining log storage drop below water level, give a notification now
+EService is first started, check whether need to resume TagLog process
+EThe service is not inited, ignore ACTION_USB_STATE_CHANGED broadcast!
+EXCEPTION
+EXTRA_VALUE_EXP_REASON = 
+EXTREME
+EditTextWatcher
+Emonitor file change : /data/vendor/t_taglog/history/sap_file_tree.txt
+End monitor log folder status.
+ExceptionInfo.java
+ExceptionMonitor.java
+ExceptionMonitorHandlerThread
+Excuting;;;
+Execute Actions name: 
+Execute command name: 
+Externel (EE)
+FAIL_REASON_DETAIL_MAP
+FALSE
+FATAL
+FILE_PERMISSIONS
+FILTER_KEY_WORD_LIST
+FR1 + FR2
+FROM_REBOOT
+FReceive a Always Tag ModemLog configuration broadcast, target value = 
+FStart file monitor for /data/vendor/t_taglog/history/sap_file_tree.txt
+FTN_35
+Fail to get [
+Fail to get storage info from [
+Fail to insertTaglogInfo record
+Failed
+File = 
+File [
+FileInfoTable.java
+FileMonitor.java
+FileNotFoundException
+FilterInfo
+FisNeedRestart ? false. No need do tag, so no need restart. mLogType = 
+For log[
+GEN97
+GEN97_DUMP_MODE
+GEN98
+GEN98_DUMP_MODE
+GEN99
+GEN99_DUMP_MODE
+GLcom/debug/loggerui/framework/AEEConnection$InteractClientSocketThread;
+GPSHOST_LOG
+GPSHostLog.java
+GPSHostLogController.java
+GPSHostLogT.java
+GROUP_EXECUTE
+GROUP_READ
+GROUP_WRITE
+Get a Normal SHUTDOWN event!
+Get msg.what = 
+Given file not exist.
+Group
+Group getView() done for :
+GroupItem.java
+GroupNode.java
+Gsm0710Muxd:ASSERT!
+HReceive a set modem log size configuration broadcast, target modemindex=
+HThe msg.obj is null or not instanceof DialogExcute, can not do anything!
+HW_Reboot
+HidlDeathRecipient
+IAbnormalEventMonitor
+ICSFWLogLevel
+ICan not find com.android.documentsui, maybe not build in, just do noting!
+IGNORE
+ILLLL
+ILbs.java
+ILbsCallback.java
+ILcom/debug/loggerui/settings/dynamic/notification/DynamicNotificationBar;
+ILog.java
+ILogCallback.java
+ILogConnection.java
+ILogExecute
+ILogFile.java
+IModemEEMonitor
+IOException
+IOException at 
+IQDumpController.java
+IQDumpHandler
+IQDumpSettings.java
+IQDumpUtils.java
+IS_32BIT
+IS_64BIT
+ISettingsActivity.java
+IVSR enable status: 
+IkxLj
+Init Mobile Log Sub Log
+Init log config, logPathType ? 
+Init log config, logType=
+Init log config, taglog2one ? 
+Init log config, zipFilePath ? 
+Input tag: 
+Integer.parseInt(
+InteractClientSocketThread
+J---i
+J<\K[ZZ
+JLcom/debug/loggerui/settings/SettingsActivity$UpdateLogStorageEntriesTask;
+JLcom/debug/loggerui/settings/dynamic/notification/DynamicNotificationItem;
+JNI_WIFI
+Java (JE)
+K<KM[
+K<Kx<
+K=<L[IlIziZ
+KAL_TRUE
+KB, used size=
+KEY_CONFIG_LOG_AUTO_START_MAP
+KEY_CONFIG_LOG_SIZE_MAP
+KEY_CONFIG_LOG_TOTAL_SIZE_MAP
+KEY_LOG_SIZE_MAP
+KEY_LOG_SWITCH_MAP
+KEY_LOG_TEXT_VIEW_ID_MAP
+KEY_LOG_TOGGLE_BUTTON_ID_MAP
+KEY_NEED_RECOVER_RUNNING_MAP
+KEY_NETWORK_LOG_LOGSIZE
+KEY_RESULT_DISPRIPTION_MAP
+KEY_RESULT_FOLDER_NAME_MAP
+KEY_SELF_STOP_TIME_MAP
+KEY_START_AUTOMATIC_MAP
+KJ..[/.///-.-----.
+KKKKKKKK
+KKKKKKLKKKKKL
+KKKKKLZ[Z
+KKKKLKKKKKKL
+KKKLZ[Z
+KKy-jiNk
+KL.ILZ
+KLKLKLKLiiiiF@
+KMZx<Z
+KMZxZ
+KMijKx
+KOnly mobile log support for setMobileLogTotalRecycleSize. logTypeCluster = 
+KSQLiteDatabaseCorruptException,Fail to query fileinfoTable! selectionStr = 
+K[xM<i
+Kernel (KE)
+KernelLog
+Ki<-<
+KiK[Kj
+KiKjiKL
+KiZi-
+Kii.iZ.<<x
+KijiKMxMxMiMKiiiK`KjMiiiKO
+L-KxiK
+LIIIL
+LKKLKLKL
+LLILI
+LLLLLI
+LLLLLLLL
+LLLLZZ
+LMiLZa
+LOGPATH_RESULT_KEY
+LOG_COMPRESS_RATIO_CHANGE
+LOG_COMPRESS_RATIO_MAX
+LOG_COMPRESS_RATIO_MIN
+LOG_CONFIG_PATH_KEY
+LOG_FILE_LOST
+LOG_NAME_MAP
+LOG_PATH_MAP
+LOG_PATH_TYPE_STRING_MAPS
+LOG_RESTARTING
+LOG_RESTART_DONE
+LOG_STARTING
+LOG_STARTING_DONE
+LOG_STOPPING
+LOG_STOPPING_DONE
+LOG_SWITCH_CLASS_MAP
+LOG_TYPE_INT_TO_OBJECT
+LOG_TYPE_OBJECT_TO_INT
+LOG_TYPE_SET
+LOW_POWER
+LTE 1 CC Dump
+LTE 2 CC Dump
+LTE Freq IQ Dump
+LTE Time IQ Dump
+Landroid/app/ActionBar;
+Landroid/app/Activity;
+Landroid/app/ActivityManager;
+Landroid/app/AlertDialog;
+Landroid/app/Application;
+Landroid/app/Dialog;
+Landroid/app/Fragment;
+Landroid/app/FragmentManager;
+Landroid/app/Notification;
+Landroid/app/PendingIntent;
+Landroid/app/ProgressDialog;
+Landroid/app/Service;
+Landroid/content/ComponentName;
+Landroid/content/ContentValues;
+Landroid/content/Context;
+Landroid/content/Intent;
+Landroid/content/IntentFilter;
+Landroid/content/res/Resources;
+Landroid/database/Cursor;
+Landroid/database/SQLException;
+Landroid/graphics/Canvas;
+Landroid/graphics/Color;
+Landroid/graphics/Paint$Style;
+Landroid/graphics/Paint;
+Landroid/graphics/Path;
+Landroid/graphics/Rect;
+Landroid/graphics/Shader;
+Landroid/net/LocalServerSocket;
+Landroid/net/LocalSocket;
+Landroid/net/Uri;
+Landroid/os/AsyncTask;
+Landroid/os/AsyncTask<
+Landroid/os/Binder;
+Landroid/os/Build;
+Landroid/os/Bundle;
+Landroid/os/Environment;
+Landroid/os/FileObserver;
+Landroid/os/Handler;
+Landroid/os/HandlerThread;
+Landroid/os/HidlSupport;
+Landroid/os/HwBinder;
+Landroid/os/HwBlob;
+Landroid/os/HwParcel;
+Landroid/os/IBinder;
+Landroid/os/IHwBinder;
+Landroid/os/IHwInterface;
+Landroid/os/IInterface;
+Landroid/os/Looper;
+Landroid/os/Message;
+Landroid/os/NativeHandle;
+Landroid/os/Parcel;
+Landroid/os/Parcelable$Creator;
+Landroid/os/Parcelable$Creator<
+Landroid/os/Parcelable;
+Landroid/os/Process;
+Landroid/os/RemoteException;
+Landroid/os/ServiceManager;
+Landroid/os/StatFs;
+Landroid/os/SystemClock;
+Landroid/os/SystemProperties;
+Landroid/os/UserHandle;
+Landroid/os/storage/DiskInfo;
+Landroid/os/storage/VolumeInfo;
+Landroid/preference/Preference;
+Landroid/text/Editable;
+Landroid/text/SpannableString;
+Landroid/text/TextUtils;
+Landroid/text/TextWatcher;
+Landroid/text/style/StyleSpan;
+Landroid/util/ArrayMap;
+Landroid/util/ArrayMap<
+Landroid/util/AttributeSet;
+Landroid/util/DisplayMetrics;
+Landroid/util/Log;
+Landroid/util/LongSparseArray;
+Landroid/util/LongSparseArray<
+Landroid/util/SparseArray;
+Landroid/util/SparseArray<
+Landroid/util/SparseIntArray;
+Landroid/util/Xml;
+Landroid/view/ActionMode;
+Landroid/view/LayoutInflater;
+Landroid/view/Menu;
+Landroid/view/MenuInflater;
+Landroid/view/MenuItem;
+Landroid/view/View;
+Landroid/view/ViewGroup;
+Landroid/view/Window;
+Landroid/widget/AdapterView;
+Landroid/widget/AdapterView<
+Landroid/widget/ArrayAdapter;
+Landroid/widget/BaseAdapter;
+Landroid/widget/Button;
+Landroid/widget/CheckBox;
+Landroid/widget/CompoundButton;
+Landroid/widget/EditText;
+Landroid/widget/ImageButton;
+Landroid/widget/LinearLayout;
+Landroid/widget/ListAdapter;
+Landroid/widget/ListView;
+Landroid/widget/RadioButton;
+Landroid/widget/RadioGroup;
+Landroid/widget/RemoteViews;
+Landroid/widget/ScrollView;
+Landroid/widget/Spinner;
+Landroid/widget/SpinnerAdapter;
+Landroid/widget/Switch;
+Landroid/widget/TextView;
+Landroid/widget/Toast;
+Landroid/widget/ToggleButton;
+LbsAIDLService RemoteException!
+LbsAidlConnection serverName = 
+LbsAidlConnection.java
+LbsHidlConnection serverName = 
+LbsHidlConnection.java
+Lcom/log/handler/LogFactory$1;
+Lcom/log/handler/LogFactory;
+Lcom/log/handler/LogHandler$1;
+Lcom/log/handler/LogHandler;
+Ldalvik/annotation/InnerClass;
+Ldalvik/annotation/Signature;
+Ldalvik/annotation/Throws;
+Lii{i
+LinearColorBar.java
+Ljava/io/BufferedInputStream;
+Ljava/io/BufferedReader;
+Ljava/io/ByteArrayInputStream;
+Ljava/io/File;
+Ljava/io/FileFilter;
+Ljava/io/FileInputStream;
+Ljava/io/FileNotFoundException;
+Ljava/io/FileOutputStream;
+Ljava/io/FileReader;
+Ljava/io/FileWriter;
+Ljava/io/IOException;
+Ljava/io/InputStream;
+Ljava/io/InputStreamReader;
+Ljava/io/OutputStream;
+Ljava/io/OutputStreamWriter;
+Ljava/io/Reader;
+Ljava/io/Serializable;
+Ljava/lang/Boolean;
+Ljava/lang/Byte;
+Ljava/lang/CharSequence;
+Ljava/lang/Class;
+Ljava/lang/Class<
+Ljava/lang/ClassCastException;
+Ljava/lang/Deprecated;
+Ljava/lang/Double;
+Ljava/lang/Enum;
+Ljava/lang/Enum<
+Ljava/lang/Exception;
+Ljava/lang/Float;
+Ljava/lang/Integer;
+Ljava/lang/Long;
+Ljava/lang/Math;
+Ljava/lang/NoSuchFieldError;
+Ljava/lang/NoSuchMethodError;
+Ljava/lang/Object;
+Ljava/lang/Process;
+Ljava/lang/Runnable;
+Ljava/lang/Runtime;
+Ljava/lang/RuntimeException;
+Ljava/lang/SecurityException;
+Ljava/lang/String;
+Ljava/lang/StringBuffer;
+Ljava/lang/StringBuilder;
+Ljava/lang/System;
+Ljava/lang/Thread;
+Ljava/lang/Throwable;
+Ljava/lang/Void;
+Ljava/lang/reflect/Field;
+Ljava/lang/reflect/Method;
+Ljava/nio/channels/FileChannel;
+Ljava/nio/file/FileSystem;
+Ljava/nio/file/FileSystems;
+Ljava/nio/file/Files;
+Ljava/nio/file/LinkOption;
+Ljava/nio/file/Path;
+Ljava/nio/file/Paths;
+Ljava/sql/Date;
+Ljava/text/DecimalFormat;
+Ljava/text/ParseException;
+Ljava/text/SimpleDateFormat;
+Ljava/util/ArrayList;
+Ljava/util/ArrayList<
+Ljava/util/Arrays;
+Ljava/util/Calendar;
+Ljava/util/Collection;
+Ljava/util/Collections;
+Ljava/util/Comparator;
+Ljava/util/Comparator<
+Ljava/util/Date;
+Ljava/util/GregorianCalendar;
+Ljava/util/HashMap;
+Ljava/util/HashMap<
+Ljava/util/HashSet;
+Ljava/util/HashSet<
+Ljava/util/Iterator;
+Ljava/util/LinkedList;
+Ljava/util/LinkedList<
+Ljava/util/List;
+Ljava/util/List<
+Ljava/util/Locale;
+Ljava/util/Map;
+Ljava/util/Map<
+Ljava/util/Objects;
+Ljava/util/Observable;
+Ljava/util/Observer;
+Ljava/util/Properties;
+Ljava/util/Set;
+Ljava/util/Set<
+Ljava/util/Timer;
+Ljava/util/TimerTask;
+Ljava/util/concurrent/TimeUnit;
+Ljava/util/regex/Matcher;
+Ljava/util/regex/Pattern;
+Ljava/util/zip/ZipEntry;
+Ljava/util/zip/ZipException;
+Ljava/util/zip/ZipInputStream;
+Ljava/util/zip/ZipOutputStream;
+Log File Item name : 
+Log mLogType = 
+Log size for log 
+LogAIDLConnection serverName = 
+LogAidlConnection.java
+LogConfig.java
+LogControllerUtils.java
+LogFactory.java
+LogFileAdapter
+LogFileItem
+LogFileListActivity.java
+LogFileManager.java
+LogFilesManager.java
+LogFolderAdapter
+LogFolderListActivity.java
+LogFolderMonitor
+LogHIDLConnection serverName = 
+LogHandler.java
+LogHandler/AbstractLogInstance
+LogHandler/LbsAidlConnection
+LogHandler/LbsHidlConnection
+LogHandler/LogAidlConnection
+LogHandler/LogHidlConnection
+LogHandler/LogSocketConnection
+LogHandler/ModemLog
+LogHandlerUtils.java
+LogHidlConnection.java
+LogInfoTreatmentEnum
+LogInformation.java
+LogInstanceForTaglog.java
+LogLevelSettings.java
+LogReceiver.java
+LogSocketConnection.java
+LogTManager.java
+LogType
+LoggerHidlServer
+Loop folder [
+Lorg/xmlpull/v1/XmlPullParser;
+M-yKZZ
+M1@E-.1R0--
+MAC_ICS
+MB + 
+MDLog filterTime = 
+MDLog1_
+MDLogFilterActivity.java
+MDLog_
+MDVersion
+MD_BOOT_UP_FAIL
+MEMORYDUMP_DONE
+MEMORYDUMP_DONE,
+MEMORYDUMP_FILE
+MEMORYDUMP_FILE = 
+MEMORYDUMP_START
+MILLISECONDS
+MK<1</5.3.
+MLcom/debug/loggerui/settings/SettingsActivity$UpdateLogStorageEntriesTask-IA;
+MLcom/debug/loggerui/settings/dynamic/notification/DynamicNotificationManager;
+MOBILE_LOG
+MODEM_LOG
+MODEM_LOG_FLUSH_PATH : 
+MODEM_LOG_PATH_SET
+MainActivity.java
+MdParams
+MgetNeedTagPath() mNeedTagPath is not null, no need reinit it! mNeedTagPath = 
+MobileLog.java
+MobileLogController.java
+MobileLogPath
+MobileLogSettings.java
+MobileLogT.java
+MobileSubLog
+Modem Warning
+Modem root folder=
+ModemEE_TagReport.txt
+ModemLog.java
+ModemLogController.java
+ModemLogHandler
+ModemLogMode
+ModemLogPath
+ModemLogSettings.java
+ModemLogStatus
+ModemLogT.java
+Monitor thread running
+Msent out broadcast : com.mediatek.syslogger.taglog.size with compress_size = 
+MultiLogTypesController.java
+Mx<Z<
+MyApplication.java
+MyHandler
+MySQLiteHelper.java
+MySQLiteOpenHelper
+NEED_MD_LOG_SPECIAL_EXP
+NETWORK_LOG
+NLcom/debug/loggerui/settings/dynamic/notification/DynamicNotificationReceiver;
+NOFOLLOW_LINKS
+NO_NEED_DUMP_MD_EXP
+NR Freq IQ Dump
+NR Time IQ Dump
+NSent out broadcast :  am broadcast -a com.mediatek.mdlogger.AUTOSTART_COMPLETE
+Native (NE)
+NetLogPath
+NetworkLog.java
+NetworkLogController.java
+NetworkLogSettings.java
+NetworkLogT.java
+NisNeedRestartModemLog ? false. Modem is dump done no need restart. mLogType = 
+No sub files in folder:
+Not find any dynamic files!
+Not support message type : 
+Not supported message: 
+NullPointerException
+NullPointerException;
+Nyi<i
+OLcom/debug/loggerui/framework/DebugLoggerUIServiceManager$ServiceNullException;
+ONCREATE_DONE
+ONDESTROYING
+ONSTARTCOMMAND_DONE
+OSomething exception happend about MediaScannerConnection.scanFile, just return.
+OWNER_EXECUTE
+OWNER_READ
+OWNER_WRITE
+OnlyCfgLogType
+OptionalActionBarSwitch.java
+PARAMETER1
+PARAMETER2
+PARAMETER3
+PARAMETER4
+PAUSE
+PD_BBLAYER_RFPATH
+PD_CHANNEL_TYPE
+PD_POINT
+PD_START_SYMBOL
+PHY_ICS
+PLS_PLS
+PLS_SD
+PLS_USB
+POLLING
+PREPARE
+PSystem time adjust to past, just reset log time to 0, to avoid UI show incorrect
+Persist new modem log mode :
+Power Drop
+Preference Change Key : 
+Process pid is 
+Proxy
+Q($n )
+Q-->getAvailableStorageSize(), fail to get it by StatFs, unknown exception happen.
+QmMessageHandler->handleMessage() msg.what == MSG_WAITING_DIALOG_TIMER, msg.obj = 
+R8$$SyntheticClass
+RAT_START_COMMAND_FORMAT_MAPS
+RAndroidLog_1;KernelLog_1;SCPLog_1;ATFLog_1;BSPLog_1;SSPMLog_1;ADSPLog_1;MCUPMLog_1
+RESERVED
+RST_MDDP_EXCEPTION
+RST_MDDP_MD_TRIGGER_EXCEPTION
+RST_SER_TIMEOUT
+RS_DSSRC
+RS_END_TIME
+RS_RAT
+RS_START_TIME
+RUNNING
+RX IQ Dump
+RXCommand.java
+RXDFE Scheduling
+RXSettings.java
+RX_DUMP
+RX_TYPE
+RX_TYPE_PARAMETER_MAPS
+Read property : 
+Reason
+Receive adb command,, command=
+Receiver action = 
+ReceiverHandler
+ReceiverHandler.java
+ReceiverHandlerThread
+ReconnectToModemLog
+RefreshStorageAsyncTask
+ReportTaglogResult done!
+Restoring;;;
+Result for 
+SBut Log service was started already, maybe user enter UI.Do not kill self any more.
+SD_PLS
+SD_SD
+SD_USB
+SERVICE_RESTART_DONE
+START_COMMAND_MAPS
+STORAGE_FULL
+STROKE
+SUB_LOG_ENABLE_AT_PLS
+SaveLogManually
+SecretCodeReceiver.java
+SecurityWarning.java
+Select file 
+Send adb command [
+ServerSocketThread
+ServerSocketThread exit !
+Service is null!
+Service is null.
+Service is unbind!
+Service start time: time = 
+ServiceBinder
+ServiceHandler
+ServiceNullException
+ServiceStatus
+ServiceStatusManager.java
+Set sap property: 
+SettingsActivity open!
+SettingsActivity.java
+Show alertLowStorageDialog
+Show memory dump done dialog.
+Show warning dialog:
+Size 
+Sleep is interrupted!
+SmartLogging
+Socket listen start
+SocketListenHandler
+SocketMessageHandler
+Socket_Listen_Handler
+Socket_Message_Handler
+SpecialMdExp
+Speech
+StatusBarNotify.java
+Storage status changed, action=
+SubMessageHandler
+Successful
+System API Dump
+TAG_LOG_FILTER_PATTERN
+TJ..[/.///-.-----.
+TX IQ Dump
+TXBSRP IQ Dump
+TXCommand.java
+TXDEF IQ Dump
+TXDFE Scheduling
+TXDFE_CC
+TXDFE_PATH
+TXDFE_POINT
+TXDFE_RAT
+TXSettings.java
+TX_DUMP
+TX_FR
+TX_FR_PARAMETER_MAPS
+TX_SCENARIO_ENTRIS_VALUES
+TX_TYPE_ENTRIS_VALUES
+Tag Logs from 
+Tag from  
+TagEEResultReport.java
+TagLog
+TagLog.java
+TagLogData.java
+TagLogInformation.java
+TagLogManager.java
+TagLogUtils.java
+TagLog_
+TagLogs from 
+TagLogs(), source = 
+Taglog button is clicked!
+TaglogManagerHandler
+TaglogPath
+TaglogResult
+TaglogTable.java
+The Alert Dialog of 
+The IVSR is 
+The cmdType = 
+The cmdViewType = 
+The counter of list file in 
+The intent is null!
+The length of itemPath: 
+The max for client is 3!
+The modemResponse of 
+The msg.what = 
+The parser file is not exists!
+The production is 
+The sourceFilePath = 
+The value or itemPath is null!
+Thin Modem Log status is  = 
+ThinmdUtils.java
+Total file count = 
+Total log size for log 
+Type log[
+TypeLogLayout
+UNKNOWN
+USB_MODE_INDEX_SET
+USB_MODE_KEY_SET
+USB_PLS
+USB_SD
+USB_USB
+USER_ID
+UTF-8
+Unknown message
+Unspported logType = 
+Unsupported auto start value
+Unsupported log mode
+Unsupported log path type: 
+Unsupported set sublog value
+UpdateLogStorageEntriesTask
+UpdateUITask
+Utils.java
+VALID_BIN_BYTES
+VAT+EGCMD = 6, 0, "NL1_NL1_TXDFE_IQ_DUMP_IMM_TXDFE_RAT_TXDFE_CC_TXDFE_PATH_TXDFE_POINT"
+VChange sdcard/emulated/number to sdcard/emulated/0 for not device owner. logPathStr = 
+VFFFFFF
+VFFFFIIL
+VIIII
+VILLI
+VILLLLLLLLILLL
+VJILLLLLLIIIL
+VLIII
+VLIIL
+VLILII
+VLLIJ
+VLLJJ
+VLLLI
+VLLLL
+VLLLLI
+VLLLLLLLLLLL
+VLLZI
+VZZLL
+VendorHalLog.java
+Version name=
+WAITING
+WAT+EGCMD = 6, 0, "NL1_NL1_TXDFE_IQ_DUMP_SCEN_RS_RAT_RS_DSSRC_RS_START_TIME_RS_END_TIME"
+WRITE_FILE_FAILED
+WWWWW
+Wait for init view...
+Waiting restore...
+Waiting update...
+WiFiLogLevel
+Wmodem log reconnect, but log status stop or not controlled, no need send start command!
+XSent out broadcast :  am broadcast -a com.mediatek.log2server.EXCEPTION_HAPPEND -e path 
+XmlParser.java
+XmlPullParser.START_DOCUMENT
+Xpath is not as expected, should start with /data and should not start with /data/media/0
+YAT+EGCMD = 6, 0, "NL1_NL1_TXDFE_IQ_DUMP_SCEN_PARAMETER1_PARAMETER2_PARAMETER3_PARAMETER4"
+YJ=K<<
+YZzi[jN
+YyZZZZZ_KLiK5yZZZZZ]yZC
+Yzy.K
+Z<<liZy<
+Z<>KkZ
+Z<\-gL
+Z<ii<[i
+Z>xZ-
+ZI=jH
+ZILLI
+ZIP_DELETE
+ZLLIJ
+ZLLJL
+ZLLLL
+ZZ<=KLiZ<
+ZZ<Z<
+ZZ=[x<=M
+ZZKkZ
+ZZZZZZ
+ZZZZZZZ
+ZZZZZ[ZZZZZ
+ZZZZ[ZZZZZ
+ZZZZi
+ZZZx[
+ZZ_INTERNAL
+ZZ_INTERNAL file is not a file!
+ZZ_INTERNAL file is not exist!
+ZZ_INTERNAL's Path:
+ZZk-x
+Z[Kii<<<<K
+Z[Kii<<L<<
+Z[i<ZZKK
+ZiPZKi
+ZiiiiK
+ZiiiiiiiiyyZZZZZZZZb
+ZiilK
+Zklyx.x
+ZxZZyxx
+ZxZxZ
+Zy.jixi-
+[<[-z
+[<iKiLi
+[Build Version]: 
+[Datetime]: 
+[Device Name]: 
+[Exception Class]: 
+[Exception Level]: 
+[Exception Type]: 
+[Ljava/io/File;
+[Ljava/lang/CharSequence;
+[Ljava/lang/Class;
+[Ljava/lang/Object;
+[Ljava/lang/String;
+[Ljava/lang/Void;
+[Ljava/nio/file/LinkOption;
+[Process]: 
+[Z<<=ij
+[ZZ<<L
+[Zy<K
+[[--l
+[[Zj[K
+[ij<i
+[iz<{
+\Y=K=yiZ<
+\Z<ZZ<<Niiix
+\w*_(\d{4}_\d{4}_\d{6})(\w)*
+\x{[kZ?-K
+] by StatFs, try again(index=
+] does not exitst
+] get a null/empty list
+] start done!
+] start timeout!
+] stop done!
+] stop timeout!
+] to log 
+] zip failed
+], needRecovery?
+]KLKk
+]storage info through StatFs
+^BT_HCI_\w+\.cfa\w*$
+^GPS_HOST_\w+\.nma\w*$
+^Lcom/debug/loggerui/settings/dynamic/notification/DynamicNotificationReceiver$ReceiverHandler;
+^MDLog1_[0-9_]+\.muxz\w*$
+^[0-9]*$
+^[A-Za-z0-9]+_FW_\w+\.clog\w*$
+^[A-Za-z0-9]+_log_\w+$
+^h.[3x~yyy
+^tcpdump_NTLog_\w+\.cap\w*$
+_;xxx
+_Default
+_data
+_data.bin
+_dyanmic.ds, itemPath: 
+_dynamic.ds
+_dynamic.ds does not exist!
+_dynamic.xml
+_fail_EE_folder_not_exist
+_fail_for_log_lost
+_fail_mdlog_not_finish_dump
+_fail_mdlog_start_dump_time_out
+_fail_mdlog_stop
+_fail_wait_finish_dump_time_out
+_success
+_success_External_Exception
+_success_MD_BOOT_UP_FAIL
+a)n (
+abnormalEvenHappened
+accept
+accessFlags
+accessory
+adb shell
+addAction
+addActionItem
+addActionsItem
+addAdditionalFiles
+addAll
+addCommandItem
+addConditionAsView
+addConditionPdView
+addConditionRsView
+addConditionTsView
+addDataScheme
+addFileProgress
+addFlags
+addGroupItem
+addLast
+addNotificationActions
+addObserver
+addPreference
+addPreferencesFromResource
+addResultInTalogFolder
+addSelfKeyLogToBuffer
+addServerObserver
+addTextChangedListener
+addTxbsrpView
+addTxdefView
+addView
+advanced_settings_category
+aee_exp/temp
+affectLogPath:
+affectedPath, ignore.
+affected_log_type
+afterTextChanged
+alertLowStorageDialog
+alertWarningDialog
+allowBlocking
+always_tag_modem_log_enable
+always_tag_modemlog
+analyzeReason
+analyzeReason:after 
+android.hidl.base@1.0::IBase
+android.intent.action.VIEW
+aplog
+append
+apply
+applyPattern
+arraycopy
+asBinder
+asInterface
+asList
+at+egcmd=4898,RX_TYPE,"00"
+attachInterface
+audio_source
+autostart=
+awaitTermination
+bBroadcast com.debug.loggerui.result is sent out with extra :result_name = restart, result_value = 
+beforeTextChanged
+beginTag
+beginTagLog
+beginTransaction
+begin_recording_time
+bigText
+bindService
+binderDied
+booleanValue
+bootTimeStr = 
+bootupLog
+bottom
+btfw_log_level
+bthostlog_autostart
+bthostlog_logsize
+bthostlog_switch
+bthostlogd
+btstacklog_enable
+build
+buildid: 
+buildtype: 
+button
+button_action
+byteValue
+calculateLogFiles
+calculateTagLogSize
+calculateTimer
+calibrationData
+calibration_data
+callChangeListener
+callOnStateChangeListener
+callbackToClient
+callbackToClient data = 
+callbackToClient dataStr = 
+canDoTag
+cancel
+cancelButtonClicked
+cannot remove tmg, wait 1s
+cannot rename TMP taglog folder
+catcher_filter_1_ulwctg_n_
+ccb_gear
+changeFileStateToWaiting
+changeLogRunningStatus
+changeWaitingDialog
+check
+check can do tag timeout!
+check config file error!
+check file not exist: 
+checkBinValid
+checkBinValid:
+checkConfig
+checkConfigFileUpdated
+checkDeleteLogFiles
+checkDeleteLogFiles-->
+checkDoFileManager
+checkFileState
+checkFindEEFolderResult
+checkPath
+checkRemainingStorage
+checkZip
+checkZip IOException happen
+checkZip ZipException happen
+checkZipFile result = 
+checkbox
+checked
+checksop.txt
+clear
+clear path not exist
+clearAllLogs
+clearCheck
+clearDynamicNotification
+clearFileSelected
+clearLogs
+clearLogs : 
+clearNotificationActions
+clear_all_logs
+clear_log
+clear_logs
+clone
+close
+closeEntry
+closeInputStream
+cmd_id
+cmd_name
+cmd_result
+cmd_return_value
+cmd_target
+cmd_type
+com.android.documentsui
+com.android.mms
+com.android.phone
+com.debug.loggerui
+com.debug.loggerui.ADB_CMD
+com.debug.loggerui.MainActivity
+com.debug.loggerui.notification
+com.debug.loggerui.result
+com.debug.loggerui.stage_event
+com.mediatek.log.bthost.enabled
+com.mediatek.log.bthost.maxsize
+com.mediatek.log.bthost.path
+com.mediatek.log.connsysfw.path
+com.mediatek.log.gps.maxsize
+com.mediatek.log.gpshost.path
+com.mediatek.log.mobile.enabled
+com.mediatek.log.mobile.maxsize
+com.mediatek.log.mobile.path
+com.mediatek.log.modem.enabled
+com.mediatek.log.modem.maxsize
+com.mediatek.log.modem.mode
+com.mediatek.log.modem.path
+com.mediatek.log.net.enabled
+com.mediatek.log.net.maxsize
+com.mediatek.log.network.path
+com.mediatek.log.taglog.enabled
+com.mediatek.log.taglog.zip2one
+com.mediatek.mdlogger.socket
+com.mediatek.mdlogger.socket1
+com.mediatek.syslogger.taglog
+commit
+compare
+compareTo
+compareToIgnoreCase
+compile
+compress_size
+condition_as_cc_index
+condition_as_rat
+condition_as_rx_capture_mode
+condition_as_rx_path
+condition_pd_bblayer_rfpath
+condition_pd_channel_type
+condition_pd_point
+condition_pd_start_symbol
+condition_rs_dssrc
+condition_rs_end_time
+condition_rs_rat
+condition_rs_start_time
+condition_ts_parameter_1
+condition_ts_parameter_2
+condition_ts_parameter_3
+condition_ts_parameter_4
+condition_type
+configuration updated
+configured
+connect
+connected
+connsysdump
+connsysfw_log_settings_category
+connsysfwlog_autostart
+connsysfwlog_logsize
+connsysfwlogd
+connsyslog
+connsyslog/bthci
+connsyslog/fw
+connsyslog/gpshost
+connsyslog_switch
+contains
+containsKey
+convertLogTypeToObject
+copyDumpFiles
+copyDumpFiles--> path =  
+copyFile
+copyIQDump
+copyOfRange
+covertArrayListToString
+covertStringToArrayList
+creatFolderAndAddFileTree
+create
+create folder 
+create new Preference at root 
+create table if not exists loginfo_table(id integer primary key, logtype integer, originalpath varchar, sourcepath varchar, target_folder varchar, targetfile varchar, treatment varchar, state varchar, filecount integer, fileprogress integer, level integer, needtag varchar, more0 varchar, more1 varchar, more2 varchar)
+create table if not exists taglog_table(id integer primary key, target_folder varchar, state varchar, filelist varchar, path varchar, db_filename varchar, zz_filename varchar, isneedzip varchar, isneedalllog varchar, needlogtype integer, Reason varchar, fromWhere varchar, exceptionTime varchar, more0 varchar, more1 varchar, more2 varchar)
+createByteArray
+createCostomerTagLogFolder : 
+createFromParcel
+createLinkFiles
+createNewAdvancePreference
+createNewFile
+createNewTaglog
+createNotificationChannel
+createProgressDialog
+createSopFile
+createSymbolicLink
+createTagLogFolder : 
+createTagProgressDialog
+createTaglogFolder
+createTime=
+createViews
+createViews() from 
+csLinkConfigFile
+csLocalLogConfigFile
+csSysLogConfigFile
+csTargetFile  is null
+cubicTo
+current hardware is 
+currentStorageStatusChange
+currentThread
+currentTimeMillis
+daelWithADBCommand
+data/
+data/user/
+db file not exist, path = 
+db.execSQL error!
+db_filename
+deInit
+deInit()
+dealWithADBCommand
+dealWithAdbCommand
+dealWithBootcomplete
+dealWithClearLogCMD
+dealWithCommandParameters
+dealWithExcptionHappend
+dealWithMDLoggerRestart
+dealWithTagLogCMD
+dealWithZip
+dealWithZip targetFileName = 
+debug
+debug.loggerui.release.version
+debuglogger
+deepHashCode
+deep_pause
+deep_start
+deep_start,
+deep_stop
+default
+delete
+delete file :
+delete parent file :
+deleteFile
+densityDpi
+describeContents
+devapc_violation
+development_settings_enabled
+device_storage
+disConnect
+disableAllPreferences
+disable_gps_location
+disabledAllButton
+disk:179,0
+disk:7,1
+dismiss
+dismissProgressDialog
+dismissTagProgressDialog
+dismissWaitingDialog
+do zip again for 
+do zip fail for 
+doConnect
+doCopy
+doCut
+doDataCheck
+doDecode
+doDelete
+doFilesManager
+doInBackground
+doInit
+doInit() failed!
+doInitForFirstStart
+doInitForSmartLogging
+doParser
+doResumeTaglog
+doTagLogForManually
+doZip
+doZip again for 
+doZip done for 
+document/
+doubleValue
+drawPath
+drawRect
+dumpNetwork
+dump_cc_index_1
+dump_cc_index_2
+dumpfiles
+dynamic settings V1.0
+dynamic.ds name: 
+dynamic_settings
+e;K-1-----
+edittext
+elapsedRealtime
+emulated
+emulated;0
+enableInstrumentation
+enableNetworkLogRohcCompression
+enableRohcCompression
+enable_gps_location
+enable_rohc_compression
+enable_rohc_compression,
+endTransaction
+end_recording_time
+endsWith
+enforceInterface
+enforceNoDataAvail
+entries
+environment_check_
+equals
+equalsIgnoreCase
+exceptionTime
+excute
+execSQL
+execute
+executeATCmd
+executeActions
+executeActionsInHandler
+executeCommand
+executeCommand -> adb shell: 
+executeCommand -> deleteFile: 
+executeCommand -> doCopy: 
+executeCommand -> setProperty: 
+executeDynamicCommand
+executeMultiLogThreads
+executeNotificationActions
+executeOEMRequest oemReq = 
+exists
+expPath = 
+external_sd
+extractDefautlFilterFile
+extractFilterFile
+extract_filter_file,
+extras == null, just return!
+fail for EE folder not exist
+fail for mdlog not finish dump
+fail to getFilterList at 
+fail to getSubLog for 
+fail to init exception info:
+fail_log_types
+fail_reason
+file.createNewFile() error!
+fileId :
+fileList is null!
+fileTree is null!
+file_tree.txt
+filecount
+filelist
+filemanagerThread
+fileprogress
+files
+filterFeatureSupportLogs
+filter_out.txt
+find EE log path : 
+find _data.bin file at 
+find file fileId = 
+findIndexOfValue
+findPreference
+findView
+findViewById
+findViews
+findViews()================>
+findVolumeById
+finish
+first getModemLogStatus = 
+flush
+fontScale
+fontScale = 
+for contentvalue = null
+for file : 
+for sourceFilePath = 
+forName
+forceModemAssert
+force_modem_assert
+format
+fr1_total_cc_num
+fromString
+fromWhere
+fromWhere = 
+from_reboot
+from_taglog
+from_ui
+from_where
+geMtkLogPath
+gear 
+get mdlog status fail.
+getAbsolutePath
+getAcceptedChars
+getAction
+getActionBar
+getActionItem
+getActivity
+getAdapter
+getAlertHander
+getAllDsFiles
+getAllIdActionsItemsMap
+getAllLogTypes
+getAllRunningLogTypes
+getAlreadySendShutDown
+getApplicationContext
+getApplicationInfo
+getAssets
+getAttributeValue
+getAuthority
+getAutoStartValue
+getAvailableBlocksLong
+getAvailableStorageSize
+getBTFWLogLevelByID
+getBTHostLogInstance
+getBlockCountLong
+getBlockSizeLong
+getBoolean
+getBooleanExtra
+getBootTimeString
+getBootUpLogPath
+getBroadcast
+getButton
+getButtonAction
+getButtonIndex
+getBytes
+getCCBBufferConfigureList
+getCCBBufferGearID
+getCanBeDeletedFileList
+getCanonicalPath
+getCategoryItemName
+getChannel
+getCheckCommand
+getCheckedRadioButtonId
+getCheckedValue
+getChildAt
+getClass
+getCmdId
+getCmdType
+getColumnIndex
+getCommand
+getCommandDefaultValue
+getCommandEntries
+getCommandID
+getCommandItemName
+getCommandStr
+getCommandUiType
+getConfiguration
+getConnsysFWLogInstance
+getContentResolver
+getContext
+getCount
+getCurrentLogPath
+getCurrentLogPathType
+getCurrentMDVersion
+getCurrentMDVersionStr
+getCurrentMode
+getCurrentRunningStage
+getCurrentTime
+getCurrentTimeString
+getCurrentUsbMode
+getDBFileName
+getDBPath
+getData
+getDbFileName
+getDebugInfo
+getDebugLoggerUIService
+getDeclaredField
+getDeclaredMethod
+getDefault
+getDefaultAdapter
+getDefaultInstance
+getDefaultSharedPreferences
+getDefaultValue
+getDialog
+getDialogTitle
+getDisk
+getDisplayMetrics
+getDisplayName
+getDrawable
+getDsFilesFromAssets
+getDumpMode
+getDumpModeByIndex
+getDumpModeName
+getEEPath
+getEEPathFromFileTree
+getEditText
+getEntries
+getEntry
+getEventType
+getExpInfo
+getExpPath
+getExpTime
+getExternalSDPath
+getExternalSdPath
+getExternalStorageDirectory
+getExtras
+getFailMessage
+getFailMessage : 
+getFile
+getFileAttributeView
+getFileCount
+getFileId
+getFileInfo
+getFileInfoById
+getFileInfoByIds
+getFileInfoByOriginalPath
+getFileLevel
+getFileList
+getFileOutputStream
+getFileOutputStream() error!
+getFilePath
+getFileProgress
+getFileSize
+getFilesDir
+getFilesFromFolder
+getFilesNearExpTime
+getFilterFileInformation
+getFilterList
+getFilterName
+getFlushPath
+getFolderFilesCount
+getFolderLastModifyTime
+getFolderOrFileSize
+getFragmentManager
+getFromWhere
+getGPSHostLogInstance
+getGroupName
+getHashChain
+getHeight
+getICSFWLogLevelByID
+getIQDumpTimeFromMdlog1Folder
+getId
+getIndex
+getInputIntent
+getInputStream
+getInputType
+getInstance
+getInt
+getIntByObj
+getIntByString
+getIntByString str = 
+getIntExtra
+getIntent
+getInterfaceHash
+getInterfaceVersion
+getInternalSdPath
+getItem
+getItemAtPosition
+getItemId
+getKey
+getLastExceptionIntent
+getLastPathSegment
+getLastThinModemLogFolder
+getLayoutParams
+getLimitedPackageSize
+getLineHeight
+getListView
+getLogControllerInstance
+getLogFile
+getLogFileInstance
+getLogFilesCount
+getLogFilteredFiles
+getLogFolderFromFileTree
+getLogFolderShowList
+getLogInformation
+getLogInformationFromDB
+getLogInstance
+getLogItemViewList
+getLogLimitSizeDialogMsg
+getLogPath
+getLogSize
+getLogStartStopToggleButton
+getLogStatus
+getLogStatusMessage
+getLogStatusSystemProperty
+getLogStatusTextView
+getLogType
+getLogTypeById
+getLong
+getLongExtra
+getLooper
+getMDFilterName
+getMDFilterTime
+getMDVersionByStr
+getMainLooper
+getMeasuredHeight
+getMenuInflater
+getMessage
+getMethod
+getMobileLogInstance
+getMobileSubLogList
+getModemEEPath
+getModemLogInstance
+getModemLogModeById
+getModemLogPath
+getModemLogPath() beforTime = 
+getModemLogStatus
+getModemLogStatusById
+getName
+getNeedLogType
+getNeedTagPath
+getNeedTagPath() needTagPath = 
+getNetworkLogInstance
+getNextEntry
+getNotCompleteTaglogList = null
+getNotificationChannel
+getNotificationChannelId
+getNotificationItems
+getOriginalPath
+getOutputStream
+getPackageInfo
+getPackageManager
+getPackageName
+getPaddingBottom
+getPaddingTop
+getParent
+getParentFile
+getPath
+getPathAndActionsItemsMap
+getPathAndCommandItemsMap
+getPathFromUri
+getPidIfSharable
+getPosition
+getPreferKey
+getPreferenceManager
+getPreferenceScreen
+getProcess
+getProcessPid
+getProperty
+getRatEntrisValues
+getReadableDatabase
+getReason
+getRebootTime
+getRebootTime(), rebootTime = 
+getRecycleSize
+getResLen
+getResources
+getResponse
+getResponse, responseStr = 
+getResponseFromServer
+getResultReportStr
+getResumeTaglog
+getRunningFileList
+getRunningLogPath
+getRuntime
+getRxTypeEntrisValues
+getSOPContent
+getSavingLogInformation
+getSavingLogParentInformation
+getSavingParentPath
+getSavingPath
+getSavingPath() savingPath = 
+getScenarioEntrisValues
+getSdcardSize
+getSelfKeyLog
+getServerName
+getService
+getSettingCommand
+getSharedPreferences
+getSingleDsFiles
+getSourcePath
+getStartCommand
+getStartCommand() fr1TotalCC = 
+getStartCommand() mdVersion = 
+getStartCommand() ratVaule = 
+getStartCommand() txType = 
+getStartCommand() txdfeRat = 
+getStartStopSuccessLogType
+getState
+getStatus
+getStopCommand
+getString
+getStringExtra
+getSubExpType
+getSubLog
+getSubLogList
+getSymLinkFilesMap
+getSysLinkFilesMap() done
+getSystemService
+getTag
+getTagEEResultForFolderName
+getTagLogDuration
+getTagLogId
+getTagLogType
+getTaglogFolder
+getTaglogFolderSuffix
+getTaglogInformation
+getTaglogManagerHandler
+getTaglogParentPath
+getTaglogTable
+getTaglogTargetFolder
+getTargetFile
+getTargetFileName
+getTargetFolder
+getTargetTagFolder
+getText
+getTextSize
+getTextType
+getThinModemLogStatus
+getTime
+getTitle
+getTreatMent
+getTreatment
+getTriggerTime
+getTxbsrpRatEntrisValues
+getType
+getTypeLogInstance
+getUiType
+getUncheckedValue
+getUserPrincipalLookupService
+getValue
+getValueFromServer
+getVendorHalLogInstance
+getVendorProperty
+getView
+getVolumeList
+getWiFiLogLevelByID
+getWidth
+getWindow
+getWindowToken
+getWritableDatabase
+getZzFilename
+getZzInternalTime
+get_ccb_gear_id
+get_ccb_gear_id_list
+get_filter_info
+get_log_auto_status
+get_log_recycle_size
+get_log_status
+get_mtklog_path
+get_property,
+get_sublog_list
+get_taglog_status
+getmDBZZFileName
+getstatus
+gpslog_autostart
+gpslog_logsize
+gpslog_switch
+group
+gsm.version.baseband
+gsm0710muxd
+hBroadcast com.debug.loggerui.result is sent out with extra :result_name = get_log_status,result_value = 
+hJZZ<<<
+handleGlobalRunningStageChange
+handleMessage
+handleMessage msg.what = 
+handleMessage what = 
+hasMessages
+hasNext
+hasSystemFeature
+hashCode
+hidden
+hideSoftInputFromWindow
+hidewZipProgressStatusBar
+i.iZ<
+iBroadcast com.debug.loggerui.intent.action.LOG_STATE_CHANGED is sent out with extra :affected_log_type = 
+iK<-iiK<=
+iK=iKKI
+iK[[=[i
+iKx<-
+iZ<<xZ
+iZLZiZZ
+iZZZZ[K
+i[iNji[
+icsfw_log_level
+icsfw_log_settings_category
+id in (
+iiK<^
+iiiKKK
+iiiKZZ
+iiiii
+iiiiiiiii
+iixix[<[-z
+indexOf
+inflate
+inflateFromResource
+init.svc.mdlogger
+initCCBGearList
+initConditionAsView
+initConditionPdView
+initConditionRsView
+initConditionTsView
+initConfig
+initDefaultConfig
+initExceptionInfoToDB
+initFieldsFromZZ
+initFileInfoTable
+initIQDumpPreferences
+initLinkFilesConfig
+initLogItemList
+initLogItemList()
+initLogMode
+initLogsForServiceFirstStart
+initParms
+initPreferenceValues
+initService
+initSubLogList
+initSubLogView
+initTxbsrpView
+initTxdefView
+initView
+initViewByMDParams
+initViews
+initViews()
+input error taglog state : 
+input_method
+insert
+insert taglogid = 
+insertExpToTagDB
+insertFileInfo
+insertFileInfoToDb
+insertTaglogInfo
+insertTaglogToDb
+intValue
+integer
+integratedOutLog
+interfaceChain
+interfaceDescriptor
+interfacesEqual
+internal_sd
+interrupt
+invalidate
+invalidateViews
+invoke
+invokeOemRilRequestRaw
+iqDumpTimeDelayStaringStr = 
+iqDumpTimeOfRunningStr = 
+iq_dump_auto_stop_mdlog
+iq_dump_md_version_version
+iq_dump_settings
+iq_dump_stop_reason_auto
+iq_dump_stop_reason_ee
+iq_dump_stop_reason_manual
+iq_dump_time_delay_starting
+iq_dump_time_of_running
+iqdump
+is doing zip, just return
+isAGOProject
+isAffectCurrentLogType
+isAlive
+isAllDone = 
+isAnyConnsysLogRunning
+isAnyControlledLogRunning
+isAnyLogRunning
+isAutoTest
+isAvailable
+isCCBBufferFeatureSupport
+isCancelled
+isChecked
+isConnection
+isConnsysFWFeatureSupport
+isContentEquals
+isCurrentRunningStageChanged
+isCustomerLoad
+isCustomerUserLoad
+isDevelopmentSettingsEnabled
+isDeviceOwner
+isDialogShowing
+isDirectory
+isDumpStart
+isEEFolderExist
+isEmpty
+isEmulated
+isEnabled
+isExistBootBinFile
+isFile
+isFileInDependence
+isFilterByFile
+isFinishing
+isFromException
+isICSSupport
+isIQDumpFeatureEnabled
+isIQDumpFeatureSupport
+isInterrupted
+isLogControlled
+isLogExists=
+isLogFeatureSupport
+isLogLost
+isLogRunning
+isLogStatusChanged
+isLogWillAutoStart
+isModemException ? false
+isModemLogReady
+isModemLogReady ? 
+isModemLogRunning ? 
+isMultiLogFeatureOpen
+isNeedAlert
+isNeedAllLogs
+isNeedDoTag
+isNeedDoTag ? true. mLogType = 
+isNeedMDLogSpecialExp
+isNeedMdLogSpecialExp ? 
+isNeedRestart
+isNeedTag
+isNeedZip
+isNoNeedDumpMDExp
+isPersistent
+isReceiveDumpStart
+isReleaseToCustomer1
+isReleaseToCustomer1 ? 
+isRightFile
+isRohcCompressionSupport
+isSaveGPSLocationFeatureSupport
+isServiceOnDestroying
+isServiceUsed
+isShowing
+isStoppedInShortTime
+isTaglogEnable
+isTaglogEnable ? 
+isTaglogExist
+isThinmdProject
+isTimeAfterFileModify
+isTypeLogRunning
+isUSBOTG
+isUserAMonkey
+isValueRight
+isWaitDumpDoneTimeOut
+isWaitDumpStartTimeOut
+isWaitDumpStartTimeOut = false
+is_gps_support
+is_need_all_logs
+is_need_clear_md_bootup_log_key
+is_need_zip
+is_rohc_compression_support
+isneedalllog
+isneedzip
+itemPath is null!
+itemPath: 
+iterator
+ivsr_setting
+ix-A<y
+ix-iiy
+ix.xi
+ixMZ~\
+ixi<i<i<i<i<i<i<i<i<i<i<i<i<i<i<i
+iyy<xZZ=\xZZZ=<
+izxxi<
+j-NKl
+jBroadcast com.debug.loggerui.result is sent out with extra :result_name = get_mtklog_path, result_value = 
+jI=jI
+jKiLiK
+j[]-K
+ji--x
+jiiij
+kK\Zi=Z
+kNo default log mode value stored in default shared preference, try to get it from string res, logModeValue=
+kRead property : vendor.mdl_coll.mtk.sd_logging_status failed! Maybe need to add se-linux permission for it!
+keyAt
+keySet
+key_log_folder_list
+kh.xLE>\
+killProcess
+kxxz[
+lBroadcast com.debug.loggerui.result is sent out with extra :result_name = get_taglog_status, result_value = 
+lastIndexOf
+lastModified
+layout_inflater
+length
+level
+liKjz
+line.separator
+lineTo
+linkFile exist or null: 
+linkFileName: 
+linkToDeath
+linkfile name is null
+linkfilename.data.debuglogger.
+listFiles
+listen
+lockUI
+logModePreferenceChange
+logType = 
+logTypeRestart = 
+log_flush
+log_iq_dump_mode
+log_level
+log_level_preference_screen
+log_mode_1
+log_new_state
+log_settings
+log_storage_location
+loginfo_table
+logsize=
+logtype
+longValue
+lookupPrincipalByGroupName
+lxiiK
+mAbnormalEventMonitorList
+mActionBar
+mActionBarTextView
+mActionItems
+mActionNode
+mActionsItem
+mActionsItems
+mActionsNode
+mActivity
+mAdapter
+mAdvanceSettings
+mAidlDeathRecipient
+mAlertHandler
+mAlreadyNotifyUserSDNotReady
+mAlwaysTagModemLogEnable
+mAutoStopMdlog
+mAvailableStorageSize
+mBTFWLogLevelList
+mBTHCILogCheckBox
+mBTHostLogSizeLimitPre
+mBTStackLogCheckBox
+mBTStateChangedReceiver
+mBtnMore
+mBtnRestore
+mBtnUpdate
+mBuildVersion
+mBuilder
+mButtonAction
+mButtonIndex
+mCCBGearList
+mCCBID
+mCCBList
+mCGPaint
+mCPath
+mCachedHash
+mCachedVersion
+mCategoryNode
+mChannel
+mCheckCommands
+mCheckedValue
+mClearLogConfirmDialog
+mClearLogImageButton
+mClearLogProgressHandler
+mClearLogWaitingStopDialog
+mClientSocketThreadList
+mCmdId
+mCmdNode
+mCmdType
+mCommandAndResponsMap
+mCommandItems
+mConditionAsCcIndexText
+mConditionAsPreferences
+mConditionAsRatList
+mConditionAsRxCaptureModeText
+mConditionAsRxPathMultiCheck
+mConditionPdBblayerRfpathText
+mConditionPdChannelTypeText
+mConditionPdPointText
+mConditionPdPreferences
+mConditionPdStartSymbolText
+mConditionRsDssrcText
+mConditionRsEndTimeText
+mConditionRsPreferences
+mConditionRsRatText
+mConditionRsStartTimeText
+mConditionTsParameter1Text
+mConditionTsParameter2Text
+mConditionTsParameter3Text
+mConditionTsParameter4Text
+mConditionTsPreferences
+mConditionTypeList
+mConfigFile
+mConnsysFWLogSizeLimitPre
+mContext
+mCurrentMode
+mCurrentRunningStage
+mDBFileName
+mDBHistorySystemMonitor
+mDBHistoryVendorMonitor
+mDBPath
+mDBZZFileName
+mDbFileName
+mDefaultSharedPreferences
+mDefaultValue
+mDeviceName
+mDialogShowingMaps
+mDisplayName
+mDumpCCIndex1
+mDumpCCIndex2
+mDynamicSettings
+mEEFolderPath
+mEGPaint
+mEPath
+mEditTextPreference
+mEnabled
+mEntries
+mEntriesList
+mEntryValuesList
+mExceptionInfo
+mExpPath
+mExpTime
+mExpTime = 
+mFR1TotalCCNum
+mFile
+mFileCount
+mFileId
+mFileInfo
+mFileList
+mFileListStr
+mFileManagerHandler
+mFileName
+mFilePath
+mFileProgress
+mFileSize
+mFilterFileInfoStr
+mFilterFileInfoStr = 
+mFilterName
+mFilterPath
+mFindEEPathLog
+mFindEEPathLogBuffer
+mFreeStorageSize
+mFreeStorageText
+mFromWhere
+mGPSHostLogCheckBox
+mGPSHostLogSizeLimitPre
+mGlobalRunningStage
+mGroupItems
+mGroupNode
+mHandler
+mHandler msg.what = 
+mHasDoneInitServe
+mHaveAddedLineDone
+mHidlDeathRecipient
+mICSFWLogLevelList
+mIQDumpHandler
+mIQDumpModeList
+mIQDumpSettings
+mIndex
+mInflater
+mInputIntent
+mInputStream
+mInteractClientSocket
+mInterestingLeftRadio
+mInterestingRightRadio
+mIsAutoTest
+mIsAvailable
+mIsCCBFeatureSupport
+mIsChecked
+mIsClearing
+mIsConditionAsViewExist
+mIsConditionPdViewExist
+mIsConditionRsViewExist
+mIsConditionTsViewExist
+mIsDBMatch
+mIsDestroyed
+mIsDoZiping
+mIsDoingInitLogs
+mIsExecuteSuccess
+mIsFromException
+mIsFromReboot
+mIsFromReboot ? 
+mIsGPSLoacationSupport
+mIsInitDone
+mIsIqDumpStarted
+mIsLogAutoStart
+mIsLongClick
+mIsModemEE
+mIsModemEE = 
+mIsModemEEDumpTimeOut
+mIsModemResetDialogShowing
+mIsNeedAllLogs
+mIsNeedZip
+mIsPathOK
+mIsRecording
+mIsServiceFirstStart
+mIsServiceInitDone
+mIsServiceUsed
+mIsTaglogClicked
+mIsTxbsrpViewExist
+mIsTxdefViewExist
+mIsUpdateTimerFirst
+mJ<DL@L
+mKeyWord
+mLCBPaint
+mLCBRect
+mLastSDStatusChangedTime
+mLastServiceStatus
+mLastTimeReceiveDumpStart
+mLastUpdateFilePrgress
+mLastZippedFilesCount
+mLayoutParams
+mLbsAIDLCallback
+mLbsAIDLCallbackService
+mLbsAIDLService
+mLbsCallback
+mLbsHIDLCallback
+mLbsHIDLService
+mLeftColor
+mLeftRatio
+mLevel
+mLevel is not a valid value:
+mLineWidth
+mListView
+mLock
+mLogAIDLService
+mLogAIDLService get fail!
+mLogCallback
+mLogConnection
+mLogFile
+mLogFilesCount
+mLogFolderMap
+mLogFolderMonitorThreadStopFlag
+mLogFolderNamePattern
+mLogFolderShowMap
+mLogForTaglogList
+mLogForTaglogList.size() = 
+mLogHIDLService
+mLogHIDLService get fail!
+mLogItemList
+mLogItemViewList
+mLogLevel
+mLogManager
+mLogSize
+mLogStartStopToggleButton
+mLogStatusMaps
+mLogStatusTextView
+mLogStorageLocationList
+mLogSwitchPreMap
+mLogType
+mLogTypeRestart
+mMDVersionList
+mMaxValue
+mMbLogSizeLimitPre
+mMdAutoResetPre
+mMdLogModeList1
+mMdLogSizeLimitPre
+mMdMonitorAbnormalEventPre
+mMdSavelocationInLogPre
+mMessageHandler
+mMiddleColor
+mMinValue
+mModem3GLogConnection
+mModemEEMonitor
+mModemEEMonitorList
+mModemLog Daemon will do auto reset modem after EE, there is no need to send reset command to ModemLog daemon!
+mModemLogModes
+mMonitorLogFolderThread
+mMonitorTimer
+mMoreFilterView
+mMtkLogSize
+mName
+mNeedLogType
+mNeedMDLogSpecialExp
+mNeedTag
+mNeedTagPath
+mNeededTaglogFileList
+mNeedlogType
+mNoNeedDumpMDExp
+mNormalTimeTextSize
+mNotificationBuilder
+mNotificationItems
+mNotificationManager
+mNtEnablePackageLimitationPre
+mNtEnableRohcCompressionPre
+mNtLogDoPingPre
+mNtLogSizeLimitPre
+mNtPackageSizeLimitationPre
+mNtRohcTotalFileNumberPre
+mNumSelected
+mOnClickListener
+mOriginalPath
+mOutputStream
+mPath
+mPhoneStorageIntentFilter
+mPreScreen
+mPreferenceKey
+mPrefsFragement
+mProcess
+mProgress
+mProgressDialog
+mProperty
+mRXTypeList
+mRatList
+mReason
+mReceiverHandler
+mRefreshStorageTask
+mRemainingStorage
+mRemote
+mRemoteViews
+mResourceId
+mResult
+mRgFilterList
+mRgFilterList addView:
+mRightColor
+mRightRatio
+mSDCardPathStr
+mSDCardPathStr is null!
+mSDStatusIntentFilter
+mSapTaglogMonitor
+mSavePathStr
+mSavePathText
+mSaveSpace
+mScenarioList
+mSdcardRatioBar
+mSdcardSize
+mServerName
+mServerSocket
+mServerSocketThread
+mService
+mServiceBinder
+mServiceConnection
+mServiceHandler
+mServiceReceiver
+mServiceStatusManager
+mSettingsActivity
+mSettingsMenuItem
+mSharedPreferences
+mShowingGreen
+mShutdonwReceiver
+mSocket
+mSocketListenHandler
+mSocketMessageHandler
+mSopCommands
+mSourcePath
+mStartCommand
+mStartCommands
+mStartStopToggleButton
+mState
+mStatusBarId
+mStatusBarNotify
+mStatusBarTitle
+mStorageChartLabelText
+mStorageStatusReceiver
+mSubExpType
+mSubLogCheckBoxPreferenceMap
+mSubLogList
+mSubMessageHandler
+mSubName
+mSwitch
+mTagImageButton
+mTagLogInformation
+mTagLogSize
+mTagProgressDialog
+mTaglogData
+mTaglogDurationPre
+mTaglogEnable
+mTaglogFileName
+mTaglogFolder
+mTaglogFolderSuffix
+mTaglogFolderSuffix = 
+mTaglogFolderSuffix == 
+mTaglogId
+mTaglogInformation
+mTaglogList
+mTaglogManagerHandler
+mTaglogTable
+mTaglogTargetFolder
+mTaglogType
+mTargetFile
+mTargetFileName
+mTargetFolderForFileInfoTable
+mTargetTagFolder
+mTargetfolder
+mText
+mTextType
+mTime
+mTimeDelayStarting
+mTimeMillisecond
+mTimeOfRunning
+mTimeText
+mTimeout
+mTimer
+mToastShowing
+mToolVersion
+mTreatment
+mTxTypeList
+mTxbsrpBBLayerNum1Text
+mTxbsrpBBLayerNum2Text
+mTxbsrpPreferences
+mTxbsrpRatList
+mTxbsrpScenarioList
+mTxdefPreferences
+mTxdfeCCText
+mTxdfePathText
+mTxdfePointText
+mTxdfeRatText
+mType
+mTypeLogLayout
+mUIHandler
+mUIHandler msg.what = 
+mUILockNumber
+mUSBStatusIntentFilter
+mUSBStatusReceiver
+mUiType
+mUncheckedValue
+mUpdateLogStorageEntriesTask
+mUpdateUITask
+mUsedStorageSize
+mUsedStorageText
+mValue
+mView
+mWaitingDialog
+mWaitingRefreshStatusBar
+mWiFiFWLogLevelList
+mWifiDriverLogLevelList
+mZipFileTotalCount
+mZipFileTotalCount = 
+mZipRateTimer
+mZippedFileCount
+mZippedFileCount = 
+mZzFileName
+mZzInternalTime
+makeText
+managerBTLog
+markAtLogFolder
+markVintfStability
+matcher
+matches
+mcu/protocol/layer4
+md1_filter_
+md1_filter_1_Moderate
+md1_filter_2_Standard
+md1_filter_3_Slim
+md1_filter_4_UltraSlim
+md1_filter_FullLog
+md1_filter_LowPowerMonitor
+md1_filter_SlimLog_DspAllOff
+md1_filter__Default
+md1_filter_meta
+mdlog
+mdlog1
+mdlog1_config/filter_config
+messageAlertDialog
+messageAlertDialog is closed!
+messageAlertDialog msg = 
+messageAlertDialog title = 
+meta_set_fwlog_level,0,
+mkdir
+mkdirs
+mobilelog
+mobilelog_autostart
+mobilelog_logsize
+mobilelog_sublogs
+mobilelog_switch
+mobilelogd
+modem
+modem log dump time out
+modemEEHappened
+modemLogAutoResetModem
+modem_auto_reset_
+modem_autoreset
+modem_index
+modemlogHandler
+modemlog_autostart
+modemlog_logsize
+modemlog_preference_screen
+modemlog_switch
+monitorSdcardRatioBar
+monitor_modme_abnormal_event
+mounted
+moveLogToTagFolder
+moveTo
+moveToNext
+moved_by_cmd
+mtk_mnld2mtklogger
+mtk_mtklogger2mnld
+mtkfusionrild
+mtklog_path
+mtkmal
+mtkrild
+myLooper
+myPid
+myTid
+myUserId
+nBroadcast com.debug.loggerui.result is sent out with extra :result_name = get_log_auto_status, result_value = 
+nJ/xK0L-3
+nZikyikyy
+names
+needFilesList.size() = 
+needStartLogAtBootTime
+need_dump_file
+need_log_type
+need_recovery_bthost
+need_recovery_connsysfw
+need_recovery_gpshost
+need_recovery_mobile
+need_recovery_modem
+need_recovery_network
+needlogtype
+needtag
+netdiag
+netlog
+networklog_autostart
+networklog_limited_package_size
+networklog_logsize
+networklog_ping_flag
+networklog_preference_screen
+networklog_switch
+new client coming !
+newArray
+newCachedThreadPool
+newFile
+newPullParser
+no db infors at 
+no db infors in db_history
+no delete file :
+no file in folder 
+no need do tag for 
+no need restartLogs
+no need startNotificationBar!
+not need do tag ,just return.
+not official adb command:
+not support:
+notification
+notificationEnabled
+notify
+notifyChanged
+notifyDataSetChanged
+notifyMessageAtStartLoging
+notifyModified
+notifyNewException
+notifyObservers
+notifySyspropsChanged
+notifyTaglogDoneToSap
+notifyTaglogSize
+notifyUSBModeChanged
+oBroadcast com.debug.loggerui.result is sent out with extra :result_name = get_log_recycle_size, result_value = 
+oJ=K<<
+oJ=KK<<
+oJ[KK<<
+oJc[^
+obtain
+obtainMessage
+okButtonClicked
+onActionItemClicked
+onActivityResult
+onBind
+onBindView
+onCancel
+onCancelled
+onCheckedChanged
+onClick
+onCreate
+onCreate()
+onCreate() Start
+onCreate() end
+onCreate() null end!
+onCreateActionMode
+onCreateOptionsMenu
+onDestroy
+onDestroy()
+onDestroyActionMode
+onDraw
+onEvent
+onEvent(). event = 
+onItemClick
+onItemLongClick
+onItemSelected
+onMenuItemSelected
+onNothingSelected
+onOptionsItemSelected
+onPause
+onPostExecute
+onPreferenceChange
+onPreferenceClick
+onPrepareActionMode
+onReceive
+onResume
+onResume()
+onScanCompleted
+onServiceConnected
+onServiceDisconnected
+onSizeChanged
+onStart
+onStart()
+onStartCommand
+onStop
+onStop()
+onTextChanged
+onTimeout
+onTransact
+onUpgrade
+onUpgrade db table
+only_copy_db
+ordinal
+originalpath
+originalpath = '
+outPutResult
+outputBufferLogs
+outputTagLogFile
+pJ-?=-K-~
+parse
+parseBoolean
+parseColor
+parseFloat
+parseInt
+parseLong
+parser recycleSize failed!
+path = '
+pathAndActionsMap == null
+pathAndCommandMap == null
+persist.vendor.em.dy.debug
+persistBoolean
+ph`[^
+polling
+portable_storage
+portable_storage_enabled
+preference change id:
+prepareDB
+prepareLogs
+prepareNeededLogFiles
+primary
+primary:debuglogger
+printStackTrace
+property
+putAll
+putBlob
+putBool
+putBoolean
+putExtra
+putExtras
+putInt
+putInt32
+putInt64
+putInt8Array
+putLong
+putNextEntry
+putString
+qY=<<
+qmMessageHandler->handleMessage() Tag Progress Dialog shows timeout, maybe some error happended for manual TagLog!
+query
+queryFileIds
+queryFileInfoTable
+queryLocalInterface
+queryTaglogTable
+read failed
+readBool
+readBoolean
+readException
+readInt
+readInt8Vector
+readLine
+readLong
+readNativeHandle
+readString
+readStringVector
+reason
+rebootLog
+rebootTypeLogs
+receiveDumpStart
+reconnectToModemLog
+reconnectToModemLog logPath = 
+recordFilterPath
+recordFilterPath 
+recycle
+refreshSdcardBar
+registerModemEEMonitor
+registerReceiver
+release
+releaseTemporaryStorage
+releaseUI
+remaining_storage
+remove
+removeConditionAsView
+removeConditionPdView
+removeConditionRsView
+removeConditionTsView
+removeFirst
+removeInvalidStr
+removeMessages
+removePreference
+removePreference 
+removeTempFromTalogName: 
+removeTxbsrpView
+removeTxdefView
+removeView
+renameLogs
+renameTo
+replace
+replace 
+replaceAll
+replaceText
+reportFile
+reportTaglogResult
+requireNonNull
+reset
+reset modem log instance index=
+resetLogInformationNotTag
+resetModem
+resetmd
+resolve data error !
+restart
+restartLog
+restartLogType : 
+restartLogs
+restartLogs success.
+restartRecording
+restartService
+restartService() done.
+restartService() start.
+restore
+restoreAllCommands
+restoreFilter
+result
+result_name
+result_value
+resumeTag
+reverse
+right
+rndis
+ro.build.display.id
+ro.build.product
+ro.build.vendor_sw_ver
+ro.hardware
+ro.monkey
+ro.vendor.connsys.dedicated.log
+ro.vendor.mtk_emmc_support
+ro.vendor.mtklog_internal
+root/
+runAdbShellCommand
+running
+rx_dump_type
+rx_iq_dump_rat
+rx_iq_dump_scenario
+sBTHostLog
+sCanGetFromVendor
+sCommandHandler
+sConfigFilePathRoot
+sConnsysFWLog
+sContext
+sDataBaseHelper
+sDefaultInstance
+sGPSHostLog
+sIdCommandItemsMap
+sInstance
+sInvokeOemDone
+sIsAlreadySendShutDowntoNT
+sIsServiceOnDestroying
+sItemPathList
+sLock
+sLogBufferList
+sLogConfig
+sMDVersion
+sMaxLogBufferSize
+sMobileLog
+sMobilelogpath
+sModem log is not running in USB mode or USB status not change, do not need to send down switch command. newUsbMode=
+sModemLog
+sModemSelfKeyLogSize
+sNetworkLog
+sNetworklogpath
+sNotificationManager
+sPathAndActionsItemMap
+sPathAndCommandItemMap
+sRespLen
+sSelfKeyLogBufferList
+sServiceManager
+sSqliteHelper
+sStorageManager
+sTagEEResultReport
+sUpdateMediaFileResult
+sVendorHalLog
+sWaitingDialog
+sY=K<<
+save config file error!
+save_location_in_log
+savingParentPath = 
+scanFile
+schedule
+sd_timeout
+sdcard/mtklog/taglog/test
+sdcardSize
+searchRightFileToCopy
+self_stop_time_bthost
+self_stop_time_connsysfw
+self_stop_time_gpshost
+self_stop_time_mobile
+self_stop_time_modem
+self_stop_time_network
+sendBroadCast
+sendBroadcast
+sendCommandToLogDaemon
+sendDataToServer
+sendEmptyMessage
+sendEmptyMessageDelayed
+sendFilterInfoRequest
+sendMessage
+sendMessageDelayed
+sendToServer
+sendToServer failed, command = 
+sendToServer() mServerName = 
+sendToTarget
+separator
+serialVersionUID
+serviceDied
+serviceDied!
+serviceDied! cookie = 
+set file user/group fail for 
+setAccessible
+setAction
+setAdapter
+setAllFileSelected
+setAllModemLogPath
+setAllPreferencesEnable
+setAlpha
+setAlreadySendShutDown
+setAntiAlias
+setAutoCancel
+setBTFWLogLevel
+setBTHostDebuglogEnable
+setBTStackLogEnable
+setBackgroundColor
+setBootupLogSaved
+setBootupTypeLogSaved
+setBuildVersion
+setCCBBufferGearID
+setCallback
+setCancelable
+setCanceledOnTouchOutside
+setChanged
+setChannelId
+setChecked
+setClass
+setClassName
+setColor
+setComponent
+setContentIntent
+setContentText
+setContentTitle
+setContentView
+setCurrentMode
+setCustomBigContentView
+setCustomView
+setDBFileName
+setDBPath
+setDBZZFileName
+setData
+setDeviceName
+setDialogMessage
+setDialogTitle
+setDisplayOptions
+setDividerDrawable
+setDropDownViewResource
+setEEProcessInfoForReport
+setEnabled
+setEntries
+setEntryValues
+setExceptionInfo
+setExceptionInfoForReport
+setFileCount
+setFileInfo
+setFileList
+setFileTreatment
+setFindEEPathLog
+setFlags
+setFromWhere
+setGradientPaint
+setGravity
+setGroup
+setHALInstrumentation
+setHCISnoopLogSize
+setICSFWLogLevel
+setIcon
+setImageAlpha
+setIndeterminate
+setInput
+setInputType
+setIntent
+setInverseBackgroundForced
+setIsNeedAllLogs
+setIsNeedZip
+setKeyListener
+setKeyLogBufferSize
+setLayoutParams
+setLayoutResource
+setLevel
+setLines
+setLisener
+setListeners
+setListeners()
+setLogFolderShowList
+setLogFolderToFileTree
+setLogItemViewList
+setLogRecycleSize
+setLogStorageEntries
+setLogType
+setLongClickable
+setMessage
+setMiniDumpMuxzFileMaxSize
+setMobileLogSmartLoggingStatus
+setModemLogConfigure
+setModemLogFileSize
+setMultiChoiceItems
+setNeedLogType
+setNegativeButton
+setOnCancelListener
+setOnCheckedChangeListener
+setOnClickListener
+setOnClickPendingIntent
+setOnItemClickListener
+setOnItemLongClickListener
+setOnItemSelectedListener
+setOnPreferenceChangeListener
+setOnPreferenceClickListener
+setOnlyAlertOnce
+setOrientation
+setOriginalPath
+setPackage
+setPositiveButton
+setPosixFilePermissions
+setPriority
+setProcess
+setProgress
+setProperty
+setRatios
+setReason
+setResponseFromServer
+setResult
+setResult : result_8
+setResult(), result = 
+setRohcTotalFileNumber
+setSapProp
+setSaveGPSLocationToModemLog
+setSelection
+setServiceOnDestroying
+setShader
+setShowAsAction
+setShowDividers
+setShowingGreen
+setSmallIcon
+setSourcePath
+setSpan
+setStartCommand
+setState
+setStrokeWidth
+setStyle
+setSubLogEnable
+setSubLogStatusAtPLS
+setSubMobileLogEnable
+setSubType
+setSummary
+setTag
+setTagFlag
+setTagLogId
+setTaglogEnabledProp
+setTaglogTable
+setTaglogTargetFolder
+setTaglogToOnFile
+setTargetFile
+setTargetFileFolder
+setTargetFileName
+setTargetFolder
+setTargetForLogFiles
+setTargetTagFolder
+setText
+setTextColor
+setTextIsSelectable
+setTextSize
+setTextViewText
+setTextViewTextSize
+setTheme
+setTicker
+setTime
+setTimeInMillis
+setTimeText
+setTitle
+setTransactionSuccessful
+setTreatMent
+setTreatment
+setType
+setTypeLogRecycleSize
+setValue
+setValueIndex
+setValues
+setVendorProperty
+setView
+setViewLayoutHeightAttr
+setViewVisibility
+setWhen
+setWiFiDriverLogLevel
+setWiFiDriverLogLevel. Level = 
+setWiFiFWLogLevel
+setWiFiLogLevel
+setWillNotDraw
+setZipFilePath
+setZzInternalTime
+set_auto_start_
+set_btfw_log_level,
+set_btfwlog_level_
+set_bthost_debuglog_enable,
+set_ccb_buffer_gear_id_
+set_ccb_gear_id,
+set_file_size_
+set_flush_log_path,
+set_gps_location_
+set_icsfw_log_level,
+set_icsfwlog_level_
+set_iq_dump_delay_start_time_
+set_iq_dump_mode_
+set_iq_dump_mode_ value = 
+set_iq_dump_running_time_
+set_log_size_
+set_mini_dump_muxz_size,
+set_mini_dump_muxz_size_
+set_modem_log_configure,
+set_modem_log_configure_
+set_modem_log_size
+set_network_package_size_
+set_package_limitation_enabled_
+set_property
+set_property,
+set_rohc_compression_enabled_
+set_rohc_total_file,
+set_rohc_total_file_number
+set_rohc_total_file_number_
+set_stack_log_enabled_
+set_storage_path,
+set_sublog_
+set_taglog_duration
+set_total_log_size_
+set_ui_enabled_
+setauto,
+setfilesize,
+setlogsize,
+shared_prefs/mtklog_config.prop
+showCCBGearWarningDialog
+showDynamicNotification
+showFilterList
+showLogSettingsInfoDialog
+showLowStorageDialog
+showMemoryDumpDoneDialog
+showNeedRestartBTWarningDialog
+showServiceNotification
+showToastMsg
+showWaitingDialog
+showWaitingDialog() -> title = 
+showWarningDialog
+showZipProgressStatusBar
+show_notification_
+shutdown
+shutdownInput
+shutdownOutput
+sib_dump_
+sleep
+sourcepath
+split
+split array size = 
+stage_value
+starTypeLog
+start
+start find EE path
+startActivity
+startActivityForResult
+startConnsysFWLog
+startExceptionMonitor
+startFileLisener
+startForeground
+startForegroundService
+startGetMDParams
+startIQDump
+startLog
+startLogs
+startLogs log:
+startModemLog
+startNetworkLog
+startNewTaglog
+startNewTaglog the intent:
+startNotificationBar
+startRecording
+startRecording ccbGearId :
+startService
+startSocketServer
+startSocketService
+startTagLogManager
+startTaglogThread
+startThinModemLog
+startTimer
+startTypeLog
+startTypeLogs
+startWatching
+startcmd:
+startsWith
+state
+state = 'PREPARE'
+state in ('DOING')
+state in ('INIT', 'DOTAG')
+state in ('WAITING', 'DOING')
+statusChanged
+statusChanged : 
+stopForeground
+stopIQDump
+stopLog
+stopLogs
+stopLogs log:
+stopNetworkLog
+stopNotificationBar
+stopRecording
+stopThinModemLog
+stopTimer
+stopTypeLog
+stopTypeLogs
+stopWaitingDialog
+stopcmd:
+stopped
+storage
+storage_full_or_lost
+storage_recovery
+store
+strLastPathSegment:
+stringPropertyNames
+stringToEnum
+sublog_
+substring
+success for common EE
+success form modem EE
+sucess_log_types
+switch_logpath
+switch_modem_log_mode
+switch_modem_log_mode_
+switch_taglog
+syncHistoryInfoToDB
+synchronizedList
+sysLink files
+system_data
+tAkxZZZ=<xZZ<
+tJ---K.~
+tYKiK<Z-iiKm-
+tYjIL<
+tag mdlog folder %s, 
+tag path not format as _to_
+tag path not format as rule :
+tag source path not exist
+tagLogEnable
+tagLogs
+tag_exception
+tag_log
+tag_log sourcepath not exist :
+tag_manual
+tag_type
+taglog
+taglog.log
+taglogExist ? 
+taglogId = 
+taglogManagerThread
+taglogZip2one
+taglogZipfilepath
+taglog_duration
+taglog_enable
+taglog_table
+taglog_v0.db
+target_folder
+targetfile
+tcpdump_sdcard_start_
+tcpdump_sdcard_stop
+tcpdump_sdcard_stop_noping
+text_type
+this is a usb otg
+this$0
+this$1
+timeString : 
+toArray
+toCharArray
+toFile
+toHexString
+toLowerCase
+toPath
+toString
+toUpperCase
+transact
+translateTime2
+translateToTaglogTable
+treatLogFiles
+treatment
+triggerModemLogPLSModeFlush
+triggerPLSModeFlush
+tx_dump_type
+txbsrp_bb_layer_num_1
+txbsrp_bb_layer_num_2
+txbsrp_iq_dump_rat
+txbsrp_iq_dump_scenario
+txdfe_iq_dump_cc
+txdfe_iq_dump_path
+txdfe_iq_dump_point
+txdfe_iq_dump_rat
+typelogStart: fileIds = 
+ui_type
+unchecked
+unlinkToDeath
+unregisterReceiver
+unregisterReceiver failed!
+updatPathForBootEE
+update
+update, serverResponseStr = 
+updateAdvancedSettings
+updateClearLogImageButtonStatus
+updateFileInfo
+updateFilter
+updateIndicator
+updateLogFilesInMediaProvider
+updateLogFolderMonitor
+updateLogInforState
+updateNotificationTime
+updateRecordsByTable
+updateStartRecordingTime
+updateState
+updateStopRecordingTime
+updateSubLogView
+updateTagLogTable
+updateTaglogFileList
+updateTaglogFolder
+updateTaglogState
+updateTaglogState: taglogid = 
+updateTaglogToDb
+updateTitle
+updateUI
+updateUI()
+updateUIStatus
+upgradePermissionForAdbPull
+uriStr = 
+usb_connected
+usb_mode
+usbtethering
+val$adapter
+val$allRunningLogTypes
+val$button
+val$clearMDBootupLogchecked
+val$currentFilter
+val$dialogExcute
+val$dialogType
+val$dynamicFile
+val$editText
+val$filter
+val$filterFileNames
+val$inputText
+val$iqDumpFilePath
+val$isBTEnabled
+val$isStackLogEnabled
+val$level
+val$logExecute
+val$logPath
+val$logType
+val$logTypeCluster
+val$mTag
+val$module
+val$oemReqUpper
+val$oemResp
+val$options
+val$path
+val$pattern
+val$patternMatchedFiles
+val$spinner
+val$subLog
+val$titleStr
+value
+value is null!
+value:  
+valueAt
+valueOf
+values
+vendor.MB.running
+vendor.bthcisnoop.running
+vendor.connsysfw.running
+vendor.gpsdbglog.enable
+vendor.mdl_ctrl.sd_start
+vendor.mdlogger.Running
+vendor.mtk.t_taglog.ee.enable
+vendor.mtk.t_taglog.enable
+vendor.mtklog.netlog.Running
+vendor/bin/hw/mtkfusionrild
+verifySuccess
+version: 
+versionName
+viewUpdate
+viewUpdate newValue = 
+volte_
+volumePathStr:
+wJ-6Z<i-
+wJ_\A
+wYK<K<
+wait for new client coming !
+wait modem start dump time out
+waitForDeclaredService
+waitMdLogReady
+waitMdLogReady time out!
+weight
+wifi_driver_log_level
+wifi_fw_log_level
+writFindEEPathLogToBuffer
+write
+writeBool
+writeBoolean
+writeBuffer
+writeByteArray
+writeEmbeddedToBlob
+writeInt
+writeInt8Vector
+writeInterfaceToken
+writeListContentToFile
+writeNoException
+writeStatus
+writeString
+writeStringToFile
+writeStringVector
+writeStrongBinder
+writeStrongInterface
+writeToParcel
+x-KK]x<<
+x./<L[
+x<.Zx
+x<3<<
+x<Z<.K</Zj[iii<<KK.K
+xJ--/
+xK=K=K-
+xZZLZi[
+xZZZZ[
+xZZZ[
+xZiKZ[-
+xZiLK<
+xZxxxxx
+xi<--<<K<
+xiKiN
+xiZL<[
+xijx\
+xml_path_intent_extra
+xml_title_intent_extra
+xxKKy
+xxZ<[
+xxZ[yZZZ
+xx[yL]\
+xx[zN?
+xxxxx
+xxxyK
+y-X=-X=-X=-g=-g=-gAyZZ
+y;Z-2
+yLKxZ
+y[x<=
+yh[^]W@
+yiiixx
+yxZx^zZZ<Dzx
+yyyy-MM-dd HH:mm:ss
+yyyy-MM-dd HH:mm:ss.SSS 
+yyyy_MMdd_HHmmss
+yzZZZZZ
+zJK-O
+zipFile
+zipFile(), srcRootPath=
+zy{yZxx
+zz_filename
+zz_time
+{KKKK
+{[^]W
+{y<<>
+~~R8{"backend":"dex","compilation-mode":"release","has-checksums":false,"min-api":35,"pg-map-id":"cc9c807","r8-mode":"compatibility","sha-1":"abaab469b5ebd4dd2bb91ba0ed6f45277faae4ca","version":"8.6.2-dev"}
