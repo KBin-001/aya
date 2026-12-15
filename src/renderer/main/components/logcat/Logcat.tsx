@@ -13,6 +13,7 @@ import toNum from 'licia/toNum'
 import trim from 'licia/trim'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import store from '../../store'
+import logSession from '../../store/logSession'
 import copy from 'licia/copy'
 import download from 'licia/download'
 import toStr from 'licia/toStr'
@@ -142,7 +143,9 @@ function appendEntry(logcat: any, entry: any) {
 }
 
 export default observer(function Logcat() {
-  const [source, setSource] = useState<IpcLogSource>('logcat')
+  const [source, setSource] = useState<IpcLogSource>(
+    (logSession.source as IpcLogSource) || 'logcat'
+  )
   const [view, setView] = useState<'compact' | 'standard'>('standard')
   const [softWrap, setSoftWrap] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -169,6 +172,14 @@ export default observer(function Logcat() {
   const kernelLikeRef = useRef(false)
   const viewUserSetRef = useRef(false)
 
+  useEffect(() => {
+    logSession.setKeyword(kernelKeyword)
+  }, [kernelKeyword])
+  useEffect(() => {
+    if (logSession.keyword && logSession.keyword !== kernelKeyword) {
+      setKernelKeyword(logSession.keyword)
+    }
+  }, [logSession.keyword])
   const { device } = store
   // Kernel view semantics apply to both the 'kernel' and 'mtklog' sources
   // (mtklog = live kernel log capture with explicit start/stop/export).
@@ -465,6 +476,7 @@ export default observer(function Logcat() {
   }
 
   function onSourceChange(val: IpcLogSource) {
+    logSession.setSource(val)
     if (val !== source && mtkRunning) {
       setMtkRunning(false)
     }
@@ -482,7 +494,7 @@ export default observer(function Logcat() {
   }
 
   return (
-    <div className="panel-with-toolbar">
+    <div className="panel-with-toolbar aya-v2-logcat" data-testid="logcat-page">
       <LunaToolbar
         className="panel-toolbar"
         onChange={(key, val) => {

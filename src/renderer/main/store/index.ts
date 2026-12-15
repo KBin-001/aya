@@ -173,7 +173,7 @@ class Store extends BaseStore {
       devices = await main.getDevices()
     } catch (err) {
       runInAction(() => {
-        this.statusMessage = 'ADB unavailable'
+        this.statusMessage = ''
       })
       console.error('refreshDevices failed', err)
       return

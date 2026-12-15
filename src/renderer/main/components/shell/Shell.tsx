@@ -45,6 +45,8 @@ import type {
   ILogPathValidity,
 } from 'common/types'
 import LogExportPanel from './LogExportPanel'
+import ShellLogDock from './ShellLogDock'
+import logSession from '../../store/logSession'
 
 const HISTORY_LIMIT = 50
 const COMMAND_DRAWER_ID = 'shell-command-drawer'
@@ -174,6 +176,7 @@ export default observer(function Shell() {
       if (sessionStorage.getItem('aya.v2.openLogExport') === '1') {
         sessionStorage.removeItem('aya.v2.openLogExport')
         setLogPanelVisible(true)
+        if (store.device?.id) logSession.openExportDrawer(store.device.id)
       }
     } catch {
       /* ignore */
@@ -807,6 +810,7 @@ export default observer(function Shell() {
   }
 
   function openLogPanel(e?: React.MouseEvent) {
+    if (device?.id) logSession.openExportDrawer(device.id)
     e?.preventDefault()
     setLogPanelVisible(true)
   }
@@ -1190,76 +1194,8 @@ export default observer(function Shell() {
             />
           )}
         </div>
-        {store.shellDualDebug && (
-          <div className={Style.logDock}>
-            <div className={Style.logDockHeader}>
-              <span className={Style.logDockTitle}>{t('shellChrome.kernelLog')}</span>
-              <span style={{ color: 'var(--shell-muted)', fontSize: 12 }}>
-                {device
-                  ? device.name + ' · ' + (device.serialno || device.id).slice(-4)
-                  : t('deviceNotConnected')}
-              </span>
-              <span style={{ flex: 1 }} />
-              <button
-                type="button"
-                className={Style.toolButton}
-                onClick={() => store.selectPanel('logcat')}
-              >
-                {t('logcat')}
-              </button>
-              <button
-                type="button"
-                className={Style.iconButton}
-                title={t('dualDebug')}
-                onClick={() => store.setShellDualDebug(false)}
-              >
-                <span className="icon-collapse" aria-hidden="true" />
-              </button>
-            </div>
-            <div className={Style.logDockBody}>
-              {t('dualDebug')} — log stream for this shell device will share state with the Logs page.
-            </div>
-          </div>
-        )}
-        <footer className={Style.status}>
-          <span className={connected ? Style.connected : undefined}>
-            <span className="icon-circle" aria-hidden="true" />
-            {t(connected ? 'shellConnected' : 'deviceNotConnected')}
-          </span>
-          {connected && device && (
-            <span>{deviceTransportLabel(device.id, device.type)}</span>
-          )}
-          {device && (
-            <span className={Style.deviceName} title={device.id}>
-              {device.name || device.id}
-            </span>
-          )}
-          <span>UID {status?.uid ?? '—'}</span>
-          <span>UTF-8</span>
-          {logExportStatus && (
-            <span className={Style.statusMessage} title={logExportStatus}>
-              {logExportStatus}
-            </span>
-          )}
-          {logExporting && (
-            <button
-              type="button"
-              className={Style.statusAction}
-              onClick={cancelLogExport}
-            >
-              {t('shellChrome.cancelExport')}
-            </button>
-          )}
-          {logExportResult?.status === 'success' && (
-            <button
-              type="button"
-              className={Style.statusAction}
-              onClick={openLogExportDir}
-            >
-              {t('shellChrome.openExportDir')}
-            </button>
-          )}
-        </footer>
+        {store.shellDualDebug && <ShellLogDock />}
+
         {unlockRemountVisible && (
           <div className={Style.unlockOverlay}>
             <div className={Style.unlockDialog}>

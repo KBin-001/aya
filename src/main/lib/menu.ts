@@ -190,7 +190,12 @@ function getTemplate(): MenuItemConstructorOptions[] {
 }
 
 function updateMenu() {
-  Menu.setApplicationMenu(Menu.buildFromTemplate(getTemplate()))
+  // AYA_V2_HIDE_MENUBAR
+  if (isMac) {
+    Menu.setApplicationMenu(Menu.buildFromTemplate(getTemplate()))
+  } else {
+    Menu.setApplicationMenu(null)
+  }
 
   if (isWindows) {
     window.sendTo('main', 'refreshMenu')

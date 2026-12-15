@@ -465,41 +465,29 @@ export default observer(function Performance() {
   )
 
   return (
-    <div className={Style.dashboard} data-theme={dark ? 'dark' : 'light'}>
-      <aside className={Style.sidebar}>
-        <span className={Style.sectionLabel}>{copy('device')}</span>
-        <div className={Style.device} title={device?.name}>
-          <strong>{device?.name ?? t('deviceNotConnected')}</strong>
-          {device?.androidVersion && (
-            <span>Android {device.androidVersion}</span>
-          )}
-        </div>
-        <span className={Style.sectionLabel}>{copy('workspace')}</span>
-        <nav aria-label={t('performance')}>
-          {views.map(([key, icon]) => (
-            <button
-              type="button"
-              key={key}
-              onClick={() => openView(key)}
-              aria-current={view === key ? 'page' : undefined}
-            >
-              <i className={`icon-${icon}`} aria-hidden="true" />
-              {copy(key)}
-            </button>
-          ))}
-        </nav>
-        <div
-          className={Style.sidebarStatus}
-          data-tone={failed ? 'orange' : 'mint'}
-        >
+    <div className={Style.dashboard} data-theme="light" data-testid="performance-page">
+      <div className={Style.topTabs} role="tablist" aria-label={t('performance')}>
+        {views.map(([key]) => (
+          <button
+            type="button"
+            role="tab"
+            key={key}
+            className={view === key ? Style.topTabActive : Style.topTab}
+            aria-selected={view === key}
+            onClick={() => openView(key)}
+          >
+            {copy(key)}
+          </button>
+        ))}
+        <span className={Style.topTabStatus} data-tone={failed ? 'orange' : 'mint'}>
           {status}
-        </div>
-      </aside>
+        </span>
+      </div>
 
       <main ref={workspace} className={Style.workspace}>
         <header className={Style.header}>
           <div>
-            <h1>{copy(titles[view])}</h1>
+            <h2 className={Style.pageTitle}>{copy(titles[view])}</h2>
             <p>
               {uptime === null
                 ? status

@@ -1396,3 +1396,82 @@
   color: var(--shell-muted);
   white-space: pre-wrap;
 }
+
+.logDockResize {
+  height: 5px;
+  cursor: ns-resize;
+  background: transparent;
+  flex: none;
+  border-bottom: 1px solid var(--shell-border);
+  &:hover { background: rgba(37, 99, 235, 0.25); }
+}
+
+.dockTab {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--shell-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dockTabActive {
+  background: var(--shell-active);
+  color: var(--shell-accent);
+  font-weight: 600;
+}
+
+.dockSearch {
+  height: 26px;
+  min-width: 140px;
+  flex: 1;
+  max-width: 280px;
+  padding: 0 8px;
+  border: 1px solid var(--shell-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--shell-text);
+  font-size: 12px;
+  font-family: theme.$font-family-code;
+}
+
+.dockMeta {
+  color: var(--shell-muted);
+  font-size: 12px;
+  font-family: theme.$font-family-code;
+  white-space: nowrap;
+}
+
+.dockCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--shell-muted);
+  user-select: none;
+}
+
+.logDockEmpty {
+  padding: 24px 8px;
+  color: var(--shell-muted);
+  font-size: 12px;
+}
+
+.logLine {
+  display: grid;
+  grid-template-columns: 96px 18px minmax(0, 1fr);
+  gap: 8px;
+  line-height: 22px;
+  font-family: theme.$font-family-code;
+  font-size: 12px;
+  color: #3f4654;
+}
+
+.logTime { color: var(--shell-muted); }
+.logPri { font-weight: 700; }
+.logLine[data-priority='E'] .logPri { color: #dc2626; }
+.logLine[data-priority='W'] .logPri { color: #d97706; }
+.logLine[data-priority='I'] .logPri { color: #2563eb; }
+.logMsg { overflow-wrap: anywhere; white-space: pre-wrap; }

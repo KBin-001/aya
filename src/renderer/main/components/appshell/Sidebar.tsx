@@ -69,6 +69,7 @@ export default observer(function Sidebar(props: {
                         className={className(Style.navChild, {
                           [Style.navChildActive]: store.panel === child.id,
                         })}
+                        data-nav={child.id}
                         onClick={() => store.selectPanel(child.id as PanelId)}
                       >
                         <NavIcon name={child.icon} size={15} />
@@ -90,6 +91,7 @@ export default observer(function Sidebar(props: {
                 [Style.collapsedOnly]: props.collapsed,
               })}
               title={t(item.labelKey)}
+              data-nav={item.panel || item.id}
               onClick={() => item.panel && store.selectPanel(item.panel)}
             >
               <NavIcon name={item.icon} />
