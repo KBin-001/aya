@@ -24,3 +24,32 @@
   :global(.panel-toolbar) { background: #f7f8fa; border-bottom: 1px solid #e5e7eb; }
   :global(.panel-body) { background: #ffffff; }
 }
+
+.v2PageHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px 0;
+  background: #fff;
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    color: #181d25;
+  }
+  span {
+    font-size: 12px;
+    color: #6b7280;
+  }
+}
+
+.v2App :global(.panel-toolbar),
+.v2Process :global(.panel-toolbar) {
+  min-height: 36px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+.v2App,
+.v2Process {
+  background: #fff;
+}

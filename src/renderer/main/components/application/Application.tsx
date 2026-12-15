@@ -289,7 +289,10 @@ export default observer(function Application() {
     <div
       className={Style.applications}
       style={{
-        overflowY: store.application.listView ? 'hidden' : 'auto',
+        overflowY:
+          store.application.listView || isEmpty(packageInfos)
+            ? 'hidden'
+            : 'auto',
       }}
       onDrop={onDrop}
       onDragEnter={() => {
@@ -309,7 +312,7 @@ export default observer(function Application() {
         setDropHighlight(true)
       }}
     >
-      {store.application.listView ? (
+      {store.application.listView || isEmpty(packageInfos) ? (
         <LunaDataGrid
           onColumnChange={async () => {
             const columns = dataGridRef.current!.getOption('columns')
@@ -404,6 +407,10 @@ export default observer(function Application() {
 
   return (
     <div className={className('panel-with-toolbar', Style.v2Tools, Style.v2App)} data-testid="application-page">
+      <div className={Style.v2PageHead}>
+        <h2>{t('application')}</h2>
+        <span>{device ? device.name || device.id : '未连接设备'}</span>
+      </div>
       <LunaToolbar className="panel-toolbar">
         <LunaToolbarInput
           keyName="filter"

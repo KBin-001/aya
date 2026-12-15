@@ -543,6 +543,30 @@ useEffect(() => {
             }
           }}
         />
+        {kernelLike && (
+          <div className={Style.v2LogQuick}>
+            <span>快捷筛选</span>
+            {map(KERNEL_FILTERS, ([title, keyword]) => (
+              <button
+                key={title}
+                type="button"
+                className={kernelKeyword === keyword ? Style.active : ''}
+                onClick={() =>
+                  setKernelKeyword(kernelKeyword === keyword ? '' : keyword)
+                }
+              >
+                {title}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={!kernelKeyword ? Style.active : ''}
+              onClick={() => setKernelKeyword('')}
+            >
+              全部
+            </button>
+          </div>
+        )}
         <div className={Style.v2LogActions}>
           <select
             className={Style.v2LogBtn}
@@ -644,28 +668,6 @@ useEffect(() => {
         </div>
       )}
 
-      {kernelLike && (
-        <div className={Style.kernelFilters}>
-          <span>快捷筛选</span>
-          {map(KERNEL_FILTERS, ([title, keyword]) => (
-            <button
-              key={title}
-              className={kernelKeyword === keyword ? Style.active : ''}
-              onClick={() =>
-                setKernelKeyword(kernelKeyword === keyword ? '' : keyword)
-              }
-            >
-              {title}
-            </button>
-          ))}
-          <button
-            className={!kernelKeyword ? Style.active : ''}
-            onClick={() => setKernelKeyword('')}
-          >
-            全部
-          </button>
-        </div>
-      )}
 
       <div className={Style.v2LogBodyWrap}>
         <div className={Style.v2LogMain}>

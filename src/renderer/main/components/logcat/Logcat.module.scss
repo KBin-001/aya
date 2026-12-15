@@ -373,3 +373,49 @@
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 
+
+.v2LogChrome {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  min-height: 40px;
+  padding: 0 10px;
+  gap: 8px;
+}
+.v2LogQuick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  span {
+    color: #6b7280;
+    margin-right: 2px;
+  }
+  button {
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    color: #374151;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button.active,
+  .active {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #eaf2ff;
+  }
+}
+.v2LogSearch {
+  flex: 0 1 220px;
+  min-width: 120px;
+}
+.v2LogActions {
+  margin-left: auto;
+  flex: none;
+}

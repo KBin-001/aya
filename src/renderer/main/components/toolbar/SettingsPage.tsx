@@ -15,6 +15,7 @@ import SettingPath from 'share/renderer/components/SettingPath'
 import { notify } from 'share/renderer/lib/util'
 import { t } from 'common/util'
 import store from '../../store'
+import logSession from '../../store/logSession'
 import Style from './SettingsPage.module.scss'
 import { IConfigImportMode } from 'common/types'
 
@@ -41,6 +42,14 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
   const [section, setSection] = useState<SectionId>('appearance')
 
   function onChange(key: string, val: any) {
+    if (
+      !contain(
+        ['language', 'theme', 'adbPath', 'killAdbWhenExit', 'useNativeTitlebar'],
+        key
+      )
+    ) {
+      return
+    }
     if (contain(['language', 'useNativeTitlebar'], key)) {
       notifyRequireReload()
     }
@@ -159,13 +168,25 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'shell' && (
             <>
               <LunaSettingTitle title="终端" />
-              <LunaSettingMarkdown markdown="终端字体、历史与快捷命令在终端页内调整；同屏调试开关保存在本地。历史命令只回填，不会自动执行。" />
+              <LunaSettingCheckbox
+                keyName="shellDualDebug"
+                value={store.shellDualDebug}
+                description="同屏调试：终端底部显示日志面板"
+                onChange={(val) => store.setShellDualDebug(val)}
+              />
+              <LunaSettingMarkdown markdown="字体、历史与快捷命令在终端页内调整。历史命令只回填，不会自动执行。" />
             </>
           )}
           {section === 'logs' && (
             <>
               <LunaSettingTitle title="日志" />
-              <LunaSettingMarkdown markdown="Logcat 与内核日志共享筛选关键字与导出场锁定设备。现场导出从日志页右侧抽屉发起；打开抽屉时锁定当时目标设备。" />
+              <LunaSettingCheckbox
+                keyName="logFollow"
+                value={logSession.follow}
+                description="日志自动跟随最新一行"
+                onChange={(val) => logSession.setFollow(val)}
+              />
+              <LunaSettingMarkdown markdown="Logcat 与内核日志共享筛选关键字。现场导出从日志页右侧抽屉发起；打开抽屉时锁定当时目标设备。" />
             </>
           )}
           {section === 'perf' && (
@@ -177,13 +198,26 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'files' && (
             <>
               <LunaSettingTitle title="文件传输" />
-              <LunaSettingMarkdown markdown="文件页左侧提供常用路径；未选中文件时不占用大块预览空白。传输队列显示在底部。" />
+              <LunaSettingCheckbox
+                keyName="fileShowPreview"
+                value={store.file.showPreview}
+                description="选中文件时显示预览"
+                onChange={(val) => store.file.set('showPreview', val)}
+              />
+              <LunaSettingCheckbox
+                keyName="fileListView"
+                value={store.file.listView}
+                description="文件列表使用列表视图"
+                onChange={(val) => store.file.set('listView', val)}
+              />
+              <LunaSettingMarkdown markdown="文件页左侧提供常用路径；未选中文件时预览栏收起。" />
             </>
           )}
           {section === 'shortcuts' && (
             <>
               <LunaSettingTitle title="快捷键" />
-              <LunaSettingMarkdown markdown="Ctrl/Cmd+K 命令面板。终端内可开关同屏调试与命令抽屉。Esc 关闭抽屉。" />
+              <LunaSettingMarkdown markdown="Ctrl/Cmd + K：打开命令面板。" />
+              <LunaSettingMarkdown markdown="Esc：关闭命令抽屉或弹层。" />
             </>
           )}
           {section === 'config' && (

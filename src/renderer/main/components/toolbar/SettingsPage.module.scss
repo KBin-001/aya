@@ -1,6 +1,9 @@
 .page {
   position: absolute;
-  inset: 0;
+  top: var(--aya-topbar-height);
+  left: var(--aya-sidebar-width);
+  right: 0;
+  bottom: var(--aya-statusbar-height);
   z-index: 40;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);

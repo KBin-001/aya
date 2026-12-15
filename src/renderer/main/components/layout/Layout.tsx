@@ -204,7 +204,11 @@ export default observer(function Layout() {
               onSelect={select}
             />
           </LunaSplitPaneItem>
-          <LunaSplitPaneItem minSize={250} weight={layout.weights[2]}>
+          <LunaSplitPaneItem
+            minSize={250}
+            weight={layout.weights[2]}
+            visible={!!selected}
+          >
             <Detail selected={selected} />
           </LunaSplitPaneItem>
         </LunaSplitPane>

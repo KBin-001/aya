@@ -140,6 +140,10 @@ export default observer(function Process() {
 
   return (
     <div className={className('panel-with-toolbar', Style.v2Tools, Style.v2Process)} data-testid="process-page">
+      <div className={Style.v2PageHead}>
+        <h2>{t('process')}</h2>
+        <span>{device ? device.name || device.id : '未连接设备'}</span>
+      </div>
       <LunaToolbar className="panel-toolbar">
         <LunaToolbarInput
           keyName="filter"
