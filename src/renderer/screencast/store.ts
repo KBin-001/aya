@@ -12,6 +12,8 @@ class Store extends BaseStore {
   settings = defaultSettings
   screenOff = false
   recording = false
+  /** Bumped by restartScrcpy so the Screencast view remounts cleanly. */
+  scrcpyEpoch = 0
   constructor() {
     super()
 
@@ -21,11 +23,13 @@ class Store extends BaseStore {
       device: observable,
       screenOff: observable,
       recording: observable,
+      scrcpyEpoch: observable,
       setAlwaysOnTop: action,
       turnOnScreen: action,
       turnOffScreen: action,
       startRecording: action,
       stopRecording: action,
+      restartScrcpy: action,
     })
 
     this.init()
@@ -52,6 +56,36 @@ class Store extends BaseStore {
     this.recording = false
     this.scrcpyClient.stopRecording()
   }
+  private createClient(device: IDevice) {
+    const client = new ScrcpyClient(
+      device.id,
+      new ScrcpyOptions3_1({
+        audio: true,
+        videoBitRate: this.settings.videoBitRate,
+        maxSize: this.settings.maxSize,
+        clipboardAutosync: true,
+        stayAwake: true,
+      })
+    )
+    client.on('close', () => {
+      if (this.device?.id === device.id) {
+        this.setDevice(null)
+      }
+    })
+    return client
+  }
+  /** Tear down a stuck session and start a fresh scrcpy client. */
+  restartScrcpy() {
+    if (!this.device) return
+    try {
+      this.scrcpyClient?.destroy()
+    } catch {
+      /* ignore */
+    }
+    this.scrcpyClient = this.createClient(this.device)
+    this.screenOff = false
+    this.scrcpyEpoch++
+  }
   async setDevice(device: IDevice | null) {
     if (device === null) {
       main.closeScreencast()
@@ -63,27 +97,14 @@ class Store extends BaseStore {
         defaults(settings, defaultSettings)
       }
 
-      this.scrcpyClient = new ScrcpyClient(
-        device.id,
-        new ScrcpyOptions3_1({
-          audio: true,
-          videoBitRate: settings.videoBitRate,
-          maxSize: settings.maxSize,
-          clipboardAutosync: true,
-          stayAwake: true,
-        })
-      )
-      this.scrcpyClient.on('close', () => {
-        if (this.device.id === device.id) {
-          this.setDevice(null)
-        }
-      })
-
       runInAction(() => {
         this.settings = settings
         this.screenOff = false
         this.device = device
       })
+
+      this.scrcpyClient = this.createClient(device)
+      this.scrcpyEpoch++
     }
   }
   async setSettings(name: string, val: any) {

@@ -7,7 +7,9 @@ export default observer(function App() {
   return (
     <>
       <Toolbar />
-      {store.device && <Screencast key={store.device.id} />}
+      {store.device && (
+        <Screencast key={store.device.id + '-' + store.scrcpyEpoch} />
+      )}
     </>
   )
 })

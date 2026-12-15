@@ -5,25 +5,61 @@ import Style from './Screencast.module.scss'
 import endWith from 'licia/endWith'
 import { LoadingBar } from 'share/renderer/components/loading'
 import { installPackages } from '../../lib/util'
+import { t } from 'common/util'
+
+const START_TIMEOUT_MS = 20000
 
 export default observer(function Screencast() {
   const { device, scrcpyClient } = store
   const screenContainerRef = useRef<HTMLDivElement>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     preload.setTitle(device.name)
 
+    // Capture the client for this mount so cleanup does not destroy a newer
+    // instance created by restartScrcpy before remount.
+    const client = scrcpyClient
+    let cancelled = false
+    setIsLoading(true)
+    setError(null)
+
     async function start() {
-      const video = await scrcpyClient.getVideo()
-      video.stream.pipeTo(video.decoder.writable)
-      screenContainerRef.current!.appendChild(video.decoder.renderer.element)
-      setIsLoading(false)
+      try {
+        const video = await Promise.race([
+          client.getVideo(),
+          new Promise<never>((_, reject) => {
+            setTimeout(() => reject(new Error('timeout')), START_TIMEOUT_MS)
+          }),
+        ])
+        if (cancelled) return
+        video.stream.pipeTo(video.decoder.writable)
+        screenContainerRef.current!.appendChild(video.decoder.renderer.element)
+        setIsLoading(false)
+      } catch (err) {
+        if (cancelled) return
+        try {
+          client.destroy()
+        } catch {
+          /* ignore */
+        }
+        setIsLoading(false)
+        const timedOut = err instanceof Error && err.message === 'timeout'
+        setError(timedOut ? t('screencastTimeout') : t('screencastFailed'))
+      }
     }
     start()
 
-    return () => scrcpyClient.destroy()
-  }, [])
+    return () => {
+      cancelled = true
+      try {
+        client.destroy()
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [store.scrcpyEpoch])
 
   async function onDrop(e: React.DragEvent) {
     e.preventDefault()
@@ -48,6 +84,18 @@ export default observer(function Screencast() {
       onDragOver={(e) => e.preventDefault()}
     >
       {isLoading && <LoadingBar />}
+      {error && (
+        <div className={Style.errorPanel} role="alert">
+          <div className={Style.errorMessage}>{error}</div>
+          <button
+            type="button"
+            className={Style.retryButton}
+            onClick={() => store.restartScrcpy()}
+          >
+            {t('screencastRetry')}
+          </button>
+        </div>
+      )}
     </div>
   )
 })

@@ -367,5 +367,8 @@
   "copied": "Copied",
   "commandBackfilled": "Backfilled into terminal (not executed)",
   "dualDebug": "Dual debug",
-  "abi": "ABI"
+  "abi": "ABI",
+  "screencastTimeout": "Screencast timed out. Check the device connection, ADB, and try again.",
+  "screencastFailed": "Screencast failed to start. Check the device connection, ADB, and try again.",
+  "screencastRetry": "Retry"
 }

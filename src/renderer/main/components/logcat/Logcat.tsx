@@ -201,10 +201,10 @@ useEffect(() => {
 
   useEffect(() => {
     function onLogcatEntries(id: string, entries: any[]) {
-      if (entries?.length) logSession.append(entries)
       if (logcatIdRef.current !== id) {
         return
       }
+      if (entries?.length) logSession.append(entries)
       ingest(entries)
     }
     const offLogcatEntries = main.on('logcatEntries', onLogcatEntries)

@@ -3,9 +3,13 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import className from 'licia/className'
 import { t } from 'common/util'
 import store from '../../store'
-import logSession from '../../store/logSession'
+import logSession, { type LogEntryLike } from '../../store/logSession'
 import Style from './Shell.module.scss'
 import { serialTail } from '../appshell/nav'
+
+const ROW_HEIGHT = 24
+const OVERSCAN = 16
+const EMPTY_ENTRIES: LogEntryLike[] = []
 
 function matchKeyword(message: string, keyword: string) {
   const q = keyword.trim()
@@ -58,11 +62,24 @@ function highlight(text: string, keyword: string): ReactNode {
 export default observer(function ShellLogDock() {
   const device = store.device
   const boundId = device?.id || null
+  // Panel stays mounted at opacity 0; skip filter/redraw work while away.
+  const panelActive = store.panel === 'shell'
   const [height, setHeight] = useState(260)
   const [localKeyword, setLocalKeyword] = useState(logSession.keyword)
+  const [scrollTop, setScrollTop] = useState(0)
+  const [bodyHeight, setBodyHeight] = useState(200)
   const dragging = useRef(false)
   const listRef = useRef<HTMLDivElement>(null)
   const logcatIdRef = useRef<string | null>(null)
+  const cachedEntriesRef = useRef<LogEntryLike[]>(EMPTY_ENTRIES)
+  const cachedVisibleRef = useRef<LogEntryLike[]>(EMPTY_ENTRIES)
+
+  // Only subscribe to the high-churn entries observable while the terminal is
+  // visible, so hidden docks do not re-render on every log flush.
+  const entries = panelActive ? logSession.entries : cachedEntriesRef.current
+  if (panelActive) {
+    cachedEntriesRef.current = entries
+  }
 
   useEffect(() => {
     logSession.bindDevice(boundId)
@@ -92,6 +109,9 @@ export default observer(function ShellLogDock() {
         }
         logcatIdRef.current = id
         logSession.logcatId = id
+        if (store.panel !== 'shell' || logSession.paused) {
+          await main.pauseLogcat(id)
+        }
       } catch (err) {
         console.error('ShellLogDock openLogcat failed', err)
       }
@@ -108,19 +128,41 @@ export default observer(function ShellLogDock() {
   }, [boundId, logSession.source])
 
   useEffect(() => {
-    function onEntry(id: string, entries: any[]) {
+    function onEntry(id: string, entriesBatch: any[]) {
       if (!logcatIdRef.current || id !== logcatIdRef.current) return
       if (logSession.paused) return
-      logSession.append(entries)
+      logSession.append(entriesBatch)
     }
     const off = main.on('logcatEntries', onEntry)
     return off
   }, [])
 
+  // Pause capture while the shell panel is hidden (same idea as Logcat page).
   useEffect(() => {
-    if (!logSession.follow || !listRef.current) return
+    const id = logcatIdRef.current || logSession.logcatId
+    if (!id || logSession.paused) return
+    if (panelActive) {
+      main.resumeLogcat(id).catch(() => undefined)
+    } else {
+      main.pauseLogcat(id).catch(() => undefined)
+    }
+  }, [panelActive, logSession.paused, logSession.logcatId])
+
+  useEffect(() => {
+    const el = listRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      setBodyHeight(el.clientHeight)
+    })
+    ro.observe(el)
+    setBodyHeight(el.clientHeight)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!panelActive || !logSession.follow || !listRef.current) return
     listRef.current.scrollTop = listRef.current.scrollHeight
-  }, [logSession.entries.length, logSession.follow])
+  }, [entries.length, logSession.follow, panelActive])
 
   useEffect(() => {
     function onMove(e: MouseEvent) {
@@ -143,15 +185,25 @@ export default observer(function ShellLogDock() {
   }, [])
 
   const visible = useMemo(() => {
+    if (!panelActive) return cachedVisibleRef.current
     const kw = logSession.keyword
     const pri = logSession.priority
-    return logSession.entries.filter((e) => {
+    const next = entries.filter((e) => {
       if ((e.priority || 0) < pri) return false
       const msg = String(e.message || '')
       const tag = String(e.tag || '')
       return matchKeyword(msg + ' ' + tag, kw)
     })
-  }, [logSession.entries, logSession.keyword, logSession.priority])
+    cachedVisibleRef.current = next
+    return next
+  }, [panelActive, entries, logSession.keyword, logSession.priority])
+
+  const start = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN)
+  const end = Math.min(
+    visible.length,
+    Math.ceil((scrollTop + bodyHeight) / ROW_HEIGHT) + OVERSCAN
+  )
+  const windowed = panelActive ? visible.slice(start, end) : []
 
   return (
     <div className={Style.logDock} style={{ height }} data-testid="shell-log-dock">
@@ -247,7 +299,14 @@ export default observer(function ShellLogDock() {
         <span>来源</span>
         <span>消息</span>
       </div>
-      <div className={Style.logDockBody} ref={listRef}>
+      <div
+        className={Style.logDockBody}
+        ref={listRef}
+        onScroll={(e) => {
+          if (!panelActive) return
+          setScrollTop((e.target as HTMLDivElement).scrollTop)
+        }}
+      >
         {!device && (
           <div className={Style.logDockEmpty}>{t('deviceNotConnected')}</div>
         )}
@@ -256,29 +315,43 @@ export default observer(function ShellLogDock() {
             等待日志…连接设备后将显示实时条目
           </div>
         )}
-        {visible.map((e, i) => {
-          const pri = priorityLabel(e.priority as number | undefined)
-          const src =
-            logSession.source === 'kernel'
-              ? 'kernel'
-              : String(e.tag || e.package || 'logcat')
-          return (
+        {device && visible.length > 0 && (
+          <div
+            className={Style.logDockVirtual}
+            style={{ height: visible.length * ROW_HEIGHT }}
+          >
             <div
-              key={String(e.id || i) + String(e.date || '')}
-              className={Style.logLine}
-              data-priority={pri}
+              className={Style.logDockWindow}
+              style={{ transform: 'translateY(' + start * ROW_HEIGHT + 'px)' }}
             >
-              <span className={Style.logTime}>{formatTime(e.date)}</span>
-              <span className={Style.logPri}>{pri}</span>
-              <span className={Style.logSrc} title={src}>
-                {src}
-              </span>
-              <span className={Style.logMsg}>
-                {highlight(String(e.message || ''), logSession.keyword)}
-              </span>
+              {windowed.map((e, i) => {
+                const pri = priorityLabel(e.priority as number | undefined)
+                const src =
+                  logSession.source === 'kernel'
+                    ? 'kernel'
+                    : String(e.tag || e.package || 'logcat')
+                const idx = start + i
+                return (
+                  <div
+                    key={String(e.id || idx) + String(e.date || '')}
+                    className={Style.logLine}
+                    data-priority={pri}
+                    style={{ height: ROW_HEIGHT }}
+                  >
+                    <span className={Style.logTime}>{formatTime(e.date)}</span>
+                    <span className={Style.logPri}>{pri}</span>
+                    <span className={Style.logSrc} title={src}>
+                      {src}
+                    </span>
+                    <span className={Style.logMsg}>
+                      {highlight(String(e.message || ''), logSession.keyword)}
+                    </span>
+                  </div>
+                )
+              })}
             </div>
-          )
-        })}
+          </div>
+        )}
       </div>
     </div>
   )

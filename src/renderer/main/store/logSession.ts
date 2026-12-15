@@ -28,6 +28,21 @@ export interface IExportState {
 
 const IDLE_EXPORT: IExportState = { phase: 'idle', message: '', error: '', outputDir: '' }
 
+function scheduleFrame(cb: () => void): number {
+  if (typeof requestAnimationFrame === 'function') {
+    return requestAnimationFrame(cb)
+  }
+  return setTimeout(cb, 16) as unknown as number
+}
+
+function cancelFrame(id: number) {
+  if (typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(id)
+  } else {
+    clearTimeout(id)
+  }
+}
+
 /** Shared log session between Logs page and Shell dual-debug dock. */
 class LogSessionStore {
   deviceId: string | null = null
@@ -45,6 +60,10 @@ class LogSessionStore {
   /** Bumped by the Logs drawer to ask a mounted Shell panel to run an export. */
   exportRunRequest = 0
   private exportEventsAttached = false
+  /** Mutable ring backing store; published to `entries` once per frame. */
+  private buffer: LogEntryLike[] = []
+  private pending: LogEntryLike[] = []
+  private rafId = 0
 
   constructor() {
     makeObservable(this, {
@@ -102,14 +121,57 @@ class LogSessionStore {
   }
 
   clear() {
+    this.cancelFlush()
+    this.pending = []
+    this.buffer = []
     this.entries = []
   }
 
+  /**
+   * Queue a batch and publish at most once per animation frame.
+   * Avoids concat+slice of the full table on every IPC message.
+   */
   append(batch: LogEntryLike[]) {
     if (!batch.length) return
-    const next = this.entries.concat(batch)
-    this.entries =
-      next.length > MAX_ENTRIES ? next.slice(next.length - MAX_ENTRIES) : next
+    for (let i = 0; i < batch.length; i++) {
+      this.pending.push(batch[i])
+    }
+    this.scheduleFlush()
+  }
+
+  private scheduleFlush() {
+    if (this.rafId) return
+    this.rafId = scheduleFrame(() => {
+      this.rafId = 0
+      this.flush()
+    })
+  }
+
+  private cancelFlush() {
+    if (!this.rafId) return
+    cancelFrame(this.rafId)
+    this.rafId = 0
+  }
+
+  private flush() {
+    if (!this.pending.length) return
+    const pending = this.pending
+    this.pending = []
+
+    runInAction(() => {
+      const buf = this.buffer
+      for (let i = 0; i < pending.length; i++) {
+        buf.push(pending[i])
+      }
+      if (buf.length > MAX_ENTRIES) {
+        // One trim per frame instead of per IPC batch.
+        this.buffer = buf.slice(buf.length - MAX_ENTRIES)
+        this.entries = this.buffer
+      } else {
+        // New reference so observable.shallow subscribers notice the growth.
+        this.entries = buf.slice()
+      }
+    })
   }
 
   requestExportRun() {
