@@ -1,16 +1,16 @@
 @use '../../../theme' as theme;
 
 .shell {
-  --shell-canvas: #fbf7f4;
-  --shell-chrome: #f4f0eb;
-  --shell-drawer: #f6f3ee;
-  --shell-border: #e4dfd8;
-  --shell-rule: #c8c2ba;
-  --shell-muted: #5e5954;
-  --shell-accent: #3a6494;
-  --shell-hover: #ece7e1;
-  --shell-active: #d7e2f1;
-  --shell-text: #1c1b1a;
+  --shell-canvas: #ffffff;
+  --shell-chrome: #f7f8fa;
+  --shell-drawer: #f5f6f8;
+  --shell-border: #e5e7eb;
+  --shell-rule: #d0d5dd;
+  --shell-muted: #667085;
+  --shell-accent: #2563eb;
+  --shell-hover: #eff1f4;
+  --shell-active: #eaf2ff;
+  --shell-text: #181d25;
   --shell-rail-width: 50px;
 
   color: var(--shell-text);
@@ -1331,4 +1331,68 @@
       cursor: default;
     }
   }
+}
+
+
+.dualDebug {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--shell-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--shell-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dualDebugOn {
+  background: var(--shell-active);
+  color: var(--shell-accent);
+  border-color: #c9dbff;
+  font-weight: 600;
+}
+
+.splitWorkspace {
+  flex-direction: column;
+}
+
+.logDock {
+  flex: none;
+  height: var(--shell-log-dock-height, 240px);
+  min-height: 120px;
+  max-height: 70%;
+  border-top: 1px solid var(--shell-border);
+  background: var(--shell-chrome);
+  display: flex;
+  flex-direction: column;
+}
+
+.logDockHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--shell-border);
+  flex: none;
+}
+
+.logDockTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--shell-text);
+}
+
+.logDockBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+  font-family: theme.$font-family-code;
+  font-size: 12px;
+  color: var(--shell-muted);
+  white-space: pre-wrap;
 }

@@ -159,6 +159,28 @@ export default observer(function Shell() {
   }, [favorites, historyLoaded])
 
   useEffect(() => {
+    try {
+      const pending = sessionStorage.getItem('aya.v2.pendingShellFill')
+      if (!pending || !selectedShell?.setInput) return
+      selectedShell.setInput(pending)
+      sessionStorage.removeItem('aya.v2.pendingShellFill')
+    } catch {
+      /* ignore */
+    }
+  }, [selectedShell, shells])
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('aya.v2.openLogExport') === '1') {
+        sessionStorage.removeItem('aya.v2.openLogExport')
+        setLogPanelVisible(true)
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  useEffect(() => {
     if (!drawerOpen || !focusDrawerSearch.current) {
       return
     }
@@ -1114,6 +1136,17 @@ export default observer(function Shell() {
           </button>
           <button
             type="button"
+            className={className(Style.dualDebug, {
+              [Style.dualDebugOn]: store.shellDualDebug,
+            })}
+            title={t('dualDebug')}
+            aria-pressed={store.shellDualDebug}
+            onClick={() => store.setShellDualDebug(!store.shellDualDebug)}
+          >
+            {t('dualDebug')}
+          </button>
+          <button
+            type="button"
             className={Style.toolButton}
             aria-haspopup="menu"
             onClick={openToolsMenu}
@@ -1123,7 +1156,11 @@ export default observer(function Shell() {
         </div>
       </div>
       <div className={className('panel-body', Style.body)}>
-        <div className={Style.workspace}>
+        <div
+          className={className(Style.workspace, {
+            [Style.splitWorkspace]: store.shellDualDebug,
+          })}
+        >
           <div className={Style.termColumn}>
             <div className={Style.termHeader}>
               <span className={Style.termCommand} title={history[0] || ''}>
@@ -1153,6 +1190,37 @@ export default observer(function Shell() {
             />
           )}
         </div>
+        {store.shellDualDebug && (
+          <div className={Style.logDock}>
+            <div className={Style.logDockHeader}>
+              <span className={Style.logDockTitle}>{t('shellChrome.kernelLog')}</span>
+              <span style={{ color: 'var(--shell-muted)', fontSize: 12 }}>
+                {device
+                  ? device.name + ' · ' + (device.serialno || device.id).slice(-4)
+                  : t('deviceNotConnected')}
+              </span>
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                className={Style.toolButton}
+                onClick={() => store.selectPanel('logcat')}
+              >
+                {t('logcat')}
+              </button>
+              <button
+                type="button"
+                className={Style.iconButton}
+                title={t('dualDebug')}
+                onClick={() => store.setShellDualDebug(false)}
+              >
+                <span className="icon-collapse" aria-hidden="true" />
+              </button>
+            </div>
+            <div className={Style.logDockBody}>
+              {t('dualDebug')} — log stream for this shell device will share state with the Logs page.
+            </div>
+          </div>
+        )}
         <footer className={Style.status}>
           <span className={connected ? Style.connected : undefined}>
             <span className="icon-circle" aria-hidden="true" />

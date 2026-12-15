@@ -1,5 +1,5 @@
 // light
-export const colorPrimary = `#4fb155`
+export const colorPrimary = `#2563eb`
 export const colorSuccess = `#52c41a`
 export const colorWarning = `#faad14`
 export const colorError = `#ff4d4f`
@@ -186,7 +186,7 @@ export const colorPrimaryBorderHover = `#9bc99b`
 export const colorPrimaryHover = `#73bd76`
 export const colorPrimaryActive = `#378a3f`
 export const colorPrimaryTextHover = `#73bd76`
-export const colorPrimaryText = `#4fb155`
+export const colorPrimaryText = `#2563eb`
 export const colorPrimaryTextActive = `#378a3f`
 export const colorSuccessBg = `#f6ffed`
 export const colorSuccessBgHover = `#d9f7be`

@@ -64,6 +64,7 @@
     "fs-extra": "^11.2.0",
     "globals": "^15.11.0",
     "licia": "^1.48.0",
+    "lucide-react": "^0.468.0",
     "luna-command-palette": "^0.3.1",
     "luna-data-grid": "^2.0.2",
     "luna-dom-viewer": "^1.8.3",
@@ -99,5 +100,11 @@
     "webm-muxer": "^5.1.2",
     "xml2js": "^0.6.2",
     "zx": "^8.8.0"
+  },
+  "allowScripts": {
+    "electron@30.5.1": true,
+    "esbuild@0.21.5": true,
+    "protobufjs@7.6.6": true,
+    "@parcel/watcher@2.6.0": true
   }
 }

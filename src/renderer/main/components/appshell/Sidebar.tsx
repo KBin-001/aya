@@ -1,0 +1,119 @@
+import { observer } from 'mobx-react-lite'
+import { useState } from 'react'
+import className from 'licia/className'
+import { t } from 'common/util'
+import store from '../../store'
+import Style from './AppShell.module.scss'
+import { NavIcon } from './NavIcon'
+import { PRIMARY_NAV, panelToNavId, type PanelId } from './nav'
+
+export default observer(function Sidebar(props: {
+  collapsed: boolean
+  onToggleCollapse: () => void
+  onOpenSettings: () => void
+}) {
+  const activeNav = panelToNavId(store.panel)
+  const [toolsOpen, setToolsOpen] = useState(activeNav === 'tools')
+
+  return (
+    <aside className={Style.sidebar} aria-label="AYA navigation">
+      <div className={Style.brand}>
+        <div className={Style.brandMark}>A</div>
+        {!props.collapsed && <div className={Style.brandText}>AYA</div>}
+        <button
+          type="button"
+          className={Style.collapseBtn}
+          title={props.collapsed ? t('expandSidebar') : t('collapseSidebar')}
+          aria-label={props.collapsed ? t('expandSidebar') : t('collapseSidebar')}
+          onClick={props.onToggleCollapse}
+        >
+          <NavIcon name={props.collapsed ? 'panelLeftOpen' : 'panelLeftClose'} size={16} />
+        </button>
+      </div>
+
+      <nav className={Style.nav}>
+        {PRIMARY_NAV.map((item) => {
+          if (item.children) {
+            const open = toolsOpen || activeNav === 'tools'
+            return (
+              <div key={item.id}>
+                <button
+                  type="button"
+                  className={className(Style.navItem, {
+                    [Style.navItemActive]: activeNav === 'tools',
+                    [Style.collapsedOnly]: props.collapsed,
+                  })}
+                  title={t(item.labelKey)}
+                  onClick={() => {
+                    if (props.collapsed) {
+                      store.selectPanel(item.children![0].id)
+                      return
+                    }
+                    setToolsOpen((v) => !v)
+                  }}
+                >
+                  <NavIcon name={item.icon} />
+                  {!props.collapsed && (
+                    <>
+                      <span className={Style.navLabel}>{t(item.labelKey)}</span>
+                      <NavIcon name={open ? 'chevronDown' : 'chevronRight'} size={14} />
+                    </>
+                  )}
+                </button>
+                {!props.collapsed && open && (
+                  <div className={Style.navChildren}>
+                    {item.children.map((child) => (
+                      <button
+                        key={child.id}
+                        type="button"
+                        className={className(Style.navChild, {
+                          [Style.navChildActive]: store.panel === child.id,
+                        })}
+                        onClick={() => store.selectPanel(child.id as PanelId)}
+                      >
+                        <NavIcon name={child.icon} size={15} />
+                        <span className={Style.navLabel}>{t(child.labelKey)}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          }
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={className(Style.navItem, {
+                [Style.navItemActive]: store.panel === item.panel,
+                [Style.collapsedOnly]: props.collapsed,
+              })}
+              title={t(item.labelKey)}
+              onClick={() => item.panel && store.selectPanel(item.panel)}
+            >
+              <NavIcon name={item.icon} />
+              {!props.collapsed && (
+                <span className={Style.navLabel}>{t(item.labelKey)}</span>
+              )}
+            </button>
+          )
+        })}
+      </nav>
+
+      <div className={Style.navFooter}>
+        <button
+          type="button"
+          className={className(Style.navItem, {
+            [Style.collapsedOnly]: props.collapsed,
+          })}
+          title={t('settings')}
+          onClick={props.onOpenSettings}
+        >
+          <NavIcon name="settings" />
+          {!props.collapsed && <span className={Style.navLabel}>{t('settings')}</span>}
+        </button>
+      </div>
+    </aside>
+  )
+})

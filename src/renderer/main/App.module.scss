@@ -1,10 +1,7 @@
 .workspace {
   position: absolute;
+  inset: 0;
   display: flex;
-  left: 0;
-  right: 0;
-  top: 31px;
-  bottom: 0;
 }
 
 .panels {
@@ -15,17 +12,6 @@
 
 .panel {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--color-bg-container);
-}
-
-.about {
-  text-align: center;
-}
-
-.icon {
-  margin-top: -15px;
+  inset: 0;
+  background: var(--aya-bg-workspace, var(--color-bg-container));
 }

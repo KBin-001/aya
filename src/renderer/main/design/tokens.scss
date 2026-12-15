@@ -1,0 +1,37 @@
+// AYA V2 design tokens
+:root,
+.aya-v2 {
+  --aya-bg-workspace: #ffffff;
+  --aya-bg-sidebar: #f7f8fa;
+  --aya-bg-secondary: #f5f6f8;
+  --aya-bg-hover: #eff1f4;
+  --aya-bg-selected: #eaf2ff;
+  --aya-text-primary: #181d25;
+  --aya-text-secondary: #667085;
+  --aya-text-muted: #8a94a3;
+  --aya-border: #e5e7eb;
+  --aya-accent: #2563eb;
+  --aya-accent-hover: #1d4ed8;
+  --aya-success: #16a34a;
+  --aya-warning: #d97706;
+  --aya-error: #dc2626;
+  --aya-sidebar-width: 200px;
+  --aya-sidebar-collapsed: 52px;
+  --aya-topbar-height: 48px;
+  --aya-statusbar-height: 28px;
+  --aya-radius: 6px;
+  --aya-radius-lg: 8px;
+  --aya-space: 4px;
+  --aya-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'PingFang SC',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --aya-font-mono: 'SFMono-Regular', Consolas, 'Cascadia Mono', Menlo, monospace;
+  --aya-motion-hover: 120ms ease;
+  --aya-motion-panel: 200ms ease;
+  --aya-motion-nav: 160ms ease;
+}
+
+.aya-v2 {
+  font-family: var(--aya-font);
+  color: var(--aya-text-primary);
+  background: var(--aya-bg-workspace);
+}
