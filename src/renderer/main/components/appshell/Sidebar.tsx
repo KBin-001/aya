@@ -11,8 +11,10 @@ export default observer(function Sidebar(props: {
   collapsed: boolean
   onToggleCollapse: () => void
   onOpenSettings: () => void
+  settingsOpen?: boolean
 }) {
-  const activeNav = panelToNavId(store.panel)
+  const settingsOpen = !!props.settingsOpen
+  const activeNav = settingsOpen ? null : panelToNavId(store.panel)
   const [toolsOpen, setToolsOpen] = useState(activeNav === 'tools')
 
   return (
@@ -34,7 +36,7 @@ export default observer(function Sidebar(props: {
       <nav className={Style.nav}>
         {PRIMARY_NAV.map((item) => {
           if (item.children) {
-            const open = toolsOpen || activeNav === 'tools'
+            const open = settingsOpen ? toolsOpen : toolsOpen || activeNav === 'tools'
             return (
               <div key={item.id}>
                 <button
@@ -67,7 +69,7 @@ export default observer(function Sidebar(props: {
                         key={child.id}
                         type="button"
                         className={className(Style.navChild, {
-                          [Style.navChildActive]: store.panel === child.id,
+                          [Style.navChildActive]: !settingsOpen && store.panel === child.id,
                         })}
                         data-nav={child.id}
                         onClick={() => store.selectPanel(child.id as PanelId)}
@@ -87,7 +89,7 @@ export default observer(function Sidebar(props: {
               key={item.id}
               type="button"
               className={className(Style.navItem, {
-                [Style.navItemActive]: store.panel === item.panel,
+                [Style.navItemActive]: !settingsOpen && store.panel === item.panel,
                 [Style.collapsedOnly]: props.collapsed,
               })}
               title={t(item.labelKey)}
@@ -107,9 +109,12 @@ export default observer(function Sidebar(props: {
         <button
           type="button"
           className={className(Style.navItem, {
+            [Style.navItemActive]: settingsOpen,
             [Style.collapsedOnly]: props.collapsed,
           })}
           title={t('settings')}
+          aria-current={settingsOpen ? 'page' : undefined}
+          data-nav="settings"
           onClick={props.onOpenSettings}
         >
           <NavIcon name="settings" />

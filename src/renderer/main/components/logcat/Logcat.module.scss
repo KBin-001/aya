@@ -419,3 +419,26 @@
   margin-left: auto;
   flex: none;
 }
+
+.v2LogTab {
+  white-space: nowrap;
+  flex: none;
+}
+.v2LogTabs {
+  flex: none;
+}
+.exportStart {
+  position: sticky;
+  bottom: 0;
+  flex: none;
+  z-index: 1;
+}
+@media (max-height: 800px) {
+  .exportDrawer {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .exportMetaBox {
+    padding: 6px 10px;
+  }
+}

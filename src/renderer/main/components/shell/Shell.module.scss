@@ -1609,3 +1609,26 @@
   padding: 10px 12px 12px;
 }
 
+
+.bodyRow:global(.panel-body) {
+  flex-direction: row;
+}
+.shellStack {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-height: 800px) {
+  .drawerHeader { min-height: 36px; }
+  .drawerTab { height: 28px; }
+  .drawerSearch { height: 30px; margin: 6px 12px 2px; }
+  .drawerCats { padding: 4px 12px 2px; gap: 4px; }
+  .drawerDraft { min-height: 32px; padding: 6px 10px; }
+  .drawerActions { margin-top: 6px; }
+  .drawerComposer { padding: 6px 12px 8px; }
+  .drawerPanel { min-height: 120px; }
+}

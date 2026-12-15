@@ -35,6 +35,7 @@ export default observer(function AppShell(props: PropsWithChildren) {
         collapsed={store.sidebarCollapsed}
         onToggleCollapse={() => store.setSidebarCollapsed(!store.sidebarCollapsed)}
         onOpenSettings={() => setSettingsOpen(true)}
+        settingsOpen={settingsOpen}
       />
       <TopBar
         onOpenPalette={() => setPaletteOpen(true)}

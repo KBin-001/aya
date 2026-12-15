@@ -1214,7 +1214,8 @@ export default observer(function Shell() {
           </button>
         </div>
       </div>
-      <div className={className('panel-body', Style.body)}>
+      <div className={className('panel-body', Style.body, Style.bodyRow)}>
+        <div className={Style.shellStack}>
         <div
           className={className(Style.workspace, {
             [Style.splitWorkspace]: store.shellDualDebug,
@@ -1241,6 +1242,10 @@ export default observer(function Shell() {
               <div className={Style.termContainer}>{terms}</div>
             </div>
           </div>
+        </div>
+        {store.shellDualDebug && <ShellLogDock />}
+        </div>
+
           {drawerOpen && (
             <CommandDrawer
               id={COMMAND_DRAWER_ID}
@@ -1254,8 +1259,6 @@ export default observer(function Shell() {
               onToggleFavorite={toggleFavoriteCommand}
             />
           )}
-        </div>
-        {store.shellDualDebug && <ShellLogDock />}
 
         {unlockRemountVisible && (
           <div className={Style.unlockOverlay}>
