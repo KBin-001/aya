@@ -877,3 +877,49 @@
   }
 }
 
+.overviewLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.linkCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  text-align: left;
+  cursor: pointer;
+  strong { font-size: 13px; font-weight: 650; }
+  span { color: #667085; font-size: 12px; font-variant-numeric: tabular-nums; }
+  &:hover { background: #f7f8fa; border-color: #d0d5dd; }
+}
+
+.v2PerfDense {
+  .metrics {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metric {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+    background: #fff;
+    min-height: 0;
+  }
+  .pair {
+    gap: 10px;
+  }
+  .card {
+    padding: 12px 14px;
+  }
+}
+

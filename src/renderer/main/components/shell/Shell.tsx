@@ -173,6 +173,18 @@ export default observer(function Shell() {
 
   useEffect(() => {
     try {
+      if (sessionStorage.getItem('aya.v2.capture.openCommandDrawer') === '1') {
+        sessionStorage.removeItem('aya.v2.capture.openCommandDrawer')
+        setDrawerOpen(true)
+        store.setShellDualDebug(true)
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+  useEffect(() => {
+    try {
       if (sessionStorage.getItem('aya.v2.openLogExport') === '1') {
         sessionStorage.removeItem('aya.v2.openLogExport')
         setLogPanelVisible(true)

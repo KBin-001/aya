@@ -571,25 +571,19 @@ export default observer(function Performance() {
               {thermalChart(true)}
               {powerCard}
             </div>
-            <div className={Style.trio}>
-              <section className={Style.card}>
-                <div className={Style.cardHeader}>
-                  <h2>{copy('cpu')}</h2>
-                  <button
-                    type="button"
-                    className={Style.link}
-                    onClick={() => openView('cpu')}
-                  >
-                    {copy('details')}
-                  </button>
-                </div>
-                <p>
-                  {copy('cpuLoad')} {value(cpuLoad, '%')}
-                </p>
-                {cores(true)}
-              </section>
-              {frequencyCard}
-              {displayCard}
+            <div className={Style.overviewLinks}>
+              <button type="button" className={Style.linkCard} onClick={() => openView('cpu')}>
+                <strong>{copy('cpu')}</strong>
+                <span>{value(cpuLoad, '%')}</span>
+              </button>
+              <button type="button" className={Style.linkCard} onClick={() => openView('frequencies')}>
+                <strong>DDR / GPU</strong>
+                <span>{copy('details')}</span>
+              </button>
+              <button type="button" className={Style.linkCard} onClick={() => openView('display')}>
+                <strong>{'显示面板'}</strong>
+                <span>{copy('details')}</span>
+              </button>
             </div>
           </>
         )}

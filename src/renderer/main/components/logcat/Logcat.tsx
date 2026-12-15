@@ -167,7 +167,18 @@ export default observer(function Logcat() {
   const kernelLikeRef = useRef(false)
   const viewUserSetRef = useRef(false)
 
-  useEffect(() => {
+    useEffect(() => {
+    try {
+      if (sessionStorage.getItem('aya.v2.capture.openExportDrawer') === '1') {
+        sessionStorage.removeItem('aya.v2.capture.openExportDrawer')
+        logSession.openExportDrawer(store.device?.id || 'unconnected')
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [])
+
+useEffect(() => {
     logSession.setKeyword(kernelKeyword)
   }, [kernelKeyword])
   useEffect(() => {
@@ -590,9 +601,9 @@ export default observer(function Logcat() {
           <button
             type="button"
             className={Style.v2LogExportBtn}
-            disabled={!device}
+            disabled={false}
             onClick={() => {
-              if (device) logSession.openExportDrawer(device.id)
+              logSession.openExportDrawer(device?.id || 'unconnected')
             }}
           >
             {t('exportScene')}

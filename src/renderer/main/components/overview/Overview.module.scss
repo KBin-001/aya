@@ -61,12 +61,16 @@
 .railManage {
   margin-top: auto;
   height: 32px;
-  border: 1px solid var(--aya-border, #e5e7eb);
+  border: 0;
   border-radius: 6px;
-  background: #fff;
+  background: transparent;
   cursor: pointer;
   font-size: 13px;
-  color: var(--aya-text-secondary, #667085);
+  font-weight: 600;
+  color: var(--aya-accent, #2563eb);
+  text-align: left;
+  padding: 0 6px;
+  &:hover { text-decoration: underline; }
 }
 
 .mainCol {
@@ -87,27 +91,28 @@
 .heroLeft { display: flex; gap: 16px; align-items: center; min-width: 0; }
 
 .deviceArt {
-  width: 56px;
-  height: 76px;
-  border-radius: 10px;
+  width: 88px;
+  height: 118px;
+  border-radius: 14px;
   border: 2px solid #d0d5dd;
-  background: #f2f4f7;
+  background: #eef2f7;
   display: grid;
   place-items: center;
   flex: none;
+  box-shadow: 0 8px 20px rgba(24, 29, 37, 0.06);
 }
 
 .deviceArtScreen {
-  width: 40px;
-  height: 56px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #e8eefc, #f8fafc);
-  border: 1px solid #dbe4f5;
+  width: 68px;
+  height: 92px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #dbeafe 0%, #f8fafc 55%, #eef2ff 100%);
+  border: 1px solid #c7d2fe;
 }
 
 .deviceTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }

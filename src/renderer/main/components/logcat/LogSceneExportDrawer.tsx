@@ -26,7 +26,9 @@ export default observer(function LogSceneExportDrawer() {
 
   const label = device
     ? device.name + ' ···' + serialTail(device.serialno || device.id)
-    : lockedId || t('deviceNotConnected')
+    : lockedId && lockedId !== 'unconnected'
+      ? lockedId
+      : t('deviceNotConnected')
 
   async function startExport() {
     if (!device && !lockedId) return
@@ -55,7 +57,7 @@ export default observer(function LogSceneExportDrawer() {
         <div>
           <h2>导出现场</h2>
           <p className={Style.exportDevice}>{label}</p>
-          {lockedId && (
+          {lockedId && lockedId !== 'unconnected' && (
             <p className={Style.exportLock}>已锁定设备 {serialTail(lockedId)}</p>
           )}
         </div>
@@ -139,12 +141,16 @@ export default observer(function LogSceneExportDrawer() {
         />
       </div>
 
+      {!device && (
+        <p className={Style.exportStatus}>无真实设备时仅预览导出面板，不会写入假设备数据。</p>
+      )}
       {status && <p className={Style.exportStatus}>{status}</p>}
+
 
       <button
         type="button"
         className={className(Style.exportStart, { [Style.exportStartBusy]: busy })}
-        disabled={busy || (!device && !lockedId)}
+        disabled={busy || !device}
         onClick={() => void startExport()}
       >
         开始导出
