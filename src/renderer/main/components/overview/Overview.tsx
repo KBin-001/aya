@@ -13,7 +13,7 @@ import className from 'licia/className'
 import FontAdjustModal from './FontAdjustModal'
 import PortMappingModal from './PortMappingModal'
 import RemoteControllerModal from './RemoteControllerModal'
-import { serialTail } from '../appshell/nav'
+import { serialTail, displayDeviceName } from '../appshell/nav'
 import { NavIcon } from '../appshell/NavIcon'
 import { openUnlockRemount } from '../unlockRemount/UnlockRemount'
 import { DISPLAY_NAME, DISPLAY_SUBTITLE } from 'common/brand'
@@ -195,119 +195,99 @@ export default observer(function Overview() {
   const online =
     device.type !== 'offline' && device.type !== 'unauthorized' && !store.disconnectedDeviceId
 
+  const hasHistory = !!(history.command || history.logFilter || history.filePath)
+
   return (
-    <div className={className('panel-body', Style.home)}>
-      <div className={Style.brandLine} data-testid="home-brand">
-        <span className={Style.brandLineName}>{DISPLAY_NAME}</span>
-        <span className={Style.brandLineSub}>{DISPLAY_SUBTITLE}</span>
-      </div>
-      <div className={Style.layout}>
-        <aside className={Style.deviceRail}>
-          <div className={Style.railTitle}>{t('connectedDevices')}</div>
-          <div className={Style.railList}>
-            {devices.map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                className={className(Style.railItem, {
-                  [Style.railItemActive]: d.id === device.id,
-                })}
-                disabled={store.deviceLocked && d.id !== device.id}
-                onClick={() => store.selectDevice(d)}
-              >
-                <div className={Style.railName}>{d.name || d.id}</div>
-                <div className={Style.railSub}>
-                  {serialTail(d.serialno || d.id)}
-                  {store.deviceLocked && d.id === device.id ? ' · lock' : ''}
-                </div>
-              </button>
-            ))}
+    <div className={className('panel-body', Style.home)} data-testid="device-home">
+      <div className={Style.page}>
+        <section className={Style.hero}>
+          <div className={Style.heroLeft}>
+            <div className={Style.deviceArt} aria-hidden>
+              <svg viewBox="0 0 88 118" width="88" height="118" fill="none">
+                <rect x="6" y="4" width="76" height="110" rx="12" stroke="#98A2B3" strokeWidth="2.5" fill="#F8FAFC" />
+                <rect x="14" y="16" width="60" height="80" rx="4" fill="url(#ayaDeviceGrad)" stroke="#C7D2FE" strokeWidth="1" />
+                <circle cx="44" cy="106" r="4" fill="#D0D5DD" />
+                <defs>
+                  <linearGradient id="ayaDeviceGrad" x1="14" y1="16" x2="74" y2="96" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#DBEAFE" />
+                    <stop offset="0.55" stopColor="#F8FAFC" />
+                    <stop offset="1" stopColor="#EEF2FF" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div className={Style.heroInfo}>
+              <h1 className={Style.deviceTitle}>{displayDeviceName(device.name, device.serialno || device.id)}</h1>
+              <div className={Style.heroMeta}>
+                <span className={className(Style.pill, online ? Style.pillOk : Style.pillBad)}>
+                  {online ? t('deviceOnline') : t('deviceOffline')}
+                </span>
+                {store.deviceLocked && (
+                  <span className={Style.pill}>
+                    <NavIcon name="lock" size={12} /> {t('deviceLocked')}
+                  </span>
+                )}
+                {(overview.processor as string) && (
+                  <span className={Style.mono}>{String(overview.processor)}</span>
+                )}
+                <button
+                  type="button"
+                  className={Style.linkBtn}
+                  onClick={() =>
+                    copyText(String(overview.serialno || device.serialno || device.id))
+                  }
+                >
+                  SN {serialTail(String(overview.serialno || device.serialno || device.id))}
+                </button>
+                {device.androidVersion && (
+                  <span className={Style.metaSoft}>Android {device.androidVersion}</span>
+                )}
+              </div>
+            </div>
           </div>
-          <button
-            type="button"
-            className={Style.railManage}
-            onClick={() => main.showDevices()}
-          >
-            {t('deviceManager')}
-          </button>
-        </aside>
+          <div className={Style.heroPrimary}>
+            <button type="button" className={Style.primaryBtn} onClick={() => go('shell')}>
+              <NavIcon name="terminal" size={16} /> {t('openTerminal')}
+            </button>
+          </div>
+        </section>
 
-        <div className={Style.mainCol}>
-          <section className={Style.hero}>
-            <div className={Style.heroLeft}>
-              <div className={Style.deviceArt} aria-hidden>
-                <div className={Style.deviceArtScreen} />
-              </div>
-              <div className={Style.heroInfo}>
-                <h1 className={Style.deviceTitle}>{device.name || device.id}</h1>
-                <div className={Style.heroMeta}>
-                  <span className={className(Style.pill, online ? Style.pillOk : Style.pillBad)}>
-                    {online ? t('deviceOnline') : t('deviceOffline')}
-                  </span>
-                  {store.deviceLocked && (
-                    <span className={Style.pill}>
-                      <NavIcon name="lock" size={12} /> {t('deviceLocked')}
-                    </span>
-                  )}
-                  <span className={Style.mono}>
-                    {(overview.processor as string) || t('unknown')}
-                  </span>
-                  <button
-                    type="button"
-                    className={Style.linkBtn}
-                    onClick={() =>
-                      copyText(String(overview.serialno || device.serialno || device.id))
-                    }
-                  >
-                    SN {serialTail(String(overview.serialno || device.serialno || device.id))}
-                    <NavIcon name="search" size={12} />
-                  </button>
-                </div>
-              </div>
-            </div>
-            <div className={Style.heroActions}>
-              <button type="button" className={Style.primaryBtn} onClick={() => go('shell')}>
-                <NavIcon name="terminal" size={15} /> {t('openTerminal')}
-              </button>
-              <div className={Style.quickRow}>
-                <Quick icon="scrollText" label={t('viewLogs')} onClick={() => go('logcat')} />
-                <Quick icon="folder" label={t('pullFiles')} onClick={() => go('file')} />
-                <Quick icon="monitor" label={t('screenshot')} onClick={() => go('screenshot')} />
-                <Quick
-                  icon="monitor"
-                  label={t('screencast')}
-                  onClick={() => main.showScreencast()}
-                />
-                <Quick
-                  icon="wrench"
-                  label={t('exportScene')}
-                  onClick={() => {
-                    try {
-                      sessionStorage.setItem('aya.v2.openLogExport', '1')
-                    } catch {
-                      /* ignore */
-                    }
-                    go('shell')
-                  }}
-                />
-              </div>
-            </div>
-          </section>
+        <div className={Style.actionBar} role="toolbar" aria-label="device actions">
+          <Quick icon="scrollText" label={t('viewLogs')} onClick={() => go('logcat')} />
+          <Quick icon="folder" label={t('pullFiles')} onClick={() => go('file')} />
+          <Quick icon="monitor" label={t('screenshot')} onClick={() => go('screenshot')} />
+          <Quick icon="monitor" label={t('screencast')} onClick={() => main.showScreencast()} />
+          <Quick
+            icon="package"
+            label={t('exportScene')}
+            onClick={() => {
+              try {
+                sessionStorage.setItem('aya.v2.openLogExport', '1')
+              } catch {
+                /* ignore */
+              }
+              go('shell')
+            }}
+          />
+        </div>
 
-          <section className={Style.card}>
-            <div className={Style.cardHead}>
-              <h2>{t('lastDebug')}</h2>
-              <span className={Style.muted}>{history.at || t('noRecentDebug')}</span>
-            </div>
+        <section className={Style.section}>
+          <div className={Style.sectionHead}>
+            <h2>{t('lastDebug')}</h2>
+            <span className={Style.muted}>{hasHistory ? history.at || '' : t('noRecentDebug')}</span>
+          </div>
+          {hasHistory ? (
             <div className={Style.historyGrid}>
               <HistoryRow
                 label={t('shell')}
                 value={history.command || '—'}
+                actionLabel={history.command ? t('loadCommand') || '载入命令' : undefined}
                 onClick={history.command ? backfillCommand : undefined}
               />
               <HistoryRow
                 label={t('shellChrome.kernelLog')}
                 value={history.logFilter || '—'}
+                actionLabel={history.logFilter ? '恢复筛选' : undefined}
                 onClick={
                   history.logFilter
                     ? () => {
@@ -327,91 +307,120 @@ export default observer(function Overview() {
               <HistoryRow
                 label={t('file')}
                 value={history.filePath || '—'}
+                actionLabel={history.filePath ? '打开目录' : undefined}
                 onClick={history.filePath ? () => go('file') : undefined}
               />
             </div>
-          </section>
+          ) : (
+            <div className={Style.historyEmpty}>暂无上次调试记录</div>
+          )}
+        </section>
 
-          <section className={Style.card}>
-            <div className={Style.cardHead}>
-              <h2>{t('deviceInfo')}</h2>
-              <div className={Style.cardActions}>
-                <button type="button" className={Style.ghostBtn} onClick={refresh}>
-                  {t('refresh')}
-                </button>
-                <button type="button" className={Style.ghostBtn} onClick={copyAll}>
-                  {t('copyAll')}
-                </button>
+        <section className={Style.section}>
+          <div className={Style.sectionHead}>
+            <h2>{t('deviceInfo')}</h2>
+            <div className={Style.cardActions}>
+              <button type="button" className={Style.ghostBtn} onClick={refresh}>
+                {t('refresh')}
+              </button>
+              <button type="button" className={Style.ghostBtn} onClick={copyAll}>
+                {t('copyAll')}
+              </button>
+            </div>
+          </div>
+
+          <div className={Style.propGroups}>
+            <div className={Style.propGroup}>
+              <h3 className={Style.propGroupTitle}>系统信息</h3>
+              <div className={Style.propList}>
+                <Prop label={t('androidVersion')} value={'Android ' + device.androidVersion + ' (API ' + device.sdkVersion + ')'} />
+                <Prop label={t('kernelVersion')} value={str(overview.kernelVersion)} />
+                <Prop label={t('serialno')} value={str(overview.serialno || device.serialno || device.id)} />
+                <Prop
+                  label={t('fontScale')}
+                  value={overview.fontScale ? overview.fontScale + 'x' : '1x'}
+                  onClick={
+                    overview.fontScale ? () => setFontAdjustModalVisible(true) : undefined
+                  }
+                />
               </div>
             </div>
-            <div className={Style.props}>
-              <Prop label={t('androidVersion')} value={'Android ' + device.androidVersion + ' (API ' + device.sdkVersion + ')'} />
-              <Prop label={t('kernelVersion')} value={str(overview.kernelVersion)} />
-              <Prop
-                label={t('processor')}
-                value={
-                  (overview.processor || t('unknown')) +
-                  (overview.cpuNum ? ' · ' + t('cpuNum', { count: overview.cpuNum }) : '')
-                }
-              />
-              <Prop label={t('abi') || 'ABI'} value={str(overview.abi)} />
-              <Prop
-                label={t('physicalResolution')}
-                value={
-                  overview.physicalResolution
-                    ? overview.physicalResolution +
-                      (overview.physicalDensity ? ' · ' + overview.physicalDensity + ' dpi' : '')
-                    : null
-                }
-              />
-              <Prop
-                label={t('memory')}
-                value={overview.memTotal ? fileSize(overview.memTotal as number) : null}
-              />
-              <Prop
-                label={t('storage')}
-                value={
-                  overview.storageTotal
-                    ? fileSize(overview.storageUsed as number) +
-                      ' / ' +
-                      fileSize(overview.storageTotal as number)
-                    : null
-                }
-              />
-              <Prop label="Wi-Fi" value={str(overview.wifi)} />
-              <Prop label={t('ipAddress')} value={str(overview.ip)} />
-              <Prop label={t('macAddress')} value={str(overview.mac)} />
-              <Prop
-                label={t('fontScale')}
-                value={overview.fontScale ? overview.fontScale + 'x' : '1x'}
-                onClick={
-                  overview.fontScale
-                    ? () => setFontAdjustModalVisible(true)
-                    : undefined
-                }
-              />
-              <Prop label={t('serialno')} value={str(overview.serialno || device.serialno || device.id)} />
+            <div className={Style.propGroup}>
+              <h3 className={Style.propGroupTitle}>硬件信息</h3>
+              <div className={Style.propList}>
+                <Prop
+                  label={t('processor')}
+                  value={
+                    (overview.processor || t('unknown')) +
+                    (overview.cpuNum ? ' · ' + t('cpuNum', { count: overview.cpuNum }) : '')
+                  }
+                />
+                <Prop label={t('abi') || 'ABI'} value={str(overview.abi)} />
+                <Prop
+                  label={t('memory')}
+                  value={overview.memTotal ? fileSize(overview.memTotal as number) : null}
+                />
+                <Prop
+                  label={t('storage')}
+                  value={
+                    overview.storageTotal
+                      ? fileSize(overview.storageUsed as number) +
+                        ' / ' +
+                        fileSize(overview.storageTotal as number)
+                      : null
+                  }
+                />
+              </div>
             </div>
-            <div className={Style.extraActions}>
-              <button type="button" className={Style.ghostBtn} onClick={() => setPortModalVisible(true)}>
-                {t('portMapping')}
-              </button>
-              <button
-                type="button"
-                className={Style.ghostBtn}
-                onClick={() => setRemoteControllerModalVisible(true)}
-              >
-                {t('remoteController') || 'Remote'}
-              </button>
-              <button type="button" className={Style.ghostBtn} onClick={openUnlockRemount}>
-                Unlock Remount
-              </button>
+            <div className={Style.propGroup}>
+              <h3 className={Style.propGroupTitle}>显示信息</h3>
+              <div className={Style.propList}>
+                <Prop
+                  label={t('physicalResolution')}
+                  value={
+                    overview.physicalResolution
+                      ? String(overview.physicalResolution) +
+                        (overview.physicalDensity ? ' · ' + overview.physicalDensity + ' dpi' : '')
+                      : null
+                  }
+                />
+                <Prop label={t('resolution') || '分辨率'} value={str(overview.resolution)} />
+              </div>
             </div>
-          </section>
-        </div>
+            <div className={Style.propGroup}>
+              <h3 className={Style.propGroupTitle}>网络信息</h3>
+              <div className={Style.propList}>
+                <Prop label="Wi-Fi" value={str(overview.wifi)} />
+                <Prop label={t('ipAddress')} value={str(overview.ip)} />
+                <Prop label={t('macAddress')} value={str(overview.mac)} />
+              </div>
+            </div>
+          </div>
+
+          <div className={Style.extraActions}>
+            <button type="button" className={Style.ghostBtn} onClick={() => setPortModalVisible(true)}>
+              {t('portMapping')}
+            </button>
+            <button
+              type="button"
+              className={Style.ghostBtn}
+              onClick={() => setRemoteControllerModalVisible(true)}
+            >
+              {t('remoteController') || 'Remote'}
+            </button>
+            <button type="button" className={Style.ghostBtn} onClick={openUnlockRemount}>
+              Unlock Remount
+            </button>
+            {devices.length > 1 && (
+              <button type="button" className={Style.ghostBtn} onClick={() => main.showDevices()}>
+                {t('deviceManager')}
+              </button>
+            )}
+          </div>
+        </section>
       </div>
 
-      <FontAdjustModal
+            <FontAdjustModal
         visible={fontAdjustModalVisible}
         initialScale={(overview.fontScale as number) || 1}
         onClose={() => setFontAdjustModalVisible(false)}
@@ -442,17 +451,24 @@ function Quick(props: { icon: string; label: string; onClick: () => void }) {
   )
 }
 
-function HistoryRow(props: { label: string; value: string; onClick?: () => void }) {
+function HistoryRow(props: {
+  label: string
+  value: string
+  actionLabel?: string
+  onClick?: () => void
+}) {
   return (
-    <button
-      type="button"
-      className={Style.historyRow}
-      onClick={props.onClick}
-      disabled={!props.onClick}
-    >
+    <div className={Style.historyRow}>
       <span className={Style.historyLabel}>{props.label}</span>
-      <span className={Style.historyValue}>{props.value}</span>
-    </button>
+      <span className={Style.historyValue} title={props.value}>
+        {props.value}
+      </span>
+      {props.onClick && props.actionLabel ? (
+        <button type="button" className={Style.historyAction} onClick={props.onClick}>
+          {props.actionLabel}
+        </button>
+      ) : null}
+    </div>
   )
 }
 

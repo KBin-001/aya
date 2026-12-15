@@ -6,7 +6,7 @@ import { t } from 'common/util'
 import store from '../../store'
 import Style from './AppShell.module.scss'
 import { NavIcon } from './NavIcon'
-import { deviceLabel, serialTail } from './nav'
+import { deviceLabel, serialTail, displayDeviceName, setDeviceAlias, getDeviceAlias } from './nav'
 import type { IDevice } from 'common/types'
 import { MOCK_BADGE } from 'common/mock'
 
@@ -15,6 +15,21 @@ function transportLabel(device: IDevice | null): string {
   if (device.type === 'emulator') return t('shellChrome.emulator')
   if (device.id.includes(':') || device.id.includes('.')) return t('shellChrome.wifi')
   return t('shellChrome.usb')
+}
+
+function deviceTypeLabel(device: IDevice): string {
+  switch (device.type) {
+    case 'emulator':
+      return '模拟器'
+    case 'offline':
+      return '离线'
+    case 'unauthorized':
+      return '未授权'
+    case 'device':
+      return '设备'
+    default:
+      return '未知'
+  }
 }
 
 function statusInfo(device: IDevice | null): {
@@ -37,6 +52,7 @@ export default observer(function TopBar(props: {
 }) {
   const { device, devices } = store
   const [menuOpen, setMenuOpen] = useState(false)
+  const [aliasTick, setAliasTick] = useState(0)
   const chipRef = useRef<HTMLButtonElement>(null)
   const status = statusInfo(device)
 
@@ -53,10 +69,12 @@ export default observer(function TopBar(props: {
     return () => document.removeEventListener('mousedown', onDoc)
   }, [menuOpen])
 
+  void aliasTick
   const name = device ? device.name || device.id : t('deviceNotConnected')
-  const sn = device ? serialTail(device.serialno || device.id) : '····'
-  const platform = props.overviewPlatform || (device ? '—' : '—')
-  const android = device?.androidVersion ? 'Android ' + device.androidVersion : 'Android —'
+  const platform = (props.overviewPlatform || '').trim()
+  const android = device?.androidVersion ? 'Android ' + device.androidVersion : ''
+  const showPlatform = !!platform && platform !== '—' && platform !== '-'
+  const showAndroid = !!android
 
   return (
     <header className={Style.topbar}>
@@ -64,8 +82,17 @@ export default observer(function TopBar(props: {
         ref={chipRef}
         type="button"
         className={Style.deviceChip}
-        title={device ? device.id : t('deviceNotConnected')}
+        title={device ? device.id + '（右键设置别名）' : t('deviceNotConnected')}
         onClick={() => setMenuOpen((v) => !v)}
+        onContextMenu={(e) => {
+          if (!device) return
+          e.preventDefault()
+          const serial = device.serialno || device.id
+          const next = window.prompt('设备别名', getDeviceAlias(serial) || device.name || '')
+          if (next === null) return
+          setDeviceAlias(serial, next)
+          setAliasTick((n) => n + 1)
+        }}
       >
         <NavIcon
           name={
@@ -76,7 +103,12 @@ export default observer(function TopBar(props: {
           size={14}
         />
         <span className={Style.navLabel}>
-          {device ? deviceLabel(device.name, device.serialno || device.id) : name}
+          {device
+            ? deviceLabel(
+                displayDeviceName(device.name, device.serialno || device.id),
+                device.serialno || device.id
+              )
+            : name}
         </span>
         <NavIcon name="chevronDown" size={14} />
       </button>
@@ -94,48 +126,35 @@ export default observer(function TopBar(props: {
       <div className={Style.deviceMeta} data-testid="topbar-device-meta">
         <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
           <span className={className(Style.statusDot, status.dot)} />
-          {device ? transportLabel(device) + ' ' + status.label : '连接 —'}
+          {device ? transportLabel(device) + ' ' + status.label : t('deviceNotConnected')}
         </span>
-        <span className={className(Style.metaItem, Style.mono, { [Style.metaUnavailable]: !device })}>
-          SN {sn}
-        </span>
-        <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
-          <NavIcon name={store.deviceLocked ? 'lock' : 'unlock'} size={13} />
-          {device
-            ? store.deviceLocked
-              ? t('deviceLocked')
-              : t('deviceUnlocked')
-            : '锁定 —'}
-        </span>
-        <span
-          className={className(Style.metaItem, Style.mono, {
-            [Style.metaUnavailable]: !device || !props.overviewPlatform,
-          })}
-          title={platform}
-        >
-          {device ? (props.overviewPlatform || '平台 —') : '平台 —'}
-        </span>
-        <span className={className(Style.metaItem, { [Style.metaUnavailable]: !device })}>
-          {android}
-        </span>
+        {device && (
+          <button
+            type="button"
+            className={className(Style.metaItem, Style.metaLockBtn, {
+              [Style.iconBtnActive]: store.deviceLocked,
+            })}
+            title={store.deviceLocked ? t('unlockDevice') : t('lockDevice')}
+            onClick={() => store.setDeviceLocked(!store.deviceLocked)}
+          >
+            <NavIcon name={store.deviceLocked ? 'lock' : 'unlock'} size={13} />
+            {store.deviceLocked ? t('deviceLocked') : t('deviceUnlocked')}
+          </button>
+        )}
+        {device && showPlatform && (
+          <span className={className(Style.metaItem, Style.mono)} title={platform}>
+            {platform}
+          </span>
+        )}
+        {device && showAndroid && (
+          <span className={Style.metaItem}>{android}</span>
+        )}
       </div>
 
       <button type="button" className={Style.searchBtn} onClick={props.onOpenPalette}>
-        <NavIcon name="search" size={14} />
+        <NavIcon name="search" size={15} />
         <span>{t('searchCommands')}</span>
         <span className={Style.kbd}>Ctrl K</span>
-      </button>
-
-      <button
-        type="button"
-        className={className(Style.iconBtn, {
-          [Style.iconBtnActive]: store.deviceLocked,
-        })}
-        title={store.deviceLocked ? t('unlockDevice') : t('lockDevice')}
-        disabled={!device}
-        onClick={() => store.setDeviceLocked(!store.deviceLocked)}
-      >
-        <NavIcon name={store.deviceLocked ? 'lock' : 'unlock'} size={15} />
       </button>
 
       <button
@@ -145,7 +164,7 @@ export default observer(function TopBar(props: {
         disabled={!device || device.type === 'offline' || device.type === 'unauthorized'}
         onClick={() => main.showScreencast()}
       >
-        <NavIcon name="monitor" size={15} />
+        <NavIcon name="monitor" size={16} />
       </button>
 
       {menuOpen && (
@@ -172,11 +191,12 @@ export default observer(function TopBar(props: {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div>{d.name || d.id}</div>
                 <div className={Style.deviceOptionSub}>
-                  {serialTail(d.serialno || d.id)} · {transportLabel(d)} · {d.type}
+                  {serialTail(d.serialno || d.id)} · {transportLabel(d)} · {deviceTypeLabel(d)}
                 </div>
               </div>
             </button>
           ))}
+          <div className={Style.deviceMenuSep} role="separator" />
           <button
             type="button"
             className={Style.deviceOption}

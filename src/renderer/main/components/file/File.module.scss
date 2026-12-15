@@ -9,9 +9,40 @@
 }
 
 .file-list {
+  flex: 1;
+  min-height: 0;
   height: 100%;
   :global(.luna-data-grid) {
     border: none !important;
+    height: 100% !important;
+  }
+  :global(.luna-data-grid-body),
+  :global(.luna-file-list),
+  :global(.luna-data-grid-table-container) {
+    height: 100% !important;
+  }
+  :global(.luna-data-grid-row) {
+    height: 34px !important;
+    min-height: 34px !important;
+    border-bottom: 1px solid #eef0f3 !important;
+    background: transparent !important;
+  }
+  :global(.luna-data-grid-row:nth-child(even)),
+  :global(.luna-data-grid-row:nth-child(odd)) {
+    background: transparent !important;
+  }
+  :global(.luna-data-grid-row:hover) {
+    background: #f5f6f8 !important;
+  }
+  :global(.luna-data-grid-cell) {
+    border: 0 !important;
+    font-size: 13.5px !important;
+  }
+  :global(.luna-file-list-icon),
+  :global(.luna-data-grid .luna-file-list-name-icon),
+  :global(img.luna-file-list-icon) {
+    width: 22px !important;
+    height: 22px !important;
   }
 }
 
@@ -89,16 +120,27 @@
 }
 
 .v2FileRailItem {
-  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
   padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: #181d25;
-  font-size: 13px;
+  font-size: 13.5px;
   text-align: left;
   cursor: pointer;
   &:hover { background: #eff1f4; }
+  &::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    flex: none;
+    background: #98a2b3;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
 .v2FileRailItemActive {
@@ -110,6 +152,7 @@
 .v2FileMain {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }

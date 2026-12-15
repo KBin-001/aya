@@ -47,3 +47,92 @@
   max-width: min(460px, calc(100vw - 32px));
   overflow-wrap: anywhere;
 }
+
+
+/* round2 global controls */
+.aya-v2 {
+  button, input, select, textarea {
+    font-family: var(--aya-font);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d0d5dd;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #98a2b3;
+    background-clip: content-box;
+    border: 2px solid transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--aya-accent) 55%, white);
+    outline-offset: 1px;
+  }
+}
+
+
+/* luna-logcat-priority round2 — global restrain */
+.aya-v2 .luna-logcat {
+  font-size: 13.5px !important;
+  line-height: 24px !important;
+  border: 0 !important;
+  font-family: var(--aya-font-mono) !important;
+}
+.aya-v2 .luna-logcat-entry {
+  min-height: 24px;
+  padding: 0 8px !important;
+  font-size: 13.5px !important;
+}
+.aya-v2 .luna-logcat-entry:hover {
+  background: #f5f6f8 !important;
+}
+.aya-v2 .luna-logcat-date {
+  color: #98a2b3 !important;
+}
+.aya-v2 .luna-logcat-tag,
+.aya-v2 .luna-logcat-package,
+.aya-v2 .luna-logcat [class*='luna-logcat-color-'] {
+  color: #667085 !important;
+}
+.aya-v2 .luna-logcat-message {
+  color: #344054 !important;
+}
+.aya-v2 .luna-logcat-priority {
+  background: transparent !important;
+  font-weight: 650 !important;
+  padding: 0 6px !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-W .luna-logcat-priority {
+  color: #d97706 !important;
+  background: transparent !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-E .luna-logcat-priority,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-F .luna-logcat-priority {
+  color: #dc2626 !important;
+  background: transparent !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-D .luna-logcat-priority,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-I .luna-logcat-priority,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-V .luna-logcat-priority {
+  color: #667085 !important;
+  background: transparent !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-W .luna-logcat-message {
+  color: #b54708 !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-E .luna-logcat-message,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-F .luna-logcat-message {
+  color: #b42318 !important;
+}
+.aya-v2 .luna-logcat-theme-light .luna-logcat-D .luna-logcat-message,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-I .luna-logcat-message,
+.aya-v2 .luna-logcat-theme-light .luna-logcat-V .luna-logcat-message {
+  color: #344054 !important;
+}

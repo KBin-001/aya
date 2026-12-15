@@ -7,6 +7,7 @@ import Style from './AppShell.module.scss'
 import { NavIcon } from './NavIcon'
 import { DISPLAY_NAME } from 'common/brand'
 import { PRIMARY_NAV, panelToNavId, type PanelId } from './nav'
+import brandIcon from '../../../assets/icon.png'
 
 export default observer(function Sidebar(props: {
   collapsed: boolean
@@ -21,7 +22,7 @@ export default observer(function Sidebar(props: {
   return (
     <aside className={Style.sidebar} aria-label="凯彬 Lab navigation">
       <div className={Style.brand}>
-        <div className={Style.brandMark}>A</div>
+        <img className={Style.brandMark} src={brandIcon} alt="" width={28} height={28} />
         {!props.collapsed && <div className={Style.brandText}>{DISPLAY_NAME}</div>}
         <button
           type="button"
@@ -55,7 +56,7 @@ export default observer(function Sidebar(props: {
                     setToolsOpen((v) => !v)
                   }}
                 >
-                  <NavIcon name={item.icon} />
+                  <NavIcon name={item.icon} size={19} />
                   {!props.collapsed && (
                     <>
                       <span className={Style.navLabel}>{t(item.labelKey)}</span>

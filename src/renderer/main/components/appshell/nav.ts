@@ -85,3 +85,30 @@ export function deviceLabel(name: string, serialOrId: string): string {
   const n = name || serialOrId || 'Device'
   return n + ' ' + serialTail(serialOrId)
 }
+
+
+const ALIAS_KEY = 'aya.v2.deviceAlias.'
+
+export function getDeviceAlias(serial: string): string {
+  try {
+    return localStorage.getItem(ALIAS_KEY + serial) || ''
+  } catch {
+    return ''
+  }
+}
+
+export function setDeviceAlias(serial: string, alias: string) {
+  try {
+    const v = alias.trim()
+    if (!v) localStorage.removeItem(ALIAS_KEY + serial)
+    else localStorage.setItem(ALIAS_KEY + serial, v)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function displayDeviceName(name: string | undefined, serial: string): string {
+  const alias = getDeviceAlias(serial)
+  if (alias) return alias
+  return name || serial
+}

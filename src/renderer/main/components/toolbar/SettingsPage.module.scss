@@ -47,14 +47,15 @@
 
 .navItem {
   text-align: left;
-  height: 34px;
-  padding: 0 10px;
+  height: 40px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: #181d25;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
+  transition: background 140ms ease;
   &:hover { background: #eff1f4; }
 }
 
@@ -66,9 +67,76 @@
 
 .body {
   overflow: auto;
-  padding: 20px 28px 40px;
+  padding: 24px 32px 48px;
 }
 
 .settings {
   max-width: 640px;
+}
+
+
+/* round2 settings layout */
+.page {
+  :global(.luna-setting-item) {
+    min-height: 56px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef0f3;
+    align-items: center;
+  }
+  :global(.luna-setting-title) {
+    font-size: 14px;
+    font-weight: 600;
+    color: #181d25;
+  }
+  :global(.luna-setting-desc) {
+    font-size: 12.5px;
+    color: #8a94a3;
+    margin-top: 2px;
+  }
+  :global(.luna-setting-control) {
+    min-height: 34px;
+  }
+  :global(select),
+  :global(.luna-setting select),
+  :global(input[type='text']),
+  :global(input[type='number']) {
+    height: 34px !important;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    font-size: 13.5px !important;
+    color: #181d25;
+  }
+  :global(input[type='checkbox']) {
+    appearance: none;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: #d0d5dd;
+    border: 0 !important;
+    position: relative;
+    cursor: pointer;
+    transition: background 140ms ease;
+    vertical-align: middle;
+  }
+  :global(input[type='checkbox']::after) {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(24, 29, 37, 0.2);
+    transition: transform 140ms ease;
+  }
+  :global(input[type='checkbox']:checked) {
+    background: #2563eb;
+  }
+  :global(input[type='checkbox']:checked::after) {
+    transform: translateX(18px);
+  }
 }

@@ -1235,7 +1235,7 @@ export default observer(function Shell() {
           </button>
           <button
             type="button"
-            className={className(Style.dualDebug, {
+            className={className(Style.toolButton, {
               [Style.dualDebugOn]: store.shellDualDebug,
             })}
             title={t('dualDebug')}
@@ -1243,6 +1243,16 @@ export default observer(function Shell() {
             onClick={() => store.setShellDualDebug(!store.shellDualDebug)}
           >
             {t('dualDebug')}
+          </button>
+          <button
+            type="button"
+            className={Style.toolButton}
+            onClick={() => void copyTerminalOutput()}
+            disabled={!selectedShell?.terminal}
+            title={t('shellChrome.copyOutput')}
+          >
+            <span className="icon-copy" aria-hidden="true" />
+            {t('shellChrome.copyOutput')}
           </button>
           <button
             type="button"
@@ -1262,22 +1272,6 @@ export default observer(function Shell() {
           })}
         >
           <div className={Style.termColumn}>
-            <div className={Style.termHeader}>
-              <span className={Style.termCommand} title={history[0] || ''}>
-                {history[0]
-                  ? `${status?.cwd || '~'} ${status?.root ? '#' : '$'} ${history[0]}`
-                  : ''}
-              </span>
-              <button
-                type="button"
-                className={Style.copyOutput}
-                onClick={() => void copyTerminalOutput()}
-                disabled={!selectedShell?.terminal}
-              >
-                <span className="icon-copy" aria-hidden="true" />
-                {t('shellChrome.copyOutput')}
-              </button>
-            </div>
             <div className={Style.termSheet}>
               <div className={Style.termContainer}>{terms}</div>
             </div>

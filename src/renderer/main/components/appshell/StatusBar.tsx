@@ -36,11 +36,12 @@ export default observer(function StatusBar() {
           : t('deviceNotConnected')}
       </span>
       <span>{adbLabel}</span>
-      {store.panel === 'shell' && <span>{t('shell')}</span>}
+      {store.panel === 'shell' && <span>{t('shell')} · root</span>}
       {store.panel === 'logcat' && <span>{t('logcat')}</span>}
+      {store.panel === 'file' && <span>{t('file')}</span>}
       {logSession.exportDrawerOpen && logSession.exportLockedDeviceId && (
         <span title={logSession.exportLockedDeviceId}>
-          {t('exportScene')} · lock
+          {t('exportScene')} · 锁定目标
         </span>
       )}
       {store.statusMessage && (

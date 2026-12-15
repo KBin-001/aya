@@ -204,84 +204,86 @@ export default observer(function ShellLogDock() {
         }}
       />
       <div className={Style.logDockHeader}>
-        <button
-          type="button"
-          className={className(Style.dockTab, {
-            [Style.dockTabActive]: logSession.source === 'logcat',
-          })}
-          onClick={() => logSession.setSource('logcat')}
-        >
-          Logcat
-        </button>
-        <button
-          type="button"
-          className={className(Style.dockTab, {
-            [Style.dockTabActive]: logSession.source === 'kernel',
-          })}
-          onClick={() => logSession.setSource('kernel')}
-        >
-          {t('shellChrome.kernelLog')}
-        </button>
-        <input
-          className={Style.dockSearch}
-          value={localKeyword}
-          placeholder={t('shellChrome.search')}
-          onChange={(e) => setLocalKeyword(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') logSession.setKeyword(localKeyword)
-          }}
-          onBlur={() => logSession.setKeyword(localKeyword)}
-        />
-        <span className={Style.dockMeta}>
-          {device
-            ? device.name + ' ' + serialTail(device.serialno || device.id)
-            : t('deviceNotConnected')}
-        </span>
-        <label className={Style.dockCheck}>
+        <div className={Style.dockLeft}>
+          <button
+            type="button"
+            className={className(Style.dockTab, {
+              [Style.dockTabActive]: logSession.source === 'logcat',
+            })}
+            onClick={() => logSession.setSource('logcat')}
+          >
+            Logcat
+          </button>
+          <button
+            type="button"
+            className={className(Style.dockTab, {
+              [Style.dockTabActive]: logSession.source === 'kernel',
+            })}
+            onClick={() => logSession.setSource('kernel')}
+          >
+            {t('shellChrome.kernelLog')}
+          </button>
+        </div>
+        <div className={Style.dockCenter}>
           <input
-            type="checkbox"
-            checked={logSession.follow}
-            onChange={(e) => logSession.setFollow(e.target.checked)}
+            className={Style.dockSearch}
+            value={localKeyword}
+            placeholder={t('shellChrome.search')}
+            onChange={(e) => setLocalKeyword(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') logSession.setKeyword(localKeyword)
+            }}
+            onBlur={() => logSession.setKeyword(localKeyword)}
           />
-          {t('scrollToEnd')}
-        </label>
-        <button
-          type="button"
-          className={Style.toolButton}
-          onClick={() => logSession.setPaused(!logSession.paused)}
-        >
-          {logSession.paused ? t('resume') : t('pause')}
-        </button>
-        <button
-          type="button"
-          className={Style.toolButton}
-          onClick={() => store.selectPanel('logcat')}
-        >
-          {t('logcat')}
-        </button>
-        <button
-          type="button"
-          className={Style.dockExport}
-          disabled={!device}
-          onClick={() => {
-            if (device) logSession.openExportDrawer(device.id)
-            try {
-              sessionStorage.setItem('aya.v2.openLogExport', '1')
-            } catch {
-              /* ignore */
-            }
-          }}
-        >
-          {t('exportScene')}
-        </button>
-        <button
-          type="button"
-          className={Style.iconButton}
-          title={t('dualDebug')}
-          onClick={() => store.setShellDualDebug(false)}
-        >
-          <span className="icon-collapse" aria-hidden="true" />
-        </button>
+        </div>
+        <div className={Style.dockRight}>
+          <label className={Style.dockCheck}>
+            <input
+              type="checkbox"
+              checked={logSession.follow}
+              onChange={(e) => logSession.setFollow(e.target.checked)}
+            />
+            {t('scrollToEnd')}
+          </label>
+          <button
+            type="button"
+            className={Style.toolButton}
+            onClick={() => logSession.setPaused(!logSession.paused)}
+          >
+            {logSession.paused ? t('resume') : t('pause')}
+          </button>
+          <button
+            type="button"
+            className={Style.toolButton}
+            onClick={() => store.selectPanel('logcat')}
+            title={t('logcat')}
+          >
+            {t('shellChrome.expand') || '展开'}
+          </button>
+          <button
+            type="button"
+            className={Style.dockExport}
+            disabled={!device}
+            onClick={() => {
+              if (device) logSession.openExportDrawer(device.id)
+              try {
+                sessionStorage.setItem('aya.v2.openLogExport', '1')
+              } catch {
+                /* ignore */
+              }
+            }}
+          >
+            {t('exportScene')}
+          </button>
+          <button
+            type="button"
+            className={Style.iconButton}
+            title={t('close') || '关闭'}
+            onClick={() => store.setShellDualDebug(false)}
+          >
+            ×
+          </button>
+        </div>
       </div>
       <div className={Style.logDockTableHead} aria-hidden>
         <span>时间</span>

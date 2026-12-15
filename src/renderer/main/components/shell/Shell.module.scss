@@ -55,14 +55,14 @@
 .toolButton {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 8px;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--shell-text);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1;
   cursor: pointer;
 
@@ -190,6 +190,7 @@
 }
 
 .termHeader {
+  display: none !important; /* round2: command shown inside xterm only */
   display: flex;
   flex: none;
   align-items: center;
@@ -1378,11 +1379,13 @@
 .logDockHeader {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 10px;
+  gap: 10px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 12px;
   border-bottom: 1px solid var(--shell-border);
   flex: none;
+  background: #fafbfc;
 }
 
 .logDockTitle {
@@ -1416,6 +1419,10 @@
 }
 
 .logDockResize {
+  cursor: row-resize;
+  &:hover, &:active {
+    background: color-mix(in srgb, var(--shell-accent) 35%, transparent);
+  }
   height: 5px;
   cursor: ns-resize;
   background: transparent;
@@ -1425,13 +1432,13 @@
 }
 
 .dockTab {
-  height: 26px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: var(--shell-muted);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -1442,16 +1449,17 @@
 }
 
 .dockSearch {
-  height: 26px;
-  min-width: 140px;
+  height: 32px;
+  min-width: 160px;
   flex: 1;
-  max-width: 280px;
-  padding: 0 8px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 10px;
   border: 1px solid var(--shell-border);
-  border-radius: 6px;
+  border-radius: 7px;
   background: #fff;
   color: var(--shell-text);
-  font-size: 12px;
+  font-size: 13px;
   font-family: theme.$font-family-code;
 }
 
@@ -1509,8 +1517,8 @@
   overflow: hidden;
   align-items: baseline;
   font-family: theme.$font-family-code;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 22px;
   &:hover { background: var(--shell-hover); }
   &[data-priority='E'] .logPri { color: #dc2626; font-weight: 700; }
   &[data-priority='W'] .logPri { color: #d97706; font-weight: 700; }
@@ -1645,4 +1653,21 @@
   .drawerActions { margin-top: 6px; }
   .drawerComposer { padding: 6px 12px 8px; }
   .drawerPanel { min-height: 120px; }
+}
+
+
+.dockLeft,
+.dockRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.dockCenter {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 8px;
 }

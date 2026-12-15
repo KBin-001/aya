@@ -10,6 +10,10 @@ interface PaletteAction {
   id: string
   label: string
   icon: string
+  group: string
+  desc?: string
+  shortcut?: string
+  keywords?: string
   run: () => void
 }
 
@@ -30,6 +34,9 @@ export default function CommandPalette(props: {
           id: item.id,
           label: t(item.labelKey),
           icon: item.icon,
+          group: '页面导航',
+          desc: '打开页面',
+          keywords: item.id + ' ' + item.labelKey,
           run: () => store.selectPanel(item.panel!),
         })
       }
@@ -39,6 +46,9 @@ export default function CommandPalette(props: {
             id: child.id,
             label: t(child.labelKey),
             icon: child.icon,
+            group: '调试工具',
+            desc: '更多工具',
+            keywords: child.id + ' ' + child.labelKey,
             run: () => store.selectPanel(child.id as PanelId),
           })
         }
@@ -48,6 +58,8 @@ export default function CommandPalette(props: {
       id: 'settings',
       label: t('settings'),
       icon: 'settings',
+      group: '页面导航',
+      desc: '应用设置',
       run: props.onOpenSettings,
     })
     if (store.device) {
@@ -55,21 +67,51 @@ export default function CommandPalette(props: {
         id: 'screencast',
         label: t('screencast'),
         icon: 'monitor',
+        group: '设备操作',
+        desc: '打开投屏窗口',
         run: () => main.showScreencast(),
       })
       list.push({
         id: 'lock',
         label: store.deviceLocked ? t('unlockDevice') : t('lockDevice'),
         icon: store.deviceLocked ? 'unlock' : 'lock',
+        group: '设备操作',
+        desc: '防止误切换目标设备',
         run: () => store.setDeviceLocked(!store.deviceLocked),
+      })
+      list.push({
+        id: 'devices',
+        label: t('deviceManager'),
+        icon: 'usb',
+        group: '设备操作',
+        desc: '管理已连接设备',
+        run: () => main.showDevices(),
+      })
+      list.push({
+        id: 'open-shell',
+        label: t('openTerminal'),
+        icon: 'terminal',
+        group: '快捷命令',
+        desc: '进入设备 Shell',
+        run: () => store.selectPanel('shell'),
+      })
+      list.push({
+        id: 'open-logcat',
+        label: t('viewLogs'),
+        icon: 'scrollText',
+        group: '快捷命令',
+        desc: '查看 Logcat / 内核日志',
+        run: () => store.selectPanel('logcat'),
       })
     }
     if (store.mockEnabled && store.mockInfo) {
       for (const d of store.mockInfo.devices) {
         list.push({
           id: 'mock-toggle-' + d.serial,
-          label: (d.connected ? '模拟：断开 ' : '模拟：重新连接 ') + d.name + ' (' + d.serial + ')',
+          label: (d.connected ? '模拟：断开 ' : '模拟：重新连接 ') + d.name,
           icon: 'usb',
+          group: '调试工具',
+          desc: d.serial,
           run: () => {
             void main.mockSetConnected(d.serial, !d.connected)
           },
@@ -80,7 +122,8 @@ export default function CommandPalette(props: {
         label:
           '模拟：让下一次导出失败' +
           (store.mockInfo.exportFailuresPending > 0 ? '（已设置）' : ''),
-        icon: 'download',
+        icon: 'package',
+        group: '调试工具',
         run: () => {
           void main.mockFailNextExport().then(() => store.loadMockInfo())
         },
@@ -99,8 +142,31 @@ export default function CommandPalette(props: {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return actions
-    return actions.filter((a) => a.label.toLowerCase().includes(q) || a.id.includes(q))
+    return actions.filter((a) => {
+      const hay = (a.label + ' ' + a.id + ' ' + (a.desc || '') + ' ' + (a.keywords || '')).toLowerCase()
+      return hay.includes(q) || q.split(/\s+/).every((part) => hay.includes(part))
+    })
   }, [actions, query])
+
+  const grouped = useMemo(() => {
+    const order = ['页面导航', '设备操作', '快捷命令', '调试工具']
+    const map = new Map<string, PaletteAction[]>()
+    for (const a of filtered) {
+      const g = a.group || '其他'
+      if (!map.has(g)) map.set(g, [])
+      map.get(g)!.push(a)
+    }
+    const out: { group: string; items: PaletteAction[] }[] = []
+    for (const g of order) {
+      if (map.has(g)) out.push({ group: g, items: map.get(g)! })
+    }
+    for (const [g, items] of map) {
+      if (!order.includes(g)) out.push({ group: g, items })
+    }
+    return out
+  }, [filtered])
+
+  const flat = useMemo(() => grouped.flatMap((g) => g.items), [grouped])
 
   useEffect(() => {
     if (!props.open) return
@@ -117,11 +183,13 @@ export default function CommandPalette(props: {
   if (!props.open) return null
 
   function run(index: number) {
-    const item = filtered[index]
+    const item = flat[index]
     if (!item) return
     item.run()
     props.onClose()
   }
+
+  let flatIndex = -1
 
   return (
     <div
@@ -130,54 +198,77 @@ export default function CommandPalette(props: {
         if (e.target === e.currentTarget) props.onClose()
       }}
     >
-      <div className={Style.palette} role="dialog" aria-label={t('searchCommands')}>
-        <input
-          ref={inputRef}
-          className={Style.paletteInput}
-          value={query}
-          placeholder={t('searchCommandsPlaceholder')}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              e.preventDefault()
-              props.onClose()
-            } else if (e.key === 'ArrowDown') {
-              e.preventDefault()
-              setActive((i) => Math.min(i + 1, Math.max(filtered.length - 1, 0)))
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault()
-              setActive((i) => Math.max(i - 1, 0))
-            } else if (e.key === 'Enter') {
-              e.preventDefault()
-              run(active)
-            }
-          }}
-        />
+      <div
+        className={Style.palette}
+        role="dialog"
+        aria-label={t('searchCommands')}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault()
+            setActive((v) => Math.min(v + 1, Math.max(flat.length - 1, 0)))
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault()
+            setActive((v) => Math.max(v - 1, 0))
+          } else if (e.key === 'Enter') {
+            e.preventDefault()
+            run(active)
+          } else if (e.key === 'Escape') {
+            e.preventDefault()
+            props.onClose()
+          }
+        }}
+      >
+        <div className={Style.paletteHead}>
+          <NavIcon name="search" size={18} />
+          <input
+            ref={inputRef}
+            className={Style.paletteInput}
+            value={query}
+            placeholder={t('searchCommands')}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <span className={Style.paletteEsc}>Esc</span>
+        </div>
         <div className={Style.paletteList}>
-          {filtered.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              className={className(Style.paletteItem, {
-                [Style.paletteItem + 'Active']: index === active,
-              })}
-              style={
-                index === active
-                  ? { background: 'var(--aya-bg-selected)', color: 'var(--aya-accent)' }
-                  : undefined
-              }
-              onMouseEnter={() => setActive(index)}
-              onClick={() => run(index)}
-            >
-              <NavIcon name={item.icon} size={15} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-          {filtered.length === 0 && (
-            <div className={Style.deviceOption} style={{ cursor: 'default' }}>
-              {t('shellHistory.noMatches')}
-            </div>
+          {flat.length === 0 && (
+            <div className={Style.paletteGroup}>无匹配命令</div>
           )}
+          {grouped.map((g) => (
+            <div key={g.group}>
+              <div className={Style.paletteGroup}>{g.group}</div>
+              {g.items.map((item) => {
+                flatIndex += 1
+                const idx = flatIndex
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={className(Style.paletteItem, {
+                      [Style.paletteItemActive]: idx === active,
+                    })}
+                    onMouseEnter={() => setActive(idx)}
+                    onClick={() => run(idx)}
+                  >
+                    <NavIcon name={item.icon} size={16} />
+                    <span className={Style.paletteItemMeta}>
+                      <span>{item.label}</span>
+                      {item.desc ? (
+                        <span className={Style.paletteItemDesc}>{item.desc}</span>
+                      ) : null}
+                    </span>
+                    {item.shortcut ? (
+                      <span className={Style.paletteKbd}>{item.shortcut}</span>
+                    ) : null}
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </div>
+        <div className={Style.paletteFoot}>
+          <span>↑↓ 选择</span>
+          <span>Enter 执行</span>
+          <span>Esc 关闭</span>
         </div>
       </div>
     </div>

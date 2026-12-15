@@ -58,7 +58,7 @@ export default observer(function Term(props: ITermProps) {
     disposedRef.current = false
     const term = new Terminal({
       allowProposedApi: true,
-      fontSize: 18,
+      fontSize: 15.5,
       fontFamily: fontFamilyCode,
       lineHeight: 1.3,
       theme: getTheme(store.theme === 'dark'),

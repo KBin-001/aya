@@ -7,7 +7,7 @@
   border-bottom: 1px solid var(--color-border);
   background: var(--color-bg-container);
   color: var(--color-text);
-  font-size: 12px;
+  font-size: 13px;
   overflow-x: auto;
 
   span {
@@ -23,7 +23,7 @@
     border: 1px solid var(--color-border);
     background: var(--color-bg-container);
     color: var(--color-text);
-    font-size: 12px;
+    font-size: 13px;
     white-space: nowrap;
     cursor: pointer;
 
@@ -54,7 +54,7 @@
     background: var(--color-bg-container);
     color: var(--color-text);
     outline: none;
-    font-size: 12px;
+    font-size: 13px;
 
     &:focus {
       border-color: #53b1fd;
@@ -83,7 +83,7 @@
   border: 1px solid var(--color-border);
   background: var(--color-bg-container);
   color: var(--color-text);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -110,12 +110,12 @@
   border-bottom: 1px solid var(--color-border);
   background: var(--color-bg-container);
   color: var(--color-text);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .mtkBarStatus {
   color: var(--color-text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -162,7 +162,7 @@
 }
 
 .v2LogTab {
-  height: 30px;
+  height: 32px;
   padding: 0 12px;
   border: 0;
   border-radius: 6px;
@@ -181,7 +181,7 @@
 .v2LogSearch {
   flex: 1;
   max-width: 360px;
-  height: 30px;
+  height: 32px;
   padding: 0 10px;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
@@ -199,26 +199,26 @@
 }
 
 .v2LogBtn {
-  height: 30px;
+  height: 32px;
   padding: 0 10px;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   background: #fff;
   color: #181d25;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   &:hover { background: #eff1f4; }
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 
 .v2LogExportBtn {
-  height: 30px;
+  height: 32px;
   padding: 0 12px;
   border: 0;
   border-radius: 6px;
   background: #2563eb;
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   &:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -247,7 +247,7 @@
   border-top: 1px solid #e5e7eb;
   background: #fafbfc;
   color: #667085;
-  font-size: 12px;
+  font-size: 13px;
   flex: none;
 }
 
@@ -277,7 +277,7 @@
 
 .exportDevice {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   color: #667085;
 }
 
@@ -300,7 +300,7 @@
 }
 
 .exportSection { display: flex; flex-direction: column; gap: 8px; }
-.exportLabel { font-size: 12px; font-weight: 600; color: #181d25; }
+.exportLabel { font-size: 13px; font-weight: 600; color: #181d25; }
 .exportCheck {
   display: flex;
   align-items: center;
@@ -317,7 +317,7 @@
   color: #181d25;
   font-size: 13px;
 }
-.exportStatus { margin: 0; font-size: 12px; color: #667085; }
+.exportStatus { margin: 0; font-size: 13px; color: #667085; }
 .exportStart {
   margin-top: auto;
   height: 36px;
@@ -339,7 +339,7 @@
   padding: 6px 14px;
   border-bottom: 1px solid #e5e7eb;
   background: #fafbfc;
-  font-size: 12px;
+  font-size: 13px;
   color: #667085;
 }
 .kernelFilters {
@@ -355,7 +355,7 @@
   border-radius: 8px;
   background: #fff;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: 13px;
   overflow-wrap: anywhere;
   word-break: break-all;
   color: #667085;
@@ -370,7 +370,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   background: #fff;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
@@ -392,7 +392,7 @@
   flex: 1 0 auto;
   min-width: 0;
   overflow-x: auto;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   span {
     color: #6b7280;
@@ -405,7 +405,7 @@
     border-radius: 999px;
     background: #fff;
     color: #374151;
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
   }
   button.active,
@@ -444,5 +444,111 @@
   }
   .exportMetaBox {
     padding: 6px 10px;
+  }
+}
+
+
+/* round2 log visual — restrain Luna Logcat chrome */
+.v2LogPage {
+  :global(.luna-logcat) {
+    font-size: var(--aya-font-size-log, 13.5px);
+    line-height: var(--aya-log-row-height, 24px);
+    border: 0;
+    font-family: var(--aya-font-mono);
+  }
+
+  :global(.luna-logcat-entry) {
+    font-size: var(--aya-font-size-log, 13.5px);
+    line-height: var(--aya-log-row-height, 24px);
+    padding: 0 8px;
+    min-height: var(--aya-log-row-height, 24px);
+    border-bottom: 1px solid transparent;
+  }
+
+  :global(.luna-logcat-entry:hover) {
+    background: #f5f6f8 !important;
+  }
+
+  :global(.luna-logcat-entry.luna-logcat-selected),
+  :global(.luna-logcat-entry:focus) {
+    background: #eaf2ff !important;
+  }
+
+  :global(.luna-logcat-date) {
+    color: #98a2b3 !important;
+    font-variant-numeric: tabular-nums;
+    margin-right: 10px;
+  }
+
+  :global(.luna-logcat-tag),
+  :global(.luna-logcat-package) {
+    color: #667085 !important;
+    width: 120px;
+  }
+
+  :global(.luna-logcat-tag[class*='luna-logcat-color']),
+  :global(.luna-logcat-package[class*='luna-logcat-color']),
+  :global(.luna-logcat-color-blue-6),
+  :global(.luna-logcat-color-blue-7),
+  :global(.luna-logcat-color-blue-8),
+  :global(.luna-logcat-color-blue-9),
+  :global(.luna-logcat-color-blue-10),
+  :global(.luna-logcat-color-purple-6),
+  :global(.luna-logcat-color-purple-7),
+  :global(.luna-logcat-color-purple-8),
+  :global(.luna-logcat-color-cyan-6),
+  :global(.luna-logcat-color-green-6),
+  :global(.luna-logcat-color-magenta-6),
+  :global(.luna-logcat-color-red-6),
+  :global(.luna-logcat-color-orange-6),
+  :global(.luna-logcat-color-volcano-6),
+  :global(.luna-logcat-color-gold-6) {
+    color: #667085 !important;
+  }
+
+  :global(.luna-logcat-message) {
+    color: #344054 !important;
+  }
+
+  :global(.luna-logcat-priority) {
+    background: transparent !important;
+    color: #667085 !important;
+    font-weight: 650;
+    padding: 0 6px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-priority),
+  :global(.luna-logcat-theme-light .luna-logcat-D .luna-logcat-priority),
+  :global(.luna-logcat-theme-light .luna-logcat-I .luna-logcat-priority) {
+    background: transparent !important;
+    color: #667085 !important;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-W .luna-logcat-priority) {
+    background: transparent !important;
+    color: #d97706 !important;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-E .luna-logcat-priority),
+  :global(.luna-logcat-theme-light .luna-logcat-F .luna-logcat-priority) {
+    background: transparent !important;
+    color: #dc2626 !important;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-W .luna-logcat-message) {
+    color: #b54708 !important;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-E .luna-logcat-message),
+  :global(.luna-logcat-theme-light .luna-logcat-F .luna-logcat-message) {
+    color: #b42318 !important;
+  }
+
+  :global(.luna-logcat-theme-light .luna-logcat-D .luna-logcat-message),
+  :global(.luna-logcat-theme-light .luna-logcat-I .luna-logcat-message),
+  :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-message) {
+    color: #344054 !important;
   }
 }
