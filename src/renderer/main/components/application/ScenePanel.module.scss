@@ -1,10 +1,11 @@
+/* round2g-scene */
 .container {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg-container);
-  padding: 8px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafbfc;
+  padding: 8px 14px;
 }
 
 .header {
@@ -16,8 +17,8 @@
 .title {
   flex-shrink: 0;
   font-size: 13px;
-  font-weight: 600;
-  opacity: 0.85;
+  font-weight: 650;
+  color: #344054;
   user-select: none;
 }
 
@@ -31,20 +32,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 32px;
   padding: 0 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-bg-container);
-  color: var(--color-text-base);
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
   font-size: 13px;
   cursor: pointer;
   user-select: none;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.15s, background 0.15s;
 
   &:hover:not(:disabled) {
-    border-color: var(--color-primary);
-    background: var(--color-primary-bg);
+    border-color: #bfdbfe;
+    background: #eaf2ff;
+    color: #2563eb;
   }
 
   &:disabled {
@@ -54,8 +56,9 @@
 }
 
 .scene-running {
-  border-color: var(--color-primary);
-  background: var(--color-primary-bg);
+  border-color: #bfdbfe;
+  background: #eaf2ff;
+  color: #2563eb;
 }
 
 .scene-icon {
@@ -63,9 +66,18 @@
   line-height: 1;
 }
 
-.new-scene {
+.new-scene,
+.newScene {
   border-style: dashed;
-  opacity: 0.8;
+  border-color: #d0d5dd;
+  color: #344054;
+  background: #fff;
+  opacity: 1;
+  &:hover:not(:disabled) {
+    border-color: #2563eb;
+    color: #2563eb;
+    background: #eaf2ff;
+  }
 }
 
 .log {

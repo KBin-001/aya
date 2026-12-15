@@ -186,8 +186,23 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 </div>
                 <div className={Style.controlSlot}>
                   <input
+                    type="text"
                     className={Style.pathInput}
+                    /* round2g-path-inline */
+                    style={{
+                      width: 320,
+                      minWidth: 240,
+                      height: 34,
+                      boxSizing: 'border-box',
+                      padding: '0 12px',
+                      border: '1px solid #d0d5dd',
+                      borderRadius: 8,
+                      background: '#f7f8fa',
+                      color: '#181d25',
+                      fontSize: 13.5,
+                    }}
                     value={store.settings.adbPath || ''}
+                    placeholder="例如 /usr/bin/adb 或 C:\\platform-tools\\adb.exe"
                     spellCheck={false}
                     aria-label={t('adbPath')}
                     onChange={(e) => {

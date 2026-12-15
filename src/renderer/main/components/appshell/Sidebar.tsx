@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import { useState } from 'react'
+import {useState, useEffect} from 'react'
 import className from 'licia/className'
 import { t } from 'common/util'
 import store from '../../store'
@@ -18,6 +18,11 @@ export default observer(function Sidebar(props: {
   const settingsOpen = !!props.settingsOpen
   const activeNav = settingsOpen ? null : panelToNavId(store.panel)
   const [toolsOpen, setToolsOpen] = useState(activeNav === 'tools')
+
+  /* round2g-tools-collapse */
+  useEffect(() => {
+    setToolsOpen(activeNav === 'tools' && !settingsOpen)
+  }, [activeNav, settingsOpen])
 
   return (
     <aside className={Style.sidebar} aria-label="凯彬 Lab navigation">
@@ -38,7 +43,7 @@ export default observer(function Sidebar(props: {
       <nav className={Style.nav}>
         {PRIMARY_NAV.map((item) => {
           if (item.children) {
-            const open = settingsOpen ? toolsOpen : toolsOpen || activeNav === 'tools'
+            const open = !settingsOpen && (toolsOpen || activeNav === 'tools')
             return (
               <div key={item.id}>
                 <button

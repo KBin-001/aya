@@ -34,6 +34,7 @@
   justify-content: center;
   background: #f5f6f8;
   position: relative;
+  overflow: auto;
 }
 
 .v2ScreenEmpty {
@@ -95,27 +96,32 @@
 }
 
 .v2ScreenAction {
-  height: 32px;
+  height: 34px;
+  padding: 0 14px;
   border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #fff;
   color: #181d25;
-  font-size: 13px;
+  font-size: 13.5px;
   cursor: pointer;
-  &:hover { background: #eff1f4; }
+  box-shadow: none;
+  &:hover { background: #f5f6f8; border-color: #d0d5dd; }
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 
 
 .v2ScreenImg {
+  display: block;
   max-height: min(780px, calc(100% - 24px));
   max-width: min(420px, 70%);
   width: auto;
   height: auto;
   object-fit: contain;
+  object-position: center center;
   border-radius: 12px;
   box-shadow: 0 10px 32px rgba(24, 29, 37, 0.14);
-  background: #fff;
+  background: #0b1220;
+  overflow: visible;
 }
 
 .v2ScreenViewerHidden {

@@ -157,7 +157,7 @@
     border-color: #2563eb !important;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
   }
-  :global(input[type='text']),
+  :global(input[type='text']:not([class*='pathInput'])),
   :global(input[type='number']) {
     height: 34px !important;
     min-height: 34px;
@@ -218,7 +218,9 @@
   align-items: center;
   gap: 8px;
   flex: none;
+  flex-wrap: nowrap;
   justify-self: end;
+  min-width: max-content;
 }
 
 .customText {
@@ -271,19 +273,36 @@
 }
 
 
+.page input.pathInput,
 .pathInput {
-  width: min(360px, 42vw);
-  min-width: 200px;
+  box-sizing: border-box;
+  width: 320px !important;
+  min-width: 240px !important;
+  max-width: min(420px, 46vw);
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
   height: 34px;
   padding: 0 12px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #d0d5dd !important;
   border-radius: 8px;
-  background: #fff;
-  color: #181d25;
+  background: #f7f8fa !important;
+  color: #181d25 !important;
+  caret-color: #181d25;
   font-size: 13.5px;
+  font-family: var(--aya-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   outline: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: none;
+  -webkit-appearance: none;
+  &::placeholder {
+    color: #98a2b3;
+    font-family: inherit;
+    opacity: 1;
+  }
   &:focus {
-    border-color: #2563eb;
+    border-color: #2563eb !important;
+    background: #fff !important;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
   }
 }

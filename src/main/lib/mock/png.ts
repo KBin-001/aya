@@ -84,8 +84,9 @@ export function mockScreenshotPng(serial: string, tint: number): Buffer {
       px[i + 3] = 255
     }
   }
-  drawText(px, width, 'MOCK', 60, 200, 14)
-  drawText(px, width, serial, 24, 340, 6)
+  // Keep glyphs fully inside the frame (scale 14 overflowed past x=360)
+  drawText(px, width, 'MOCK', 72, 210, 10)
+  drawText(px, width, serial, 36, 340, 6)
   const raw = Buffer.alloc((width * 4 + 1) * height)
   for (let y = 0; y < height; y++) {
     raw[y * (width * 4 + 1)] = 0
