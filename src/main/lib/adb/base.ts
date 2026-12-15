@@ -182,14 +182,19 @@ export function setDeviceStore(deviceId: string, key: string, value: any) {
 }
 
 export function getAdbPath() {
-  let bin = isWindows
-    ? resolveResources('adb/adb.exe')
-    : resolveResources('adb/adb')
   const adbPath = settingsStore.get('adbPath')
   if (adbPath === 'adb' || (!isStrBlank(adbPath) && fs.existsSync(adbPath))) {
-    bin = adbPath
+    return adbPath
   }
-  return bin
+  const bin = isWindows
+    ? resolveResources('adb/adb.exe')
+    : resolveResources('adb/adb')
+  if (fs.existsSync(bin)) {
+    return bin
+  }
+  // Bundled platform-tools are not in git. If they were never downloaded,
+  // use the adb on the system PATH instead of spawning a missing file.
+  return 'adb'
 }
 
 export function spawnAdb(args: string[]): Promise<{
