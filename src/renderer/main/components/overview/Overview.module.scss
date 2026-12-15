@@ -6,13 +6,31 @@
 }
 
 .page {
-  max-width: 960px;
+  max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
-  padding: 24px 28px 32px;
+  padding: 24px 28px 40px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   min-height: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1400px) {
+  .page {
+    max-width: 960px;
+    padding: 18px 20px 28px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1366px) {
+  .page {
+    max-width: none;
+    padding: 14px 16px 20px;
+    gap: 14px;
+  }
 }
 
 .brandLine {
@@ -81,19 +99,27 @@
 }
 
 .deviceArt {
-  width: 88px;
-  height: 118px;
+  width: 112px;
+  height: 148px;
   flex: none;
   display: grid;
   place-items: center;
 }
 
 .deviceArtScreen {
-  width: 68px;
-  height: 92px;
-  border-radius: 6px;
+  width: 86px;
+  height: 116px;
+  border-radius: 8px;
   background: linear-gradient(160deg, #dbeafe 0%, #f8fafc 55%, #eef2ff 100%);
-  border: 1px solid #c7d2fe;
+  border: 1.5px solid #a5b4fc;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+
+@media (max-width: 1366px) {
+  .deviceArt {
+    width: 88px;
+    height: 118px;
+  }
 }
 
 .deviceTitle {
@@ -102,6 +128,17 @@
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+
+@media (min-width: 2200px) {
+  .deviceTitle {
+    font-size: 28px;
+  }
+  .page {
+    max-width: 1280px;
+    padding: 32px 36px 48px;
+    gap: 26px;
+  }
 }
 
 .heroMeta {

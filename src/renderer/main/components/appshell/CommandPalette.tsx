@@ -104,6 +104,35 @@ export default function CommandPalette(props: {
         run: () => store.selectPanel('logcat'),
       })
     }
+    // Recent / frequent actions (shown even without query)
+    list.unshift(
+      {
+        id: 'recent-shell',
+        label: t('openTerminal'),
+        icon: 'terminal',
+        group: '最近使用',
+        desc: '进入设备 Shell',
+        shortcut: '',
+        run: () => store.selectPanel('shell'),
+      },
+      {
+        id: 'recent-logcat',
+        label: t('viewLogs'),
+        icon: 'scrollText',
+        group: '最近使用',
+        desc: '查看 Logcat / 内核日志',
+        run: () => store.selectPanel('logcat'),
+      },
+      {
+        id: 'recent-files',
+        label: t('file'),
+        icon: 'folder',
+        group: '最近使用',
+        desc: '浏览设备文件',
+        run: () => store.selectPanel('file'),
+      }
+    )
+
     if (store.mockEnabled && store.mockInfo) {
       for (const d of store.mockInfo.devices) {
         list.push({
@@ -149,7 +178,7 @@ export default function CommandPalette(props: {
   }, [actions, query])
 
   const grouped = useMemo(() => {
-    const order = ['页面导航', '设备操作', '快捷命令', '调试工具']
+    const order = ['最近使用', '页面导航', '设备操作', '快捷命令', '调试工具']
     const map = new Map<string, PaletteAction[]>()
     for (const a of filtered) {
       const g = a.group || '其他'

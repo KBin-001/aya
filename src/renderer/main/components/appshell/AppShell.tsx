@@ -20,11 +20,23 @@ export default observer(function AppShell(props: PropsWithChildren) {
         e.preventDefault()
         setSettingsOpen(false)
         setPaletteOpen((v) => !v)
+        return
+      }
+      if (e.key === 'Escape') {
+        if (paletteOpen) {
+          e.preventDefault()
+          setPaletteOpen(false)
+          return
+        }
+        if (settingsOpen) {
+          e.preventDefault()
+          setSettingsOpen(false)
+        }
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [paletteOpen, settingsOpen])
 
   return (
     <div
@@ -35,7 +47,7 @@ export default observer(function AppShell(props: PropsWithChildren) {
       <Sidebar
         collapsed={store.sidebarCollapsed}
         onToggleCollapse={() => store.setSidebarCollapsed(!store.sidebarCollapsed)}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={() => setSettingsOpen((v) => !v)}
         settingsOpen={settingsOpen}
       />
       <TopBar

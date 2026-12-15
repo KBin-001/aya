@@ -16,3 +16,14 @@
     }
   }
 }
+
+
+/* round2c: kill Luna data-grid zebra inside 凯彬 Lab */
+.aya-v2 .luna-data-grid-data-container {
+  tr:nth-child(even),
+  tr:nth-child(odd),
+  .luna-data-grid-node:nth-child(even),
+  .luna-data-grid-node:nth-child(odd) {
+    background-color: transparent !important;
+  }
+}

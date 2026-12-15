@@ -22,28 +22,61 @@
   :global(.luna-data-grid-table-container) {
     height: 100% !important;
   }
-  :global(.luna-data-grid-row) {
+  :global(.luna-data-grid-data-container) {
+    tr:nth-child(even),
+    tr:nth-child(odd) {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+  }
+  :global(.luna-data-grid-row),
+  :global(tr.luna-data-grid-node),
+  :global(.luna-data-grid-node) {
     height: 34px !important;
     min-height: 34px !important;
-    border-bottom: 1px solid #eef0f3 !important;
+    border-bottom: 0 !important;
+    /* aya-file-row-sep: light horizontal rule without cell borders */
+    box-shadow: inset 0 -1px 0 #eef0f3 !important;
     background: transparent !important;
+    background-color: transparent !important;
   }
   :global(.luna-data-grid-row:nth-child(even)),
-  :global(.luna-data-grid-row:nth-child(odd)) {
+  :global(.luna-data-grid-row:nth-child(odd)),
+  :global(.luna-data-grid-node:nth-child(even)),
+  :global(.luna-data-grid-node:nth-child(odd)),
+  :global(tr:nth-child(even)),
+  :global(tr:nth-child(odd)) {
     background: transparent !important;
+    background-color: transparent !important;
   }
-  :global(.luna-data-grid-row:hover) {
+  :global(.luna-data-grid-row:hover),
+  :global(.luna-data-grid-node:hover),
+  :global(tr.luna-data-grid-node:hover) {
     background: #f5f6f8 !important;
+    background-color: #f5f6f8 !important;
   }
-  :global(.luna-data-grid-cell) {
+  :global(.luna-data-grid-cell),
+  :global(td),
+  :global(th) {
     border: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
     font-size: 13.5px !important;
+    vertical-align: middle !important;
+  }
+  :global(th) {
+    border-bottom: 1px solid #e5e7eb !important;
+    height: 32px !important;
+    background: #fafbfc !important;
+    color: #667085 !important;
+    font-weight: 600 !important;
   }
   :global(.luna-file-list-icon),
   :global(.luna-data-grid .luna-file-list-name-icon),
   :global(img.luna-file-list-icon) {
-    width: 22px !important;
-    height: 22px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
 }
 
@@ -159,7 +192,7 @@
     width: 16px;
     height: 16px;
     flex: none;
-    background: #98a2b3;
+    background: #667085;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 }

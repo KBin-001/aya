@@ -82,9 +82,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
       <aside className={Style.nav}>
         <div className={Style.navHead}>
           <h1>设置</h1>
-          <button type="button" className={Style.close} onClick={props.onClose}>
-            关闭
-          </button>
+          <p className={Style.navSub}>偏好与运行选项</p>
         </div>
         {SECTIONS.map((s) => (
           <button
@@ -119,6 +117,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 keyName="theme"
                 value={store.settings.theme}
                 title={t('theme')}
+                description="界面配色。跟随系统时与操作系统外观保持一致。"
                 options={{
                   [t('sysPreference')]: 'system',
                   [t('light')]: 'light',
@@ -129,6 +128,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 keyName="language"
                 value={store.settings.language}
                 title={t('language')}
+                description="界面语言。修改后需要重新加载应用。"
                 options={{
                   [t('sysPreference')]: 'system',
                   English: 'en-US',

@@ -78,7 +78,7 @@
 }
 
 
-/* luna-logcat-priority round2 — global restrain */
+/* luna-logcat round2c — dense rows */
 .aya-v2 .luna-logcat {
   font-size: 13.5px !important;
   line-height: 24px !important;
@@ -86,12 +86,24 @@
   font-family: var(--aya-font-mono) !important;
 }
 .aya-v2 .luna-logcat-entry {
-  min-height: 24px;
-  padding: 0 8px !important;
-  font-size: 13.5px !important;
+  box-sizing: border-box;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 12px !important;
+  font-size: 0 !important;
+  line-height: 24px !important;
+  overflow: hidden;
 }
 .aya-v2 .luna-logcat-entry:hover {
   background: #f5f6f8 !important;
+}
+.aya-v2 .luna-logcat-date,
+.aya-v2 .luna-logcat-priority,
+.aya-v2 .luna-logcat-tag,
+.aya-v2 .luna-logcat-message {
+  font-size: 13.5px !important;
+  line-height: 24px !important;
 }
 .aya-v2 .luna-logcat-date {
   color: #98a2b3 !important;
@@ -137,9 +149,38 @@
   color: #344054 !important;
 }
 
-
-/* luna-logcat-pid round2b */
+/* luna-logcat-pid round2c */
 .aya-v2 .luna-logcat-pid,
 .aya-v2 .luna-logcat-package {
   display: none !important;
 }
+
+/* merge custom titlebar into AppShell top row */
+body.custom-titlebar {
+  .cet-container {
+    top: 0 !important;
+  }
+  .cet-titlebar {
+    height: var(--aya-topbar-height, 54px) !important;
+    line-height: var(--aya-topbar-height, 54px) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  .cet-title,
+  .cet-icon,
+  .cet-menubar {
+    display: none !important;
+  }
+  .cet-drag-region {
+    /* AppShell topbar already provides drag */
+    -webkit-app-region: no-drag;
+  }
+  .cet-window-controls {
+    height: var(--aya-topbar-height, 54px) !important;
+  }
+  .cet-control-icon {
+    height: var(--aya-topbar-height, 54px) !important;
+  }
+}
+

@@ -143,6 +143,8 @@
   align-items: center;
   gap: 14px;
   padding: 0 18px;
+  /* room for CET / system window controls when titlebars are merged */
+  padding-right: var(--aya-titlebar-controls-pad, 138px);
   border-bottom: 1px solid var(--aya-border);
   background: var(--aya-bg-workspace);
   min-width: 0;
@@ -332,6 +334,7 @@
 
 .palette {
   width: min(640px, 92vw);
+  /* round2c palette */
   border: 1px solid var(--aya-border);
   border-radius: 12px;
   background: #fff;
@@ -372,7 +375,7 @@
 }
 
 .paletteList {
-  max-height: 380px;
+  max-height: min(420px, 52vh);
   overflow-y: auto;
   padding: 8px;
 }

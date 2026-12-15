@@ -24,25 +24,26 @@
 
 .navHead {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 8px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0 8px 14px;
   h1 {
     margin: 0;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 650;
   }
 }
 
+.navSub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #8a94a3;
+  line-height: 1.4;
+}
+
 .close {
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 12px;
+  display: none;
 }
 
 .navItem {
@@ -67,37 +68,93 @@
 
 .body {
   overflow: auto;
-  padding: 24px 32px 48px;
+  padding: 28px 40px 56px;
 }
 
 .settings {
-  max-width: 640px;
+  max-width: 720px;
 }
 
-
-/* round2 settings layout */
+/* round2c settings — title + description + right control */
 .page {
+  :global(.luna-setting) {
+    max-width: 720px;
+  }
   :global(.luna-setting-item) {
-    min-height: 56px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eef0f3;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 28px;
+    row-gap: 4px;
     align-items: center;
+    min-height: 64px;
+    padding: 16px 0 !important;
+    border-bottom: 1px solid #eef0f3;
+  }
+  :global(.luna-setting-item-title),
+  :global(.luna-setting-item.luna-setting-item-title) {
+    display: block !important;
+    padding: 8px 0 4px !important;
+    border-bottom: 0;
+    min-height: 0;
+  }
+  :global(.luna-setting-item-markdown) {
+    display: block !important;
+    grid-template-columns: 1fr;
+    padding: 4px 0 12px !important;
+    border-bottom: 0;
+    min-height: 0;
+    color: #8a94a3;
+    font-size: 13px;
   }
   :global(.luna-setting-title) {
-    font-size: 14px;
-    font-weight: 600;
-    color: #181d25;
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #181d25 !important;
+    line-height: 1.35 !important;
   }
+  :global(.luna-setting-description),
   :global(.luna-setting-desc) {
-    font-size: 12.5px;
-    color: #8a94a3;
-    margin-top: 2px;
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 12.5px !important;
+    color: #8a94a3 !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
   }
   :global(.luna-setting-control) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    align-self: center;
     min-height: 34px;
   }
   :global(select),
-  :global(.luna-setting select),
+  :global(.luna-setting select) {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    min-width: 200px;
+    height: 34px !important;
+    padding: 0 36px 0 12px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    font-size: 13.5px !important;
+    color: #181d25 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  :global(select:hover) {
+    border-color: #d0d5dd !important;
+  }
+  :global(select:focus) {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  }
   :global(input[type='text']),
   :global(input[type='number']) {
     height: 34px !important;
@@ -138,52 +195,5 @@
   }
   :global(input[type='checkbox']:checked::after) {
     transform: translateX(18px);
-  }
-}
-
-
-/* round2b settings */
-.page {
-  :global(.luna-setting) {
-    max-width: 720px;
-  }
-  :global(.luna-setting-item) {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px 24px;
-    align-items: center;
-    min-height: 64px;
-    padding: 14px 0 !important;
-  }
-  :global(.luna-setting-title) {
-    font-size: 14.5px !important;
-    font-weight: 600 !important;
-    color: #181d25 !important;
-  }
-  :global(.luna-setting-desc) {
-    grid-column: 1;
-    font-size: 12.5px !important;
-    color: #8a94a3 !important;
-    line-height: 1.45;
-  }
-  :global(.luna-setting-control) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    justify-self: end;
-  }
-  :global(select) {
-    appearance: none !important;
-    min-width: 180px;
-    height: 34px !important;
-    padding: 0 32px 0 12px !important;
-    border: 1px solid #e5e7eb !important;
-    border-radius: 8px !important;
-    background-color: #fff !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
-    background-repeat: no-repeat !important;
-    background-position: right 10px center !important;
-    font-size: 13.5px !important;
-    color: #181d25 !important;
-    box-shadow: none !important;
   }
 }

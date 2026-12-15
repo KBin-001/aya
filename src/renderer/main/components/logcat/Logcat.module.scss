@@ -453,21 +453,29 @@
 }
 
 
-/* round2 log visual — restrain Luna Logcat chrome */
+/* round2c log visual — dense 24px rows, no Luna color blocks */
 .v2LogPage {
   :global(.luna-logcat) {
-    font-size: var(--aya-font-size-log, 13.5px);
-    line-height: var(--aya-log-row-height, 24px);
+    font-size: 13.5px;
+    line-height: 24px;
     border: 0;
     font-family: var(--aya-font-mono);
   }
 
   :global(.luna-logcat-entry) {
-    font-size: var(--aya-font-size-log, 13.5px);
-    line-height: var(--aya-log-row-height, 24px);
-    padding: 0 8px;
-    min-height: var(--aya-log-row-height, 24px);
-    border-bottom: 1px solid transparent;
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: center;
+    gap: 0;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    padding: 0 12px !important;
+    margin: 0 !important;
+    border-bottom: 0 !important;
+    font-size: 0 !important; /* collapse join(' ') text nodes */
+    line-height: 24px !important;
+    overflow: hidden;
   }
 
   :global(.luna-logcat-entry:hover) {
@@ -479,85 +487,115 @@
     background: #eaf2ff !important;
   }
 
-  :global(.luna-logcat-date) {
-    color: #98a2b3 !important;
-    font-variant-numeric: tabular-nums;
-    margin-right: 10px;
+  :global(.luna-logcat-date),
+  :global(.luna-logcat-priority),
+  :global(.luna-logcat-tag),
+  :global(.luna-logcat-message),
+  :global(.luna-logcat-pid),
+  :global(.luna-logcat-package) {
+    display: block !important;
+    font-size: 13.5px !important;
+    line-height: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
   }
 
-  :global(.luna-logcat-tag),
+  :global(.luna-logcat-pid),
   :global(.luna-logcat-package) {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    order: 99;
+  }
+
+  :global(.luna-logcat-date) {
+    order: 1;
+    flex: 0 0 168px;
+    width: 168px;
+    color: #98a2b3 !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(.luna-logcat-priority) {
+    order: 2;
+    flex: 0 0 40px;
+    width: 40px;
+    text-align: center;
+    font-weight: 700;
+    background: transparent !important;
     color: #667085 !important;
+  }
+
+  :global(.luna-logcat-tag) {
+    order: 3;
+    flex: 0 0 120px;
     width: 120px;
+    color: #667085 !important;
   }
 
   :global(.luna-logcat-tag[class*='luna-logcat-color']),
   :global(.luna-logcat-package[class*='luna-logcat-color']),
-  :global(.luna-logcat-color-blue-6),
-  :global(.luna-logcat-color-blue-7),
-  :global(.luna-logcat-color-blue-8),
-  :global(.luna-logcat-color-blue-9),
-  :global(.luna-logcat-color-blue-10),
-  :global(.luna-logcat-color-purple-6),
-  :global(.luna-logcat-color-purple-7),
-  :global(.luna-logcat-color-purple-8),
-  :global(.luna-logcat-color-cyan-6),
-  :global(.luna-logcat-color-green-6),
-  :global(.luna-logcat-color-magenta-6),
-  :global(.luna-logcat-color-red-6),
-  :global(.luna-logcat-color-orange-6),
-  :global(.luna-logcat-color-volcano-6),
-  :global(.luna-logcat-color-gold-6) {
+  :global(.luna-logcat [class*='luna-logcat-color-']) {
     color: #667085 !important;
   }
 
   :global(.luna-logcat-message) {
+    order: 4;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto !important;
     color: #344054 !important;
-  }
-
-  :global(.luna-logcat-priority) {
-    background: transparent !important;
-    color: #667085 !important;
-    font-weight: 650;
-    padding: 0 6px;
-    min-width: 18px;
-    text-align: center;
-  }
-
-  :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-priority),
-  :global(.luna-logcat-theme-light .luna-logcat-D .luna-logcat-priority),
-  :global(.luna-logcat-theme-light .luna-logcat-I .luna-logcat-priority) {
-    background: transparent !important;
-    color: #667085 !important;
   }
 
   :global(.luna-logcat-theme-light .luna-logcat-W .luna-logcat-priority) {
     background: transparent !important;
     color: #d97706 !important;
   }
-
   :global(.luna-logcat-theme-light .luna-logcat-E .luna-logcat-priority),
   :global(.luna-logcat-theme-light .luna-logcat-F .luna-logcat-priority) {
     background: transparent !important;
     color: #dc2626 !important;
   }
-
+  :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-priority),
+  :global(.luna-logcat-theme-light .luna-logcat-D .luna-logcat-priority),
+  :global(.luna-logcat-theme-light .luna-logcat-I .luna-logcat-priority) {
+    background: transparent !important;
+    color: #667085 !important;
+  }
   :global(.luna-logcat-theme-light .luna-logcat-W .luna-logcat-message) {
     color: #b54708 !important;
   }
-
   :global(.luna-logcat-theme-light .luna-logcat-E .luna-logcat-message),
   :global(.luna-logcat-theme-light .luna-logcat-F .luna-logcat-message) {
     color: #b42318 !important;
   }
-
   :global(.luna-logcat-theme-light .luna-logcat-D .luna-logcat-message),
   :global(.luna-logcat-theme-light .luna-logcat-I .luna-logcat-message),
   :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-message) {
     color: #344054 !important;
   }
-}
 
+  /* wrap mode may grow; keep dense default */
+  :global(.luna-logcat-wrap-long-lines .luna-logcat-entry),
+  :global(.luna-logcat.luna-logcat-wrap-long-lines .luna-logcat-entry) {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 24px !important;
+    align-items: flex-start;
+  }
+  :global(.luna-logcat-wrap-long-lines .luna-logcat-message),
+  :global(.luna-logcat.luna-logcat-wrap-long-lines .luna-logcat-message) {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+    height: auto !important;
+  }
+}
 
 /* round2b log columns */
 .v2LogTableHead {
@@ -580,56 +618,4 @@
   :global(.luna-logcat-package) {
     display: none !important;
   }
-
-  :global(.luna-logcat-entry) {
-    display: grid !important;
-    grid-template-columns: 168px 40px 120px minmax(0, 1fr);
-    gap: 8px;
-    align-items: baseline;
-    padding: 0 12px !important;
-  }
-
-  :global(.luna-logcat-date),
-  :global(.luna-logcat-priority),
-  :global(.luna-logcat-tag),
-  :global(.luna-logcat-message) {
-    display: block !important;
-    width: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  :global(.luna-logcat-date) {
-    font-variant-numeric: tabular-nums;
-    color: #98a2b3 !important;
-  }
-
-  :global(.luna-logcat-priority) {
-    text-align: center;
-    font-weight: 700;
-  }
-
-  :global(.luna-logcat-tag) {
-    color: #667085 !important;
-  }
-
-  :global(.luna-logcat-message) {
-    color: #344054 !important;
-    white-space: nowrap;
-  }
-
-  :global(.luna-logcat-wrap-long-lines .luna-logcat-message),
-  :global(.luna-logcat.luna-logcat-wrap-long-lines .luna-logcat-message) {
-    white-space: pre-wrap !important;
-    word-break: break-word;
-  }
-
-  /* Luna DOM order is date, pid, package, tag, priority, message — reorder visually */
-  :global(.luna-logcat-date) { grid-column: 1; }
-  :global(.luna-logcat-priority) { grid-column: 2; }
-  :global(.luna-logcat-tag) { grid-column: 3; }
-  :global(.luna-logcat-message) { grid-column: 4; }
 }

@@ -203,12 +203,13 @@ export default observer(function Overview() {
         <section className={Style.hero}>
           <div className={Style.heroLeft}>
             <div className={Style.deviceArt} aria-hidden>
-              <svg viewBox="0 0 88 118" width="88" height="118" fill="none">
-                <rect x="6" y="4" width="76" height="110" rx="12" stroke="#98A2B3" strokeWidth="2.5" fill="#F8FAFC" />
-                <rect x="14" y="16" width="60" height="80" rx="4" fill="url(#ayaDeviceGrad)" stroke="#C7D2FE" strokeWidth="1" />
-                <circle cx="44" cy="106" r="4" fill="#D0D5DD" />
+              <svg viewBox="0 0 88 118" width="112" height="148" fill="none">
+                <rect x="5" y="3" width="78" height="112" rx="14" stroke="#667085" strokeWidth="2.4" fill="#F8FAFC" />
+                <rect x="13" y="14" width="62" height="84" rx="5" fill="url(#ayaDeviceGrad)" stroke="#A5B4FC" strokeWidth="1.2" />
+                <rect x="36" y="7" width="16" height="3" rx="1.5" fill="#D0D5DD" />
+                <circle cx="44" cy="108" r="4.5" fill="#98A2B3" />
                 <defs>
-                  <linearGradient id="ayaDeviceGrad" x1="14" y1="16" x2="74" y2="96" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="ayaDeviceGrad" x1="13" y1="14" x2="75" y2="98" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#DBEAFE" />
                     <stop offset="0.55" stopColor="#F8FAFC" />
                     <stop offset="1" stopColor="#EEF2FF" />
