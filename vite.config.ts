@@ -38,7 +38,8 @@ export default defineConfig(async (): Promise<UserConfig> => {
       port: 8080,
     },
     define: {
-      PRODUCT_NAME: JSON.stringify(pkg.productName),
+      // Window titles show the display name; productName stays for data paths.
+      PRODUCT_NAME: JSON.stringify('凯彬 Lab'),
       VERSION: JSON.stringify(pkg.version),
     },
     optimizeDeps: {

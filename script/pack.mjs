@@ -25,6 +25,9 @@ const config = {
     filter: ['**/*', '!scenes/**/*.apk', '!scenes/**/*.mp3'],
   },
   nsis: {
+    // Installer / shortcut display name only; productName stays for data paths.
+    shortcutName: '凯彬 Lab',
+    uninstallDisplayName: '凯彬 Lab',
     allowToChangeInstallationDirectory: true,
     oneClick: false,
     installerSidebar: 'build/installerSidebar.bmp',
@@ -97,7 +100,7 @@ if (isWindows) {
       identityName: 'LiriLiri.AYAAndroidManager',
       publisher: 'CN=B8CA87F2-EAEA-4C05-B38C-AAA50D3CBA24',
       publisherDisplayName: 'surunzi',
-      displayName: 'AYA Android Manager',
+      displayName: '凯彬 Lab',
     }
   }
 }

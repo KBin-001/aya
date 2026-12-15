@@ -5,6 +5,7 @@ import { t } from 'common/util'
 import store from '../../store'
 import Style from './AppShell.module.scss'
 import { NavIcon } from './NavIcon'
+import { DISPLAY_NAME } from 'common/brand'
 import { PRIMARY_NAV, panelToNavId, type PanelId } from './nav'
 
 export default observer(function Sidebar(props: {
@@ -18,10 +19,10 @@ export default observer(function Sidebar(props: {
   const [toolsOpen, setToolsOpen] = useState(activeNav === 'tools')
 
   return (
-    <aside className={Style.sidebar} aria-label="AYA navigation">
+    <aside className={Style.sidebar} aria-label="凯彬 Lab navigation">
       <div className={Style.brand}>
         <div className={Style.brandMark}>A</div>
-        {!props.collapsed && <div className={Style.brandText}>AYA</div>}
+        {!props.collapsed && <div className={Style.brandText}>{DISPLAY_NAME}</div>}
         <button
           type="button"
           className={Style.collapseBtn}

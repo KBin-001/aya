@@ -66,7 +66,7 @@ function renderApp() {
       title = t('avdManager')
       break
     case 'about':
-      App = lazy(() => import('share/renderer/about/App.js') as Promise<any>)
+      App = lazy(() => import('./about/App.js') as Promise<any>)
       title = t('aboutAya')
       break
     case 'video':

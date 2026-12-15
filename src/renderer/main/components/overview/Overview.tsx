@@ -16,6 +16,7 @@ import RemoteControllerModal from './RemoteControllerModal'
 import { serialTail } from '../appshell/nav'
 import { NavIcon } from '../appshell/NavIcon'
 import { openUnlockRemount } from '../unlockRemount/UnlockRemount'
+import { DISPLAY_NAME, DISPLAY_SUBTITLE } from 'common/brand'
 
 interface HistorySnapshot {
   command?: string
@@ -117,6 +118,10 @@ export default observer(function Overview() {
   if (!device) {
     return (
       <div className={className('panel-body', Style.home)} data-testid="device-home">
+        <div className={Style.brandLine} data-testid="home-brand">
+          <span className={Style.brandLineName}>{DISPLAY_NAME}</span>
+          <span className={Style.brandLineSub}>{DISPLAY_SUBTITLE}</span>
+        </div>
         <div className={Style.emptyPro}>
           <div className={Style.emptyHero}>
             <div className={Style.deviceArt} aria-hidden>
@@ -192,6 +197,10 @@ export default observer(function Overview() {
 
   return (
     <div className={className('panel-body', Style.home)}>
+      <div className={Style.brandLine} data-testid="home-brand">
+        <span className={Style.brandLineName}>{DISPLAY_NAME}</span>
+        <span className={Style.brandLineSub}>{DISPLAY_SUBTITLE}</span>
+      </div>
       <div className={Style.layout}>
         <aside className={Style.deviceRail}>
           <div className={Style.railTitle}>{t('connectedDevices')}</div>

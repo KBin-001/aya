@@ -1,3 +1,4 @@
+import { DISPLAY_NAME } from 'common/brand'
 import { Menu, MenuItemConstructorOptions, app, shell } from 'electron'
 import * as window from 'share/main/lib/window'
 import * as terminal from 'share/main/window/terminal'
@@ -7,7 +8,6 @@ import * as avd from '../window/avd'
 import * as devices from '../window/devices'
 import isMac from 'licia/isMac'
 import { t } from 'common/util'
-import upperCase from 'licia/upperCase'
 import isWindows from 'licia/isWindows'
 import * as updater from 'share/main/lib/updater'
 import { getUserDataPath, handleEvent } from 'share/main/lib/util'
@@ -36,7 +36,7 @@ function getTemplate(): MenuItemConstructorOptions[] {
     : []
 
   const aya = {
-    label: upperCase(app.name),
+    label: DISPLAY_NAME,
     submenu: [
       {
         label: t('aboutAya'),

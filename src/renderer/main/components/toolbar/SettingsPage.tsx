@@ -18,6 +18,7 @@ import store from '../../store'
 import logSession from '../../store/logSession'
 import Style from './SettingsPage.module.scss'
 import { IConfigImportMode } from 'common/types'
+import { DISPLAY_NAME, DISPLAY_SUBTITLE } from 'common/brand'
 
 const notifyRequireReload = debounce(() => {
   notify(t('requireReload'), { icon: 'info' })
@@ -237,7 +238,9 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'about' && (
             <>
               <LunaSettingTitle title="关于" />
-              <LunaSettingMarkdown markdown="AYA 重制版 · 面向 Android BSP / 驱动调试。本地分支 V2。" />
+              <LunaSettingMarkdown markdown={DISPLAY_NAME} />
+              <LunaSettingMarkdown markdown={DISPLAY_SUBTITLE} />
+              <LunaSettingMarkdown markdown="基于开源项目 AYA（liriliri / surunzi），遵循 AGPL-3.0 许可证。" />
             </>
           )}
         </LunaSetting>

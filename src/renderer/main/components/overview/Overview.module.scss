@@ -312,3 +312,19 @@
   font-size: 13px;
   line-height: 1.6;
 }
+
+.brandLine {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 24px 0;
+}
+.brandLineName {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--aya-text-primary, #181d25);
+}
+.brandLineSub {
+  font-size: 12px;
+  color: var(--aya-text-muted, #667085);
+}
