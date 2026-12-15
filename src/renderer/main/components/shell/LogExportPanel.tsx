@@ -8,6 +8,8 @@ import type {
 import type { ILogPathValidity } from 'common/types'
 import LunaModal from 'luna-modal'
 import Style from './LogExportPanel.module.scss'
+import logSession from '../../store/logSession'
+import { serialTail } from '../appshell/nav'
 import className from 'licia/className'
 
 interface ILogExportPanelProps {
@@ -90,13 +92,13 @@ export default function LogExportPanel(props: ILogExportPanelProps) {
   }
 
   return (
-    <div className={Style.overlay}>
+    <div className={Style.overlay} data-testid="export-drawer">
       <div className={Style.dialog}>
         <div className={Style.header}>
           <div>
-            <h2 className={Style.title}>日志管理</h2>
+            <h2 className={Style.title}>导出现场</h2>
             <p className={Style.subtitle}>
-              配置当前设备的日志导出路径与平台识别
+              采集目标在打开抽屉时锁定，之后切换顶栏设备不会改写本次导出目标
             </p>
           </div>
           <button
@@ -114,8 +116,16 @@ export default function LogExportPanel(props: ILogExportPanelProps) {
             <h3 className={Style.sectionTitle}>设备与平台</h3>
             <dl>
               <div className={Style.infoRow}>
-                <dt>当前设备</dt>
-                <dd>{props.deviceName || '未连接'}</dd>
+                <dt>锁定目标设备</dt>
+                <dd>
+                  {props.deviceName || '未连接'}
+                  {logSession.exportLockedDeviceId
+                    ? ' · ' + serialTail(logSession.exportLockedDeviceId)
+                    : ''}
+                  <div className={Style.lockHint}>
+                    ID {logSession.exportLockedDeviceId || props.deviceName || '—'}
+                  </div>
+                </dd>
               </div>
               <div className={Style.infoRow}>
                 <dt>当前芯片平台</dt>

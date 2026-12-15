@@ -491,7 +491,7 @@ export default observer(function File() {
   }
 
   return (
-    <div className="panel-with-toolbar">
+    <div className={className('panel-with-toolbar', Style.v2File)} data-testid="file-page">
       <LunaToolbar className="panel-toolbar">
         <ToolbarIcon
           icon="bidirection"

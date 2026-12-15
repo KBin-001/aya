@@ -66,7 +66,7 @@ export default observer(function Screenshot() {
   const hasImage = toBool(image)
 
   return (
-    <div className={className('panel-with-toolbar', Style.container)}>
+    <div className={className('panel-with-toolbar', Style.container, Style.v2Screen)} data-testid="screen-page">
       <LunaToolbar className="panel-toolbar">
         <ToolbarIcon
           icon="refresh"

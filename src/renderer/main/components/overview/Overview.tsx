@@ -116,7 +116,7 @@ export default observer(function Overview() {
 
   if (!device) {
     return (
-      <div className={className('panel-body', Style.home)}>
+      <div className={className('panel-body', Style.home)} data-testid="device-home">
         <div className={Style.empty}>
           <h1>{t('deviceHome')}</h1>
           <p>{t('deviceNotConnected')}</p>

@@ -11,3 +11,10 @@
     vertical-align: top;
   }
 }
+
+
+
+.v2Tools {
+  background: #ffffff;
+  :global(.panel-toolbar) { background: #f7f8fa; border-bottom: 1px solid #e5e7eb; }
+}

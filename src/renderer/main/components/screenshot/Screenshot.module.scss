@@ -7,3 +7,16 @@
     overflow: hidden;
   }
 }
+
+
+
+.v2Screen {
+  background: #ffffff;
+  :global(.panel-toolbar) {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  :global(.panel-body) {
+    background: #f5f6f8 !important;
+  }
+}

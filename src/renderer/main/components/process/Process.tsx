@@ -1,3 +1,4 @@
+import className from 'licia/className'
 import { observer } from 'mobx-react-lite'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import store from '../../store'
@@ -138,7 +139,7 @@ export default observer(function Process() {
   }
 
   return (
-    <div className="panel-with-toolbar">
+    <div className={className('panel-with-toolbar', Style.v2Tools)} data-testid="process-page">
       <LunaToolbar className="panel-toolbar">
         <LunaToolbarInput
           keyName="filter"

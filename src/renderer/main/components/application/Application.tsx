@@ -403,7 +403,7 @@ export default observer(function Application() {
   )
 
   return (
-    <div className="panel-with-toolbar">
+    <div className={className('panel-with-toolbar', Style.v2Tools)} data-testid="application-page">
       <LunaToolbar className="panel-toolbar">
         <LunaToolbarInput
           keyName="filter"
