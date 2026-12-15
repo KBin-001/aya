@@ -59,6 +59,17 @@ export default observer(function Screenshot() {
           height: img.height,
           size: base64.decode(data).length,
         })
+        // round2f-fit: ensure preview is readable on large stages
+        window.setTimeout(() => {
+          const v = imageViewerRef.current as any
+          if (!v) return
+          try {
+            if (typeof v.zoomTo === 'function') v.zoomTo(1)
+            else if (typeof v.zoom === 'function') v.zoom(1)
+          } catch {
+            /* ignore */
+          }
+        }, 50)
       })
     }
   }
@@ -121,11 +132,21 @@ export default observer(function Screenshot() {
       <div className={Style.v2ScreenLayout}>
         <div className={className('panel-body', Style.v2ScreenStage)}>
           {hasImage ? (
-            <LunaImageViewer
-              className={undefined}
-              image={image!.url}
-              onCreate={(viewer) => (imageViewerRef.current = viewer)}
-            />
+            <>
+              <img
+                className={Style.v2ScreenImg}
+                src={image!.url}
+                alt=""
+                draggable={false}
+              />
+              <div className={Style.v2ScreenViewerHidden} aria-hidden>
+                <LunaImageViewer
+                  className={undefined}
+                  image={image!.url}
+                  onCreate={(viewer) => (imageViewerRef.current = viewer)}
+                />
+              </div>
+            </>
           ) : (
             <div className={Style.v2ScreenEmpty}>
               <h2>屏幕</h2>

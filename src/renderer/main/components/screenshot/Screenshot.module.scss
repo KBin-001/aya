@@ -105,3 +105,24 @@
   &:hover { background: #eff1f4; }
   &:disabled { opacity: 0.45; cursor: not-allowed; }
 }
+
+
+.v2ScreenImg {
+  max-height: min(780px, calc(100% - 24px));
+  max-width: min(420px, 70%);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 32px rgba(24, 29, 37, 0.14);
+  background: #fff;
+}
+
+.v2ScreenViewerHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

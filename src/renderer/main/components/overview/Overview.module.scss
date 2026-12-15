@@ -441,10 +441,24 @@
 .extraActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 8px;
+  align-items: center;
+  gap: 4px 16px;
+  padding-top: 10px;
   border-top: 1px solid var(--aya-border-subtle, #eef0f3);
   margin-top: 4px;
+}
+
+.textAction {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aya-text-secondary, #4b5565);
+  font-size: 13.5px;
+  cursor: pointer;
+  &:hover {
+    color: var(--aya-accent, #2563eb);
+  }
 }
 
 /* Legacy class names kept for empty-state reuse */
@@ -493,8 +507,8 @@
 @media (max-width: 1366px) {
   .page {
     max-width: none;
-    padding: 12px 14px 14px;
-    gap: 12px;
+    padding: 10px 14px 10px;
+    gap: 10px;
   }
   .hero {
     gap: 16px;
@@ -524,11 +538,11 @@
     height: 92px;
   }
   .actionBar {
-    padding: 12px 0 10px;
+    padding: 8px 0 8px;
     gap: 2px;
     position: relative;
     z-index: 1;
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .quickBtn {
     height: 32px;
@@ -537,8 +551,8 @@
   }
   .section,
   .lastDebug {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 8px 12px;
+    gap: 6px;
   }
   .sectionHead h2 {
     font-size: 15px;

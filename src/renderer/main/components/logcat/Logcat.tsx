@@ -543,30 +543,6 @@ useEffect(() => {
             }
           }}
         />
-        {kernelLike && (
-          <div className={Style.v2LogQuick}>
-            <span>快捷筛选</span>
-            {map(KERNEL_FILTERS, ([title, keyword]) => (
-              <button
-                key={title}
-                type="button"
-                className={kernelKeyword === keyword ? Style.active : ''}
-                onClick={() =>
-                  setKernelKeyword(kernelKeyword === keyword ? '' : keyword)
-                }
-              >
-                {title}
-              </button>
-            ))}
-            <button
-              type="button"
-              className={!kernelKeyword ? Style.active : ''}
-              onClick={() => setKernelKeyword('')}
-            >
-              全部
-            </button>
-          </div>
-        )}
         <div className={Style.v2LogActions}>
           <select
             className={Style.v2LogBtn}
@@ -669,6 +645,32 @@ useEffect(() => {
       )}
 
 
+      {kernelLike && (
+        <div className={Style.v2LogFilterBar} role="toolbar" aria-label="快速筛选">
+          <span className={Style.v2LogFilterLabel}>快速筛选</span>
+          <div className={Style.v2LogFilterChips}>
+            {map(KERNEL_FILTERS, ([title, keyword]) => (
+              <button
+                key={title}
+                type="button"
+                className={kernelKeyword === keyword ? Style.active : ''}
+                onClick={() =>
+                  setKernelKeyword(kernelKeyword === keyword ? '' : keyword)
+                }
+              >
+                {title}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={!kernelKeyword ? Style.active : ''}
+              onClick={() => setKernelKeyword('')}
+            >
+              全部
+            </button>
+          </div>
+        </div>
+      )}
       <div className={Style.v2LogBodyWrap}>
         <div className={Style.v2LogMain}>
           <div className={Style.v2LogTableHead} aria-hidden>

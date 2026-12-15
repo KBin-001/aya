@@ -353,6 +353,7 @@
   "deviceLocked": "已锁定",
   "deviceUnlocked": "未锁定",
   "lockDevice": "锁定当前设备",
+  "unlockRemount": "解锁重挂载",
   "unlockDevice": "解除设备锁定",
   "connectedDevices": "已连接设备",
   "openTerminal": "打开终端",

@@ -72,13 +72,15 @@
 }
 
 .settings {
-  max-width: 720px;
+  max-width: none;
+  width: 100%;
 }
 
 /* round2c settings — title + description + right control */
 .page {
   :global(.luna-setting) {
-    max-width: 720px;
+    max-width: none;
+    width: 100%;
   }
   :global(.luna-setting-item) {
     display: grid !important;
@@ -201,20 +203,22 @@
 
 .customRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 220px);
-  gap: 12px 28px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 32px;
   align-items: center;
   min-height: 64px;
   padding: 16px 0;
   border-bottom: 1px solid #eef0f3;
+  width: 100%;
 }
 
 .controlSlot {
-  display: flex;
+  display: inline-flex;
   justify-content: flex-end;
   align-items: center;
-  width: 100%;
-  min-width: 200px;
+  gap: 8px;
+  flex: none;
+  justify-self: end;
 }
 
 .customText {
@@ -264,4 +268,36 @@
     width: 100%;
     justify-self: end;
   }
+}
+
+
+.pathInput {
+  width: min(360px, 42vw);
+  min-width: 200px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13.5px;
+  outline: none;
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f7f8fa;
+  color: #344054;
+  font-size: 13px;
+  font-family: var(--aya-font-mono, ui-monospace, monospace);
+  white-space: nowrap;
 }

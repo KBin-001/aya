@@ -353,6 +353,7 @@
   "deviceLocked": "Locked",
   "deviceUnlocked": "Unlocked",
   "lockDevice": "Lock current device",
+  "unlockRemount": "Unlock Remount",
   "unlockDevice": "Unlock device",
   "connectedDevices": "Connected devices",
   "openTerminal": "Open terminal",

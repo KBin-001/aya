@@ -7,7 +7,6 @@ import LunaSetting, {
   LunaSettingMarkdown,
   LunaSettingTitle,
 } from 'luna-setting/react'
-import SettingPath from 'share/renderer/components/SettingPath'
 import { notify } from 'share/renderer/lib/util'
 import { t } from 'common/util'
 import store from '../../store'
@@ -180,15 +179,39 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'adb' && (
             <>
               <LunaSettingTitle title="设备与 ADB" />
-              <SettingPath
-                title={t('adbPath')}
-                value={store.settings.adbPath}
-                onChange={(val) => {
-                  notifyRequireReload()
-                  store.settings.set('adbPath', val)
-                }}
-                options={{ properties: ['openFile'] }}
-              />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{t('adbPath')}</div>
+                  <div className={Style.customDesc}>本机 adb 可执行文件路径。修改后需要重新加载应用。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                  <input
+                    className={Style.pathInput}
+                    value={store.settings.adbPath || ''}
+                    spellCheck={false}
+                    aria-label={t('adbPath')}
+                    onChange={(e) => {
+                      notifyRequireReload()
+                      store.settings.set('adbPath', e.target.value)
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className={Style.rowAction}
+                    onClick={async () => {
+                      const { filePaths } = await main.showOpenDialog({
+                        properties: ['openFile'],
+                      })
+                      if (filePaths && filePaths[0]) {
+                        notifyRequireReload()
+                        store.settings.set('adbPath', filePaths[0])
+                      }
+                    }}
+                  >
+                    {t('browse')}
+                  </button>
+                </div>
+              </div>
               <div className={Style.customRow}>
                 <div className={Style.customText}>
                   <div className={Style.customTitle}>{t('killAdbWhenExit')}</div>
@@ -261,7 +284,15 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'perf' && (
             <>
               <LunaSettingTitle title="性能采集" />
-              <LunaSettingMarkdown markdown="性能页按概览 / CPU / 电池 / 显示等子页采样；无设备时不发起采集。" />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>采样范围</div>
+                  <div className={Style.customDesc}>性能页按概览 / CPU / 电池 / 显示等子页采样；无设备时不发起采集。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                  <span className={Style.kbd}>页面内控制</span>
+                </div>
+              </div>
             </>
           )}
           {section === 'files' && (
@@ -293,14 +324,29 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 />
               </div>
               </div>
-              <LunaSettingMarkdown markdown="文件页左侧提供常用路径；未选中文件时预览栏收起。" />
             </>
           )}
           {section === 'shortcuts' && (
             <>
               <LunaSettingTitle title="快捷键" />
-              <LunaSettingMarkdown markdown="Ctrl/Cmd + K：打开命令面板。" />
-              <LunaSettingMarkdown markdown="Esc：关闭命令抽屉或弹层。" />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>打开命令面板</div>
+                  <div className={Style.customDesc}>在任意页面快速搜索并执行已有命令。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                  <kbd className={Style.kbd}>Ctrl / Cmd + K</kbd>
+                </div>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>关闭弹层</div>
+                  <div className={Style.customDesc}>关闭命令面板、命令抽屉或其他弹层。</div>
+                </div>
+                <div className={Style.controlSlot}>
+                  <kbd className={Style.kbd}>Esc</kbd>
+                </div>
+              </div>
             </>
           )}
           {section === 'config' && (
@@ -311,9 +357,11 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                   <div className={Style.customTitle}>{t('exportConfig')}</div>
                   <div className={Style.customDesc}>导出当前配置到本地文件。</div>
                 </div>
-                <button type="button" className={Style.rowAction} onClick={handleExport}>
-                  导出
-                </button>
+                <div className={Style.controlSlot}>
+                  <button type="button" className={Style.rowAction} onClick={handleExport}>
+                    导出
+                  </button>
+                </div>
               </div>
               <div className={Style.customRow}>
                 <div className={Style.customText}>
@@ -350,9 +398,22 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
           {section === 'about' && (
             <>
               <LunaSettingTitle title="关于" />
-              <LunaSettingMarkdown markdown={DISPLAY_NAME} />
-              <LunaSettingMarkdown markdown={DISPLAY_SUBTITLE} />
-              <LunaSettingMarkdown markdown="基于开源项目 AYA（liriliri / surunzi），遵循 AGPL-3.0 许可证。" />
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>{DISPLAY_NAME}</div>
+                  <div className={Style.customDesc}>{DISPLAY_SUBTITLE}</div>
+                </div>
+                <div className={Style.controlSlot}>
+                  <span className={Style.kbd}>基于 AYA</span>
+                </div>
+              </div>
+              <div className={Style.customRow}>
+                <div className={Style.customText}>
+                  <div className={Style.customTitle}>开源许可</div>
+                  <div className={Style.customDesc}>基于开源项目 AYA（liriliri / surunzi），遵循 AGPL-3.0 许可证。</div>
+                </div>
+                <div className={Style.controlSlot} />
+              </div>
             </>
           )}
         </LunaSetting>

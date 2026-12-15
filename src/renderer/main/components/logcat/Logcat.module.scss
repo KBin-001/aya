@@ -390,6 +390,52 @@
   padding: 0 10px;
   gap: 8px;
 }
+.v2LogFilterBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  flex: none;
+}
+.v2LogFilterLabel {
+  flex: none;
+  color: #667085;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v2LogFilterChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  button {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f7f8fa;
+    color: #344054;
+    font-size: 13.5px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #eff1f4;
+  }
+  button.active,
+  .active {
+    border-color: #bfdbfe;
+    color: #2563eb;
+    background: #eaf2ff;
+    font-weight: 600;
+  }
+}
 .v2LogQuick {
   display: flex;
   align-items: center;

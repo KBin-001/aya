@@ -399,24 +399,22 @@ export default observer(function Overview() {
           </div>
 
           <div className={Style.extraActions}>
-            <button type="button" className={Style.ghostBtn} onClick={() => setPortModalVisible(true)}>
+            <button type="button" className={Style.textAction} onClick={() => setPortModalVisible(true)}>
               {t('portMapping')}
             </button>
             <button
               type="button"
-              className={Style.ghostBtn}
+              className={Style.textAction}
               onClick={() => setRemoteControllerModalVisible(true)}
             >
               {t('remoteController') || 'Remote'}
             </button>
-            <button type="button" className={Style.ghostBtn} onClick={openUnlockRemount}>
-              Unlock Remount
+            <button type="button" className={Style.textAction} onClick={openUnlockRemount}>
+              {t('unlockRemount')}
             </button>
-            {devices.length > 1 && (
-              <button type="button" className={Style.ghostBtn} onClick={() => main.showDevices()}>
-                {t('deviceManager')}
-              </button>
-            )}
+            <button type="button" className={Style.textAction} onClick={() => main.showDevices()}>
+              {t('deviceManager')}
+            </button>
           </div>
         </section>
       </div>
