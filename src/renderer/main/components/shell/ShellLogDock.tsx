@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import className from 'licia/className'
 import { t } from 'common/util'
 import store from '../../store'
@@ -35,6 +35,24 @@ function priorityLabel(p?: number) {
   if (p >= 4) return 'I'
   if (p >= 3) return 'D'
   return 'V'
+}
+
+function escapeRegExp(s: string) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function highlight(text: string, keyword: string): ReactNode {
+  const q = keyword.trim()
+  if (!q) return text
+  try {
+    const re = new RegExp('(' + escapeRegExp(q) + ')', 'ig')
+    const parts = text.split(re)
+    return parts.map((part, i) =>
+      i % 2 === 1 ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>
+    )
+  } catch {
+    return text
+  }
 }
 
 export default observer(function ShellLogDock() {
@@ -107,7 +125,10 @@ export default observer(function ShellLogDock() {
   useEffect(() => {
     function onMove(e: MouseEvent) {
       if (!dragging.current) return
-      const next = Math.min(Math.max(window.innerHeight - e.clientY - 28, 120), Math.floor(window.innerHeight * 0.7))
+      const next = Math.min(
+        Math.max(window.innerHeight - e.clientY - 28, 120),
+        Math.floor(window.innerHeight * 0.7)
+      )
       setHeight(next)
     }
     function onUp() {
@@ -144,20 +165,20 @@ export default observer(function ShellLogDock() {
         <button
           type="button"
           className={className(Style.dockTab, {
-            [Style.dockTabActive]: logSession.source === 'kernel',
-          })}
-          onClick={() => logSession.setSource('kernel')}
-        >
-          {t('shellChrome.kernelLog')}
-        </button>
-        <button
-          type="button"
-          className={className(Style.dockTab, {
             [Style.dockTabActive]: logSession.source === 'logcat',
           })}
           onClick={() => logSession.setSource('logcat')}
         >
           Logcat
+        </button>
+        <button
+          type="button"
+          className={className(Style.dockTab, {
+            [Style.dockTabActive]: logSession.source === 'kernel',
+          })}
+          onClick={() => logSession.setSource('kernel')}
+        >
+          {t('shellChrome.kernelLog')}
         </button>
         <input
           className={Style.dockSearch}
@@ -185,9 +206,7 @@ export default observer(function ShellLogDock() {
         <button
           type="button"
           className={Style.toolButton}
-          onClick={() => {
-            logSession.setPaused(!logSession.paused)
-          }}
+          onClick={() => logSession.setPaused(!logSession.paused)}
         >
           {logSession.paused ? t('resume') : t('pause')}
         </button>
@@ -200,6 +219,21 @@ export default observer(function ShellLogDock() {
         </button>
         <button
           type="button"
+          className={Style.dockExport}
+          disabled={!device}
+          onClick={() => {
+            if (device) logSession.openExportDrawer(device.id)
+            try {
+              sessionStorage.setItem('aya.v2.openLogExport', '1')
+            } catch {
+              /* ignore */
+            }
+          }}
+        >
+          {t('exportScene')}
+        </button>
+        <button
+          type="button"
           className={Style.iconButton}
           title={t('dualDebug')}
           onClick={() => store.setShellDualDebug(false)}
@@ -207,15 +241,27 @@ export default observer(function ShellLogDock() {
           <span className="icon-collapse" aria-hidden="true" />
         </button>
       </div>
+      <div className={Style.logDockTableHead} aria-hidden>
+        <span>时间</span>
+        <span>级别</span>
+        <span>来源</span>
+        <span>消息</span>
+      </div>
       <div className={Style.logDockBody} ref={listRef}>
         {!device && (
           <div className={Style.logDockEmpty}>{t('deviceNotConnected')}</div>
         )}
         {device && visible.length === 0 && (
-          <div className={Style.logDockEmpty}>{t('shellHistory.empty')}</div>
+          <div className={Style.logDockEmpty}>
+            等待日志…连接设备后将显示实时条目
+          </div>
         )}
         {visible.map((e, i) => {
           const pri = priorityLabel(e.priority as number | undefined)
+          const src =
+            logSession.source === 'kernel'
+              ? 'kernel'
+              : String(e.tag || e.package || 'logcat')
           return (
             <div
               key={String(e.id || i) + String(e.date || '')}
@@ -224,7 +270,12 @@ export default observer(function ShellLogDock() {
             >
               <span className={Style.logTime}>{formatTime(e.date)}</span>
               <span className={Style.logPri}>{pri}</span>
-              <span className={Style.logMsg}>{String(e.message || '')}</span>
+              <span className={Style.logSrc} title={src}>
+                {src}
+              </span>
+              <span className={Style.logMsg}>
+                {highlight(String(e.message || ''), logSession.keyword)}
+              </span>
             </div>
           )
         })}

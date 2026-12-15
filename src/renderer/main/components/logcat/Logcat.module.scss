@@ -136,3 +136,198 @@
     background: var(--color-text-secondary);
   }
 }
+
+.v2LogPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  color: #181d25;
+}
+
+.v2LogChrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  flex: none;
+}
+
+.v2LogTabs {
+  display: flex;
+  gap: 4px;
+}
+
+.v2LogTab {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #667085;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.v2LogTabActive {
+  background: #eaf2ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.v2LogSearch {
+  flex: 1;
+  max-width: 360px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.v2LogActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.v2LogBtn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #181d25;
+  font-size: 12px;
+  cursor: pointer;
+  &:hover { background: #eff1f4; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.v2LogExportBtn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.v2LogBodyWrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.v2LogMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.v2LogFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border-top: 1px solid #e5e7eb;
+  background: #fafbfc;
+  color: #667085;
+  font-size: 12px;
+  flex: none;
+}
+
+.exportDrawer {
+  flex: 0 0 320px;
+  width: 320px;
+  border-left: 1px solid #e5e7eb;
+  background: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 14px;
+  overflow: auto;
+}
+
+.exportHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: #181d25;
+  }
+}
+
+.exportDevice {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #667085;
+}
+
+.exportLock {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #2563eb;
+}
+
+.exportClose {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #667085;
+  &:hover { background: #eff1f4; }
+}
+
+.exportSection { display: flex; flex-direction: column; gap: 8px; }
+.exportLabel { font-size: 12px; font-weight: 600; color: #181d25; }
+.exportCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #181d25;
+}
+.exportSelect, .exportInput {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13px;
+}
+.exportStatus { margin: 0; font-size: 12px; color: #667085; }
+.exportStart {
+  margin-top: auto;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.exportStartBusy { opacity: 0.7; }
+

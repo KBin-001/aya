@@ -1,3 +1,4 @@
+import className from 'licia/className'
 import { observer } from 'mobx-react-lite'
 import { useEffect, useRef, useState } from 'react'
 import { t } from 'common/util'
@@ -465,7 +466,7 @@ export default observer(function Performance() {
   )
 
   return (
-    <div className={Style.dashboard} data-theme="light" data-testid="performance-page">
+    <div className={className(Style.dashboard, Style.v2PerfDense)} data-theme="light" data-testid="performance-page">
       <div className={Style.topTabs} role="tablist" aria-label={t('performance')}>
         {views.map(([key]) => (
           <button

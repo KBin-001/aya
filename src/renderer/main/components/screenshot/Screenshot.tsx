@@ -66,7 +66,10 @@ export default observer(function Screenshot() {
   const hasImage = toBool(image)
 
   return (
-    <div className={className('panel-with-toolbar', Style.container, Style.v2Screen)} data-testid="screen-page">
+    <div
+      className={className('panel-with-toolbar', Style.container, Style.v2Screen)}
+      data-testid="screen-page"
+    >
       <LunaToolbar className="panel-toolbar">
         <ToolbarIcon
           icon="refresh"
@@ -108,36 +111,77 @@ export default observer(function Screenshot() {
           onClick={() => imageViewerRef.current?.zoom(-0.1)}
           disabled={!hasImage}
         />
-        <ToolbarIcon
-          icon="original"
-          title={t('actualSize')}
-          onClick={() => imageViewerRef.current?.zoomTo(1)}
-          disabled={!hasImage}
-        />
-        <ToolbarIcon
-          icon="reset"
-          title={t('reset')}
-          onClick={() => imageViewerRef.current?.reset()}
-          disabled={!hasImage}
-        />
         <LunaToolbarSpace />
-        <LunaToolbarText
-          text={
-            hasImage
-              ? `${image!.width}x${image!.height} PNG ${fileSize(image!.size)}B`
-              : ''
-          }
-        />
+        {hasImage && (
+          <LunaToolbarText
+            text={image!.width + ' x ' + image!.height + '  ' + fileSize(image!.size)}
+          />
+        )}
       </LunaToolbar>
-      {image ? (
-        <LunaImageViewer
-          className="panel-body"
-          image={image.url}
-          onCreate={(imageViewer) => (imageViewerRef.current = imageViewer)}
-        />
-      ) : (
-        <div className="panel-body" />
-      )}
+      <div className={Style.v2ScreenLayout}>
+        <div className={className('panel-body', Style.v2ScreenStage)}>
+          {hasImage ? (
+            <LunaImageViewer
+              className={undefined}
+              image={image!.url}
+              onCreate={(viewer) => (imageViewerRef.current = viewer)}
+            />
+          ) : (
+            <div className={Style.v2ScreenEmpty}>
+              <h2>屏幕</h2>
+              <p>{store.device ? '点击截取当前画面' : t('deviceNotConnected')}</p>
+              <button
+                type="button"
+                className={Style.v2ScreenCapture}
+                disabled={!store.device}
+                onClick={recapture}
+              >
+                {t('recapture')}
+              </button>
+            </div>
+          )}
+        </div>
+        <aside className={Style.v2ScreenSide}>
+          <h3 className={Style.v2ScreenSideTitle}>截图信息</h3>
+          <dl className={Style.v2ScreenMeta}>
+            <dt>状态</dt>
+            <dd>{hasImage ? '已截取' : '未截取'}</dd>
+            <dt>分辨率</dt>
+            <dd>{hasImage ? image!.width + ' x ' + image!.height : '—'}</dd>
+            <dt>大小</dt>
+            <dd>{hasImage ? fileSize(image!.size) : '—'}</dd>
+            <dt>设备</dt>
+            <dd>{store.device ? store.device.name : t('deviceNotConnected')}</dd>
+          </dl>
+          <div className={Style.v2ScreenActions}>
+            <button
+              type="button"
+              className={Style.v2ScreenAction}
+              disabled={!store.device}
+              onClick={recapture}
+            >
+              {t('recapture')}
+            </button>
+            <button
+              type="button"
+              className={Style.v2ScreenAction}
+              disabled={!hasImage}
+              onClick={save}
+            >
+              {t('save')}
+            </button>
+            <button
+              type="button"
+              className={Style.v2ScreenAction}
+              disabled={!hasImage}
+              onClick={copy}
+            >
+              复制图像
+            </button>
+          </div>
+        </aside>
+      </div>
     </div>
   )
+
 })

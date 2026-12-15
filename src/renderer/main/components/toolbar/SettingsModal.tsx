@@ -66,7 +66,7 @@ export default observer(function SettingsModal(props: IModalProps) {
   return createPortal(
     <LunaModal
       title={t('settings')}
-      width={400}
+      width={520}
       visible={props.visible}
       onClose={props.onClose}
     >
@@ -127,6 +127,32 @@ export default observer(function SettingsModal(props: IModalProps) {
           onClick={() => main.relaunch()}
         />
         <LunaSettingSeparator />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title="终端" />
+        <LunaSettingMarkdown
+          markdown="终端字体、历史与快捷命令可在终端页内调整；同屏调试开关保存在本地。"
+        />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title="日志" />
+        <LunaSettingMarkdown
+          markdown="Logcat 与内核日志共享筛选关键字与导出场锁定设备。现场导出从日志页右侧抽屉发起。"
+        />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title="性能采集" />
+        <LunaSettingMarkdown
+          markdown="性能页按概览 / CPU / 电池 / 显示等子页采样；无设备时不发起采集。"
+        />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title="文件传输" />
+        <LunaSettingMarkdown
+          markdown="文件页左侧提供常用路径；传输队列显示在底部。"
+        />
+        <LunaSettingSeparator />
+        <LunaSettingTitle title="快捷键" />
+        <LunaSettingMarkdown
+          markdown="Ctrl/Cmd+K 命令面板。终端内可开关同屏调试与命令抽屉。"
+        />
+        <LunaSettingSeparator />
         <LunaSettingTitle title={t('data')} />
         <LunaSettingMarkdown markdown={t('exportManifest')} />
         <LunaSettingButton
@@ -141,7 +167,10 @@ export default observer(function SettingsModal(props: IModalProps) {
           description={t('importConfigReplace')}
           onClick={() => void handleImport('replace')}
         />
-      </LunaSetting>
+      <LunaSettingSeparator />
+        <LunaSettingTitle title="关于" />
+        <LunaSettingMarkdown markdown="AYA 重制版 · 面向 Android BSP / 驱动调试。" />
+        </LunaSetting>
     </LunaModal>,
     document.body
   )

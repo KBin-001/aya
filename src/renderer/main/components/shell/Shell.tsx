@@ -70,7 +70,7 @@ interface IShell {
 export default observer(function Shell() {
   const [shells, setShells] = useState<Array<IShell>>([])
   const [commandPaletteVisible, setCommandPaletteVisible] = useState(false)
-  const [drawerOpen, setDrawerOpen] = useState(true)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const [selectedShell, setSelectedShell] = useState<IShell>()
   const [history, setHistory] = useState<string[]>([])
   const [favorites, setFavorites] = useState<string[]>([])
@@ -182,6 +182,13 @@ export default observer(function Shell() {
       /* ignore */
     }
   }, [])
+
+
+  useEffect(() => {
+    if (logSession.exportDrawerOpen && !logPanelVisible) {
+      setLogPanelVisible(true)
+    }
+  }, [logSession.exportDrawerOpen])
 
   useEffect(() => {
     if (!drawerOpen || !focusDrawerSearch.current) {

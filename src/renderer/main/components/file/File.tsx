@@ -589,7 +589,18 @@ export default observer(function File() {
         <LunaSplitPaneItem minSize={200} weight={100 - file.transferWeight}>
           <LunaSplitPane onResize={(weights) => file.set('weights', weights)}>
             <LunaSplitPaneItem minSize={400} weight={file.weights[0]}>
-              <div
+              <div className={Style.v2FileLayout}>
+          <aside className={Style.v2FileRail}>
+            <div className={Style.v2FileRailTitle}>快捷位置</div>
+            <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/sdcard') }}>/sdcard</button>
+            <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/data') }}>/data</button>
+            <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/data/local/tmp') }}>/data/local/tmp</button>
+            <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/vendor') }}>/vendor</button>
+            <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/system') }}>/system</button>
+          </aside>
+          <div className={Style.v2FileMain}>
+            <div className={Style.v2FileBreadcrumb}>{path || '/'}</div>
+            <div
                 onDrop={onDrop}
                 onDragEnter={() => {
                   draggingRef.current++
@@ -644,6 +655,8 @@ export default observer(function File() {
                   }}
                 />
               </div>
+          </div>
+        </div>
             </LunaSplitPaneItem>
             <LunaSplitPaneItem
               minSize={180}

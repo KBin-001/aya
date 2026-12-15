@@ -1,9 +1,4 @@
 import { observer } from 'mobx-react-lite'
-import LunaToolbar, {
-  LunaToolbarSelect,
-  LunaToolbarSeparator,
-  LunaToolbarSpace,
-} from 'luna-toolbar/react'
 import LunaLogcat from 'luna-logcat/react'
 import Logcat from 'luna-logcat'
 import map from 'licia/map'
@@ -19,11 +14,11 @@ import download from 'licia/download'
 import toStr from 'licia/toStr'
 import { t } from 'common/util'
 import { IMtkLogCaptureResult, IpcLogSource } from 'common/types'
-import ToolbarIcon from 'share/renderer/components/ToolbarIcon'
 import contextMenu from 'share/renderer/lib/contextMenu'
 import { notify } from 'share/renderer/lib/util'
 import LunaModal from 'luna-modal'
 import Style from './Logcat.module.scss'
+import LogSceneExportDrawer from './LogSceneExportDrawer'
 import className from 'licia/className'
 
 const KERNEL_FILTERS = [
@@ -195,6 +190,7 @@ export default observer(function Logcat() {
 
   useEffect(() => {
     function onLogcatEntries(id: string, entries: any[]) {
+      if (entries?.length) logSession.append(entries)
       if (logcatIdRef.current !== id) {
         return
       }
@@ -494,189 +490,131 @@ export default observer(function Logcat() {
   }
 
   return (
-    <div className="panel-with-toolbar aya-v2-logcat" data-testid="logcat-page">
-      <LunaToolbar
-        className="panel-toolbar"
-        onChange={(key, val) => {
-          switch (key) {
-            case 'source':
-              onSourceChange(val)
-              break
-            case 'view':
-              viewUserSetRef.current = true
-              setView(val)
-              break
-            case 'priority':
-              setFilter({
-                ...filterRef.current,
-                priority: toNum(val),
-              })
-              break
-          }
-        }}
-      >
-        <LunaToolbarSelect
-          keyName="source"
+    <div className={className(Style.v2LogPage, 'aya-v2-logcat')} data-testid="logcat-page">
+      <div className={Style.v2LogChrome}>
+        <div className={Style.v2LogTabs} role="tablist">
+          <button
+            type="button"
+            role="tab"
+            className={className(Style.v2LogTab, {
+              [Style.v2LogTabActive]: source === 'logcat',
+            })}
+            aria-selected={source === 'logcat'}
+            disabled={!device}
+            onClick={() => onSourceChange('logcat')}
+          >
+            Logcat
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className={className(Style.v2LogTab, {
+              [Style.v2LogTabActive]: source === 'kernel' || source === 'mtklog',
+            })}
+            aria-selected={source === 'kernel' || source === 'mtklog'}
+            disabled={!device}
+            onClick={() => onSourceChange('kernel')}
+          >
+            {t('shellChrome.kernelLog')}
+          </button>
+        </div>
+        <input
+          className={Style.v2LogSearch}
+          placeholder={t('shellChrome.search')}
+          value={kernelLike ? kernelKeyword : filter.tag || ''}
           disabled={!device}
-          value={source}
-          options={{
-            Logcat: 'logcat',
-            Kernel: 'kernel',
-            'MTK Log': 'mtklog',
+          onChange={(e) => {
+            const val = e.target.value
+            if (kernelLike) {
+              setKernelKeyword(val)
+            } else {
+              setFilter({ ...filterRef.current, tag: val })
+            }
           }}
         />
-        <LunaToolbarSeparator />
-        {source === 'mtklog' ? (
-          <>
-            <LunaToolbarSpace />
-          </>
-        ) : (
-          <>
-            <LunaToolbarSelect
-              keyName="view"
-              disabled={!device}
-              value={view}
-              options={{
-                [t('standardView')]: 'standard',
-                [t('compactView')]: 'compact',
-              }}
-            />
-            <LunaToolbarSeparator />
-            <LunaToolbarSelect
-              keyName="priority"
-              disabled={!device}
-              value={toStr(filter.priority || 2)}
-              options={{
-                VERBOSE: '2',
-                DEBUG: '3',
-                INFO: '4',
-                WARNING: '5',
-                ERROR: '6',
-              }}
-            />
-            {source === 'logcat' && (
-              <>
-                <FilterInput
-                  placeholder={t('package')}
-                  value={filter.package || ''}
-                  onChange={(val) =>
-                    setFilter({
-                      ...filterRef.current,
-                      package: val,
-                    })
-                  }
-                />
-                <FilterInput
-                  placeholder={t('tag')}
-                  value={filter.tag || ''}
-                  onChange={(val) =>
-                    setFilter({
-                      ...filterRef.current,
-                      tag: val,
-                    })
-                  }
-                />
-              </>
-            )}
-            <LunaToolbarSpace />
-            <ToolbarIcon
-              icon="save"
-              title={t('save')}
-              onClick={save}
-              disabled={!device}
-            />
-            <LunaToolbarSeparator />
-            <ToolbarIcon
-              icon="soft-wrap"
-              state={softWrap ? 'hover' : ''}
-              title={t('softWrap')}
-              onClick={() => setSoftWrap(!softWrap)}
-            />
-            <ToolbarIcon
-              icon="scroll-end"
-              title={t('scrollToEnd')}
-              onClick={() => logcatRef.current?.scrollToEnd()}
-              disabled={!device}
-            />
-            <ToolbarIcon
-              icon="reset"
-              title={t('restart')}
-              onClick={() => {
-                if (logcatIdRef.current) {
-                  main.closeLogcat(logcatIdRef.current)
-                  clear()
-                }
-                if (device) {
-                  main.openLogcat(device.id, source).then((id) => {
-                    updateLogcatId(id)
-                  })
-                }
-              }}
-              disabled={!device}
-            />
-            <ToolbarIcon
-              icon={paused ? 'play' : 'pause'}
-              title={t(paused ? 'resume' : 'pause')}
-              onClick={() => {
-                if (paused) {
-                  main.resumeLogcat(logcatIdRef.current)
-                } else {
-                  main.pauseLogcat(logcatIdRef.current)
-                }
-                setPaused(!paused)
-              }}
-              disabled={!device}
-            />
-            <LunaToolbarSeparator />
-            <ToolbarIcon
-              icon="delete"
-              title={t('clear')}
-              onClick={clear}
-              disabled={!device}
-            />
-          </>
-        )}
-      </LunaToolbar>
+        <div className={Style.v2LogActions}>
+          <select
+            className={Style.v2LogBtn}
+            disabled={!device || kernelLike}
+            value={toStr(filter.priority || 2)}
+            onChange={(e) =>
+              setFilter({
+                ...filterRef.current,
+                priority: toNum(e.target.value),
+              })
+            }
+            title="Priority"
+          >
+            <option value="2">VERBOSE</option>
+            <option value="3">DEBUG</option>
+            <option value="4">INFO</option>
+            <option value="5">WARNING</option>
+            <option value="6">ERROR</option>
+          </select>
+          <button
+            type="button"
+            className={Style.v2LogBtn}
+            disabled={!device}
+            onClick={() => setSoftWrap(!softWrap)}
+          >
+            {t('softWrap')}
+          </button>
+          <button
+            type="button"
+            className={Style.v2LogBtn}
+            disabled={!device}
+            onClick={() => {
+              if (paused) main.resumeLogcat(logcatIdRef.current)
+              else main.pauseLogcat(logcatIdRef.current)
+              setPaused(!paused)
+            }}
+          >
+            {t(paused ? 'resume' : 'pause')}
+          </button>
+          <button
+            type="button"
+            className={Style.v2LogBtn}
+            disabled={!device}
+            onClick={() => {
+              if (logcatIdRef.current) {
+                main.closeLogcat(logcatIdRef.current)
+                clear()
+              }
+              if (device) {
+                main.openLogcat(device.id, source).then((id) => updateLogcatId(id))
+              }
+            }}
+          >
+            {t('restart')}
+          </button>
+          <button
+            type="button"
+            className={Style.v2LogExportBtn}
+            disabled={!device}
+            onClick={() => {
+              if (device) logSession.openExportDrawer(device.id)
+            }}
+          >
+            {t('exportScene')}
+          </button>
+        </div>
+      </div>
+
       {source === 'mtklog' && (
         <div className={Style.mtkBar}>
           <button
             className={Style.mtkButton}
             disabled={!device || mtkRunning}
             onClick={startMtkCapture}
-            title={
-              '\u5148 adb root \u62ff\u6700\u9ad8\u6743\u9650\uff0c\u7136\u540e\u5b9e\u65f6\u5c55\u793a\u5185\u6838\u65e5\u5fd7'
-            }
           >
-            {'\u5f00\u59cb\u91c7\u96c6'}
+            开始采集
           </button>
           <button
             className={Style.mtkButton}
             disabled={!device || !mtkRunning}
             onClick={stopMtkExport}
           >
-            {'\u505c\u6b62\u5e76\u5bfc\u51fa'}
-          </button>
-          <button
-            className={Style.mtkButton}
-            disabled={!mtkResult}
-            onClick={openMtkDir}
-          >
-            {'\u6253\u5f00\u76ee\u5f55'}
-          </button>
-          <button
-            className={Style.mtkButton}
-            onClick={async () => {
-              const dir = await LunaModal.prompt(
-                'MTK \u65e5\u5fd7\u4fdd\u5b58\u8def\u5f84',
-                mtkOutputDir
-              )
-              if (dir) {
-                setMtkOutputDir(dir)
-                localStorage.setItem(MTK_LOG_OUTPUT_DIR_STORAGE_KEY, dir)
-              }
-            }}
-          >
-            {mtkOutputDir}
+            停止并导出
           </button>
           <span style={{ flex: 1 }} />
           <span
@@ -687,16 +625,17 @@ export default observer(function Logcat() {
           />
           <span className={Style.mtkBarStatus}>
             {mtkRunning
-              ? mtkStatus || '\u91c7\u96c6\u4e2d...'
+              ? mtkStatus || '采集中...'
               : mtkResult
-                ? `\u5df2\u5bfc\u51fa: ${mtkResult.outputDir}`
-                : mtkStatus || '\u672a\u5f00\u59cb'}
+                ? '已导出: ' + mtkResult.outputDir
+                : mtkStatus || '未开始'}
           </span>
         </div>
       )}
+
       {kernelLike && (
         <div className={Style.kernelFilters}>
-          <span>{'\u5feb\u6377\u7b5b\u9009'}</span>
+          <span>快捷筛选</span>
           {map(KERNEL_FILTERS, ([title, keyword]) => (
             <button
               key={title}
@@ -708,34 +647,58 @@ export default observer(function Logcat() {
               {title}
             </button>
           ))}
-          <FilterInput
-            placeholder={'\u5185\u5bb9\u5173\u952e\u5b57'}
-            value={kernelKeyword}
-            onChange={setKernelKeyword}
-          />
           <button
             className={!kernelKeyword ? Style.active : ''}
             onClick={() => setKernelKeyword('')}
           >
-            {'\u5168\u90e8'}
+            全部
           </button>
         </div>
       )}
-      <div
-        className={className('panel-body', Style.logcatBody)}
-        tabIndex={0}
-        onKeyDown={onLogcatKeyDown}
-        onDoubleClick={onLogcatDoubleClick}
-      >
-        <LunaLogcat
-          className={Style.logcat}
-          maxNum={10000}
-          filter={logcatFilter}
-          wrapLongLines={softWrap}
-          onContextMenu={onContextMenu}
-          view={view}
-          onCreate={(logcat) => (logcatRef.current = logcat)}
-        />
+
+      <div className={Style.v2LogBodyWrap}>
+        <div className={Style.v2LogMain}>
+          <div
+            className={className('panel-body', Style.logcatBody)}
+            tabIndex={0}
+            onKeyDown={onLogcatKeyDown}
+            onDoubleClick={onLogcatDoubleClick}
+          >
+            <LunaLogcat
+              className={Style.logcat}
+              maxNum={10000}
+              filter={logcatFilter}
+              wrapLongLines={softWrap}
+              onContextMenu={onContextMenu}
+              view={view}
+              onCreate={(logcat) => (logcatRef.current = logcat)}
+            />
+          </div>
+          <div className={Style.v2LogFooter}>
+            <label>
+              <input
+                type="checkbox"
+                checked={logSession.follow}
+                onChange={(e) => logSession.setFollow(e.target.checked)}
+              />{' '}
+              自动跟随
+            </label>
+            <button
+              type="button"
+              className={Style.v2LogBtn}
+              onClick={() => {
+                store.setShellDualDebug(true)
+                store.selectPanel('shell')
+              }}
+            >
+              在终端中查看
+            </button>
+            <span style={{ marginLeft: 'auto' }}>
+              {device ? device.name : t('deviceNotConnected')}
+            </span>
+          </div>
+        </div>
+        <LogSceneExportDrawer />
       </div>
     </div>
   )

@@ -1,22 +1,107 @@
 .container {
   height: 100%;
-  :global(.panel-body) {
-    background-color: var(--color-bg-container-darker);
-  }
   :global(.luna-image-viewer) {
     overflow: hidden;
   }
 }
 
-
-
 .v2Screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: #ffffff;
+  color: #181d25;
+
   :global(.panel-toolbar) {
+    min-height: 44px;
+    padding: 0 12px;
     background: #f7f8fa;
     border-bottom: 1px solid #e5e7eb;
   }
-  :global(.panel-body) {
-    background: #f5f6f8 !important;
+}
+
+.v2ScreenLayout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.v2ScreenStage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f6f8;
+  position: relative;
+}
+
+.v2ScreenEmpty {
+  text-align: center;
+  color: #667085;
+  h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #181d25;
   }
+  p { margin: 0 0 14px; font-size: 13px; }
+}
+
+.v2ScreenCapture {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.v2ScreenSide {
+  flex: 0 0 260px;
+  width: 260px;
+  border-left: 1px solid #e5e7eb;
+  background: #f7f8fa;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.v2ScreenSideTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.v2ScreenMeta {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px 10px;
+  font-size: 12px;
+  dt { color: #8a94a3; }
+  dd { margin: 0; color: #181d25; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+}
+
+.v2ScreenActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.v2ScreenAction {
+  height: 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #181d25;
+  font-size: 13px;
+  cursor: pointer;
+  &:hover { background: #eff1f4; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
 }

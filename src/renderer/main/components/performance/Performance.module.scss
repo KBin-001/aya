@@ -865,3 +865,15 @@
   font-size: 18px;
   font-weight: 650;
 }
+
+/* V2: reduce overview card clutter */
+.v2PerfDense {
+  .card {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fff;
+  }
+}
+
