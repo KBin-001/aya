@@ -322,7 +322,7 @@
 .paletteBackdrop {
   position: absolute;
   inset: 0;
-  z-index: 40;
+  z-index: 60;
   background: rgba(24, 29, 37, 0.18);
   display: grid;
   place-items: start center;
@@ -491,4 +491,65 @@
   height: 1px;
   margin: 6px 8px;
   background: var(--aya-border);
+}
+
+
+.aliasPopover {
+  position: absolute;
+  top: calc(var(--aya-topbar-height) - 6px);
+  left: 18px;
+  z-index: 50;
+  width: 320px;
+  padding: 14px;
+  border: 1px solid var(--aya-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--aya-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aliasTitle {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--aya-text-primary);
+}
+
+.aliasInput {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--aya-border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  &:focus { border-color: var(--aya-accent); }
+}
+
+.aliasActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.aliasBtn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--aya-border);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.aliasBtnPrimary {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--aya-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }

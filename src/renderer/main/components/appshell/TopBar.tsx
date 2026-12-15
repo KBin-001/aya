@@ -53,6 +53,8 @@ export default observer(function TopBar(props: {
   const { device, devices } = store
   const [menuOpen, setMenuOpen] = useState(false)
   const [aliasTick, setAliasTick] = useState(0)
+  const [aliasOpen, setAliasOpen] = useState(false)
+  const [aliasDraft, setAliasDraft] = useState('')
   const chipRef = useRef<HTMLButtonElement>(null)
   const status = statusInfo(device)
 
@@ -87,11 +89,11 @@ export default observer(function TopBar(props: {
         onContextMenu={(e) => {
           if (!device) return
           e.preventDefault()
-          const serial = device.serialno || device.id
-          const next = window.prompt('设备别名', getDeviceAlias(serial) || device.name || '')
-          if (next === null) return
-          setDeviceAlias(serial, next)
-          setAliasTick((n) => n + 1)
+          setMenuOpen(false)
+          setAliasDraft(
+            getDeviceAlias(device.serialno || device.id) || device.name || ''
+          )
+          setAliasOpen(true)
         }}
       >
         <NavIcon
@@ -167,6 +169,58 @@ export default observer(function TopBar(props: {
         <NavIcon name="monitor" size={16} />
       </button>
 
+      {aliasOpen && device && (
+        <div className={Style.aliasPopover} role="dialog" aria-label="设备别名">
+          <div className={Style.aliasTitle}>设备别名</div>
+          <input
+            className={Style.aliasInput}
+            value={aliasDraft}
+            autoFocus
+            placeholder={device.name || device.id}
+            onChange={(e) => setAliasDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                setDeviceAlias(device.serialno || device.id, aliasDraft)
+                setAliasTick((n) => n + 1)
+                setAliasOpen(false)
+              } else if (e.key === 'Escape') {
+                setAliasOpen(false)
+              }
+            }}
+          />
+          <div className={Style.aliasActions}>
+            <button
+              type="button"
+              className={Style.aliasBtn}
+              onClick={() => {
+                setDeviceAlias(device.serialno || device.id, '')
+                setAliasTick((n) => n + 1)
+                setAliasOpen(false)
+              }}
+            >
+              清除
+            </button>
+            <button
+              type="button"
+              className={Style.aliasBtn}
+              onClick={() => setAliasOpen(false)}
+            >
+              取消
+            </button>
+            <button
+              type="button"
+              className={Style.aliasBtnPrimary}
+              onClick={() => {
+                setDeviceAlias(device.serialno || device.id, aliasDraft)
+                setAliasTick((n) => n + 1)
+                setAliasOpen(false)
+              }}
+            >
+              保存
+            </button>
+          </div>
+        </div>
+      )}
       {menuOpen && (
         <div id="aya-device-menu" className={Style.deviceMenu} role="menu">
           {isEmpty(devices) && (

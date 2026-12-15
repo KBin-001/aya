@@ -81,6 +81,21 @@ export default observer(function File() {
     go('/')
   }, [])
 
+  // aya-file-resize: Luna FileList measures once; refill after panel/layout changes.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      window.dispatchEvent(new Event('resize'))
+      try {
+        const fl = fileListRef.current as { fit?: () => void; update?: () => void } | null
+        fl?.fit?.()
+        fl?.update?.()
+      } catch {
+        /* ignore */
+      }
+    }, 80)
+    return () => window.clearTimeout(id)
+  }, [device?.id, path, file.listView, file.showPreview, file.showTransfer])
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => handlersRef.current.keydown(e)
 
@@ -589,7 +604,7 @@ export default observer(function File() {
         <LunaSplitPaneItem minSize={200} weight={100 - file.transferWeight}>
           <LunaSplitPane onResize={(weights) => file.set('weights', weights)}>
             <LunaSplitPaneItem minSize={400} weight={file.weights[0]}>
-              <div className={Style.v2FileLayout}>
+              <div className={Style.v2FileLayout} data-testid="file-layout" style={{ height: '100%', minHeight: 0 }}>
           <aside className={Style.v2FileRail}>
             <div className={Style.v2FileRailTitle}>快捷位置</div>
             <button type="button" className={Style.v2FileRailItem} onClick={() => { void go('/sdcard') }}>/sdcard</button>
@@ -620,7 +635,7 @@ export default observer(function File() {
                     setDropHighlight(true)
                   }
                 }}
-                className={className('panel-body', {
+                className={className('panel-body', Style.fileListFill, {
                   [Style.highlight]: dropHighlight,
                 })}
               >

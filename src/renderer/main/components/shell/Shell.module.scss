@@ -1398,9 +1398,9 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 8px 12px;
+  padding: 0;
   font-family: theme.$font-family-code;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--shell-muted);
   white-space: pre-wrap;
 }
@@ -1497,7 +1497,7 @@
 
 .logDockTableHead {
   display: grid;
-  grid-template-columns: 110px 36px 72px 1fr;
+  grid-template-columns: 118px 40px 88px minmax(0, 1fr);
   gap: 8px;
   padding: 4px 12px;
   border-bottom: 1px solid var(--shell-border);
@@ -1510,7 +1510,7 @@
 
 .logLine {
   display: grid;
-  grid-template-columns: 110px 36px 72px 1fr;
+  grid-template-columns: 118px 40px 88px minmax(0, 1fr);
   gap: 8px;
   padding: 2px 12px;
   min-height: 22px;

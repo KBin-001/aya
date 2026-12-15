@@ -671,6 +671,12 @@ useEffect(() => {
 
       <div className={Style.v2LogBodyWrap}>
         <div className={Style.v2LogMain}>
+          <div className={Style.v2LogTableHead} aria-hidden>
+            <span>时间</span>
+            <span>级别</span>
+            <span>来源</span>
+            <span>消息</span>
+          </div>
           <div
             className={className('panel-body', Style.logcatBody)}
             tabIndex={0}

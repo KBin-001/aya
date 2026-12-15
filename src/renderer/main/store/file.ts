@@ -6,9 +6,9 @@ import now from 'licia/now'
 import splitPath from 'licia/splitPath'
 
 export class File {
-  listView = false
+  listView = true
   showTransfer = false
-  showPreview = true
+  showPreview = false
   weights = [70, 30]
   transferWeight = 30
   transfers: Transfer[] = []

@@ -140,3 +140,50 @@
     transform: translateX(18px);
   }
 }
+
+
+/* round2b settings */
+.page {
+  :global(.luna-setting) {
+    max-width: 720px;
+  }
+  :global(.luna-setting-item) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: center;
+    min-height: 64px;
+    padding: 14px 0 !important;
+  }
+  :global(.luna-setting-title) {
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #181d25 !important;
+  }
+  :global(.luna-setting-desc) {
+    grid-column: 1;
+    font-size: 12.5px !important;
+    color: #8a94a3 !important;
+    line-height: 1.45;
+  }
+  :global(.luna-setting-control) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+  }
+  :global(select) {
+    appearance: none !important;
+    min-width: 180px;
+    height: 34px !important;
+    padding: 0 32px 0 12px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    font-size: 13.5px !important;
+    color: #181d25 !important;
+    box-shadow: none !important;
+  }
+}

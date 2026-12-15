@@ -136,3 +136,10 @@
 .aya-v2 .luna-logcat-theme-light .luna-logcat-V .luna-logcat-message {
   color: #344054 !important;
 }
+
+
+/* luna-logcat-pid round2b */
+.aya-v2 .luna-logcat-pid,
+.aya-v2 .luna-logcat-package {
+  display: none !important;
+}

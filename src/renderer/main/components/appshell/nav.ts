@@ -82,8 +82,11 @@ export function serialTail(serialOrId: string, len = 4): string {
 }
 
 export function deviceLabel(name: string, serialOrId: string): string {
-  const n = name || serialOrId || 'Device'
-  return n + ' ' + serialTail(serialOrId)
+  const n = (name || serialOrId || 'Device').trim()
+  const tail = serialTail(serialOrId)
+  const digits = tail.replace(/^•+/, '')
+  if (!serialOrId || n.endsWith(digits) || n.includes(tail)) return n
+  return n + ' · ' + tail
 }
 
 

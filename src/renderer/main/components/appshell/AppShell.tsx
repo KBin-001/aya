@@ -18,6 +18,7 @@ export default observer(function AppShell(props: PropsWithChildren) {
       const isK = e.key.toLowerCase() === 'k'
       if ((e.ctrlKey || e.metaKey) && isK) {
         e.preventDefault()
+        setSettingsOpen(false)
         setPaletteOpen((v) => !v)
       }
     }
@@ -38,7 +39,10 @@ export default observer(function AppShell(props: PropsWithChildren) {
         settingsOpen={settingsOpen}
       />
       <TopBar
-        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenPalette={() => {
+          setSettingsOpen(false)
+          setPaletteOpen(true)
+        }}
         overviewPlatform={store.devicePlatformHint || undefined}
       />
       <div className={Style.main}>{props.children}</div>

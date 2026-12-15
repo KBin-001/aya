@@ -69,6 +69,11 @@
 
 .logcatBody {
   outline: none;
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+  display: flex;
+  flex-direction: column;
 }
 
 .logcat {
@@ -551,4 +556,80 @@
   :global(.luna-logcat-theme-light .luna-logcat-V .luna-logcat-message) {
     color: #344054 !important;
   }
+}
+
+
+/* round2b log columns */
+.v2LogTableHead {
+  display: grid;
+  grid-template-columns: 168px 40px 120px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafbfc;
+  color: #8a94a3;
+  font-size: 12px;
+  font-weight: 650;
+  flex: none;
+}
+
+.v2LogPage {
+  :global(.luna-logcat-pid),
+  :global(.luna-logcat-package) {
+    display: none !important;
+  }
+
+  :global(.luna-logcat-entry) {
+    display: grid !important;
+    grid-template-columns: 168px 40px 120px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 0 12px !important;
+  }
+
+  :global(.luna-logcat-date),
+  :global(.luna-logcat-priority),
+  :global(.luna-logcat-tag),
+  :global(.luna-logcat-message) {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.luna-logcat-date) {
+    font-variant-numeric: tabular-nums;
+    color: #98a2b3 !important;
+  }
+
+  :global(.luna-logcat-priority) {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  :global(.luna-logcat-tag) {
+    color: #667085 !important;
+  }
+
+  :global(.luna-logcat-message) {
+    color: #344054 !important;
+    white-space: nowrap;
+  }
+
+  :global(.luna-logcat-wrap-long-lines .luna-logcat-message),
+  :global(.luna-logcat.luna-logcat-wrap-long-lines .luna-logcat-message) {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+  }
+
+  /* Luna DOM order is date, pid, package, tag, priority, message — reorder visually */
+  :global(.luna-logcat-date) { grid-column: 1; }
+  :global(.luna-logcat-priority) { grid-column: 2; }
+  :global(.luna-logcat-tag) { grid-column: 3; }
+  :global(.luna-logcat-message) { grid-column: 4; }
 }

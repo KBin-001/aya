@@ -6,12 +6,13 @@
 }
 
 .page {
-  max-width: 1080px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: var(--aya-page-pad, 28px) var(--aya-page-pad, 28px) 40px;
+  padding: 24px 28px 32px;
   display: flex;
   flex-direction: column;
-  gap: var(--aya-section-gap, 24px);
+  gap: 20px;
+  min-height: auto;
 }
 
 .brandLine {
@@ -187,8 +188,8 @@
 .actionBar {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px 0 8px;
+  gap: 2px;
+  padding: 2px 0 12px;
   border-bottom: 1px solid var(--aya-border-subtle, #eef0f3);
 }
 
@@ -196,13 +197,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 12px;
-  border: 0;
+  height: 36px;
+  padding: 0 14px;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none;
   border-radius: 8px;
   background: transparent;
   color: var(--aya-text-secondary);
-  font-size: 13.5px;
+  font-size: 14px;
   cursor: pointer;
   transition: background var(--aya-motion-hover), color var(--aya-motion-hover);
   &:hover {
@@ -224,8 +227,9 @@
   gap: 12px;
   h2 {
     margin: 0;
-    font-size: var(--aya-font-size-section, 17px);
+    font-size: 18px;
     font-weight: 650;
+    color: var(--aya-text-primary);
   }
 }
 
@@ -326,11 +330,11 @@
 }
 
 .propGroupTitle {
-  margin: 0 0 6px;
-  font-size: 12.5px;
+  margin: 0 0 8px;
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: 0.02em;
-  color: var(--aya-text-muted);
+  letter-spacing: 0.01em;
+  color: var(--aya-text-secondary);
   text-transform: none;
 }
 
@@ -364,12 +368,12 @@
 }
 
 .propLabel {
-  font-size: 13px;
-  color: var(--aya-text-muted);
+  font-size: 13.5px;
+  color: #667085;
 }
 
 .propValue {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--aya-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
