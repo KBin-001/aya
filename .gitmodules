@@ -1,6 +1,7 @@
 [submodule "src/share"]
 	path = src/share
-	url = https://github.com/liriliri/electron-share.git
+	url = https://github.com/KBin-001/electron-share.git
+	branch = kaibin-lab
 [submodule "src/renderer/icon"]
 	path = src/renderer/icon
 	url = https://github.com/liriliri/icon-share.git
