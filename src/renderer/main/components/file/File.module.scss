@@ -130,27 +130,47 @@
 }
 
 .v2File {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
+  /* 覆盖全局 .panel-with-toolbar 的 31px 固定预留，工具栏改为正常文档流参与高度计算 */
+  padding-top: 0 !important;
+  overflow: hidden;
   background: #ffffff;
   color: #181d25;
 
   :global(.panel-toolbar) {
+    /* 工具栏在普通文档流中占位，不再绝对定位覆盖内容，也不依赖固定 padding-top。
+       这样工具栏真实高度（含路径栏/内边距）变化时，下方分屏区域会自动收缩。 */
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
     display: flex;
     align-items: center;
+    flex: none !important;
+    flex-wrap: nowrap;
     gap: 8px;
-    min-height: 44px;
-    padding: 0 12px;
+    width: 100%;
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 8px 12px !important;
+    overflow: hidden !important;
+    z-index: 2;
     background: #f7f8fa;
     border-bottom: 1px solid #e5e7eb;
-    flex: none;
   }
 
   :global(.luna-split-pane) {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     height: 100% !important;
+  }
+
+  /* 根分屏占满工具栏剩余高度；内部嵌套分屏仍保持原有 100% 尺寸规则 */
+  > :global(.luna-split-pane) {
+    height: auto !important;
   }
 
   :global(.luna-split-pane-item) {
@@ -313,10 +333,14 @@
 }
 
 .v2File {
-  :global(.luna-split-pane),
   :global(.luna-split-pane-item) {
     height: 100% !important;
     min-height: 0 !important;
+  }
+
+  > :global(.luna-split-pane) {
+    /* 根分屏高度交给 flex 计算，避免工具栏高度变化时撑出容器 */
+    height: auto !important;
   }
 }
 
