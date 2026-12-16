@@ -75,6 +75,8 @@ import mainObj from 'share/preload/main'
 import { invoke } from 'share/preload/util'
 
 export default Object.assign(mainObj, {
+  // 查询 ADB 路径校验结果及实际回退路径，供设置页显示提示。
+  getAdbPathStatus: invoke('getAdbPathStatus'),
   getDevices: invoke<IpcGetDevices>('getDevices'),
   getMockInfo: invoke<IpcGetMockInfo>('getMockInfo'),
   mockSetConnected: invoke<IpcMockSetConnected>('mockSetConnected'),

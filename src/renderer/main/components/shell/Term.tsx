@@ -50,8 +50,18 @@ export default observer(function Term(props: ITermProps) {
   const reportedStatusRef = useRef<ShellStatus | undefined>(undefined)
   const metadataOnPromptRef = useRef(false)
   const listenersRef = useRef<Array<{ dispose: () => void }>>([])
+  const reconnectTimerRef = useRef<number | null>(null)
+  const activeDeviceIdRef = useRef('')
 
-  const { device } = store
+  // 只有真正在线且未处于断线标记的设备才允许创建终端会话；
+  // 离线、未授权或旧设备记录统一视为“没有可用设备”。
+  const { device, disconnectedDeviceId } = store
+  const connected =
+    !!device &&
+    disconnectedDeviceId !== device.id &&
+    (device.type === 'device' || device.type === 'emulator')
+  const connectedDeviceId = connected ? device.id : ''
+  activeDeviceIdRef.current = connectedDeviceId
   historyRef.current = props.history
 
   useEffect(() => {
@@ -97,10 +107,26 @@ export default observer(function Term(props: ITermProps) {
       writeOutput(data)
     }
     const offShellData = main.on('shellData', onShellData)
+    // 终端会话意外断开时提示用户；如果设备仍标记在线，延迟 1 秒自动重建一次会话。
     const offShellClose = main.on('shellClose', (id: string) => {
-      if (sessionIdRef.current === id) {
-        disposeShellListeners()
-        setSessionId('')
+      if (sessionIdRef.current !== id) {
+        return
+      }
+      disposeShellListeners()
+      setSessionId('')
+      if (activeDeviceIdRef.current) {
+        writeNotice('终端会话已断开，正在重连…')
+        if (reconnectTimerRef.current !== null) {
+          window.clearTimeout(reconnectTimerRef.current)
+        }
+        reconnectTimerRef.current = window.setTimeout(() => {
+          reconnectTimerRef.current = null
+          if (!disposedRef.current && activeDeviceIdRef.current) {
+            setRestart((value) => value + 1)
+          }
+        }, 1000)
+      } else {
+        writeNotice('终端会话已断开。')
       }
     })
     const osc = term.parser.registerOscHandler(633, (data) => {
@@ -117,6 +143,10 @@ export default observer(function Term(props: ITermProps) {
     return () => {
       disposedRef.current = true
       outputBufferRef.current = []
+      if (reconnectTimerRef.current !== null) {
+        window.clearTimeout(reconnectTimerRef.current)
+        reconnectTimerRef.current = null
+      }
       offShellData()
       offShellClose()
       osc.dispose()
@@ -126,14 +156,22 @@ export default observer(function Term(props: ITermProps) {
     }
   }, [])
 
-  // The shell session is tied to the device, but the terminal itself is not:
-  // when the device disconnects only the dead session is dropped, so everything
-  // already on screen stays readable (and is still there after reconnecting).
-  // The table is only cleared when the app exits or the tab is closed.
+  // 终端会话绑定“可用设备”而不是终端界面本身：
+  // 设备断开只销毁失效会话，屏幕上的历史输出保留；设备恢复（含同序列号重连）后自动重建。
+  // 只有退出应用或关闭标签页时才真正清空终端。
   useEffect(() => {
-    const deviceId = device ? device.id : ''
+    const deviceId = connectedDeviceId
     const term = termRef.current
-    if (!term || !deviceId) {
+    if (!term) {
+      return
+    }
+    if (reconnectTimerRef.current !== null) {
+      window.clearTimeout(reconnectTimerRef.current)
+      reconnectTimerRef.current = null
+    }
+    if (!deviceId) {
+      // 没有可用设备时给出明确反馈，避免用户以为终端卡死。
+      writeNotice('当前没有已连接的设备，连接并授权后终端会自动重试。')
       return
     }
 
@@ -165,9 +203,12 @@ export default observer(function Term(props: ITermProps) {
       // the PTY keeps its 0x0 default and the device shell wraps the input line
       // at an arbitrary column.
       syncSize()
-    }).catch(() => {
+    }).catch((err) => {
+      // 不再静默吞掉 createShell 异常，把失败原因直接显示到终端里。
       if (!cancelled && !disposedRef.current) {
         setSessionId('')
+        const message = err instanceof Error ? err.message : String(err)
+        writeNotice(`终端启动失败：${message}`)
       }
     })
 
@@ -182,7 +223,7 @@ export default observer(function Term(props: ITermProps) {
         }
       }
     }
-  }, [device ? device.id : '', restart])
+  }, [connectedDeviceId, restart])
 
   useEffect(() => {
     if (props.visible) {
@@ -255,6 +296,12 @@ export default observer(function Term(props: ITermProps) {
   function writeOutput(data: string) {
     outputBufferRef.current.push(data)
     flushOutput()
+  }
+
+  // 在终端新行输出系统提示；当前行已有内容时先换行，避免覆盖提示符或输入。
+  function writeNotice(message: string) {
+    const prefix = readInputLine() ? '\r\n' : ''
+    writeOutput(`${prefix}[AYA] ${message}\r\n`)
   }
 
   function flushOutput() {

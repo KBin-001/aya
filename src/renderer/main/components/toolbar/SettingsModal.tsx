@@ -124,7 +124,12 @@ export default observer(function SettingsModal(props: IModalProps) {
         />
         <LunaSettingButton
           description={t('restartAya')}
-          onClick={() => main.relaunch()}
+          onClick={async () => {
+            // 等待设置写入队列和主进程 FileStore 的 300ms 防抖落盘后再重启。
+            await store.settings.flush()
+            await new Promise((resolve) => window.setTimeout(resolve, 400))
+            await main.relaunch()
+          }}
         />
         <LunaSettingSeparator />
         <LunaSettingSeparator />

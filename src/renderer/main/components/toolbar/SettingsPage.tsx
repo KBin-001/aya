@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import className from 'licia/className'
 import contain from 'licia/contain'
 import debounce from 'licia/debounce'
@@ -36,8 +36,48 @@ const SECTIONS = [
 
 type SectionId = (typeof SECTIONS)[number]['id']
 
+interface IAdbPathStatus {
+  configured: string
+  effective: string
+  source: 'configured' | 'bundled' | 'path'
+  configuredValid: boolean
+}
+
 export default observer(function SettingsPage(props: { onClose: () => void }) {
+  void props
   const [section, setSection] = useState<SectionId>('appearance')
+  const [adbStatus, setAdbStatus] = useState<IAdbPathStatus | null>(null)
+
+  // 进入 ADB 分区或修改路径时，向主进程查询路径是否有效及当前回退结果。
+  useEffect(() => {
+    if (section !== 'adb') {
+      return
+    }
+    let cancelled = false
+    main
+      .getAdbPathStatus()
+      .then((status: IAdbPathStatus) => {
+        if (!cancelled) {
+          setAdbStatus(status)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAdbStatus(null)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [section, store.settings.adbPath])
+
+  async function handleRestart() {
+    // 先等待设置 IPC 全部送达，再等待主进程 FileStore 的 300ms 防抖落盘，
+    // 否则改完 ADB 路径立刻重启可能丢失最后一次修改。
+    await store.settings.flush()
+    await new Promise((resolve) => window.setTimeout(resolve, 400))
+    await main.relaunch()
+  }
 
   function onChange(key: string, val: any) {
     if (
@@ -183,6 +223,20 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 <div className={Style.customText}>
                   <div className={Style.customTitle}>{t('adbPath')}</div>
                   <div className={Style.customDesc}>本机 adb 可执行文件路径。修改后需要重新加载应用。</div>
+                  {adbStatus && (
+                    <div
+                      className={Style.customDesc}
+                      style={
+                        adbStatus.configuredValid
+                          ? undefined
+                          : { color: '#d92d20' }
+                      }
+                    >
+                      {adbStatus.configuredValid
+                        ? `路径有效；重新加载后将使用：${adbStatus.effective}`
+                        : `路径无效，将被忽略；当前回退到：${adbStatus.effective}`}
+                    </div>
+                  )}
                 </div>
                 <div className={Style.controlSlot}>
                   <input
@@ -249,7 +303,7 @@ export default observer(function SettingsPage(props: { onClose: () => void }) {
                 <button
                   type="button"
                   className={Style.rowAction}
-                  onClick={() => main.relaunch()}
+                  onClick={() => void handleRestart()}
                 >
                   {t('restartAya')}
                 </button>

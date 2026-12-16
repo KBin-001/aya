@@ -33,13 +33,23 @@ describe('reconcileDevices', () => {
     expect(r.disconnectedDeviceId).toBeNull()
   })
 
-  it('never silently switches when the selected device disappears', () => {
-    for (const locked of [false, true]) {
-      const r = reconcileDevices(a, [b], locked)
-      expect(r.action).toBe('disconnected')
-      expect(r.device).toBe(a)
-      expect(r.disconnectedDeviceId).toBe('MOCK-0001')
-    }
+  it('adopts the only online replacement when unlocked', () => {
+    const r = reconcileDevices(a, [b], false)
+    expect(r.action).toBe('select')
+    expect(r.device).toBe(b)
+    expect(r.disconnectedDeviceId).toBeNull()
+  })
+
+  it('never silently switches while locked or with multiple devices', () => {
+    const lockedResult = reconcileDevices(a, [b], true)
+    expect(lockedResult.action).toBe('disconnected')
+    expect(lockedResult.device).toBe(a)
+    expect(lockedResult.disconnectedDeviceId).toBe('MOCK-0001')
+
+    const c = dev('MOCK-0003')
+    const multiResult = reconcileDevices(a, [b, c], false)
+    expect(multiResult.action).toBe('disconnected')
+    expect(multiResult.device).toBe(a)
   })
 
   it('flags disconnect when the list becomes empty', () => {
@@ -49,7 +59,8 @@ describe('reconcileDevices', () => {
   })
 
   it('clears the flag when the same device reconnects', () => {
-    const gone = reconcileDevices(a, [b], false)
+    const gone = reconcileDevices(a, [], false)
+    expect(gone.action).toBe('disconnected')
     const back = reconcileDevices(gone.device, [a, b], false)
     expect(back.action).toBe('keep')
     expect(back.device?.id).toBe('MOCK-0001')

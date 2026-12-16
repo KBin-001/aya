@@ -223,26 +223,47 @@ const createShell: IpcCreateShell = async function (deviceId) {
     return sessionId
   }
   const device = await client.getDevice(deviceId)
+  const sessionId = uniqId('shell')
+  const bind = (pty: AdbPty) => {
+    // 必须在 init() 之前绑定 data/close 监听：
+    // 设备握手完成后可能立刻返回首个提示符，晚挂监听会丢掉这一段输出。
+    pty.on('data', (data) => {
+      if (ptys[sessionId] === pty) {
+        window.sendTo('main', 'shellData', sessionId, data)
+      }
+    })
+    pty.on('close', () => {
+      if (ptys[sessionId] === pty) {
+        delete ptys[sessionId]
+        window.sendTo('main', 'shellClose', sessionId)
+      }
+    })
+  }
 
   const transport = await device.transport()
   let adbPty = new AdbPty(transport)
+  ptys[sessionId] = adbPty
+  bind(adbPty)
   try {
     await adbPty.init()
   } catch {
+    // 设备/旧版 adb 不支持 shell v2 时，回退到传统 shell 通道。
     adbPty.kill()
-    const transport = await device.transport()
-    adbPty = new AdbPty(transport)
-    await adbPty.init(false)
+    const fallbackTransport = await device.transport()
+    adbPty = new AdbPty(fallbackTransport)
+    ptys[sessionId] = adbPty
+    bind(adbPty)
+    try {
+      await adbPty.init(false)
+    } catch (err) {
+      // 回退同样失败时清理半初始化会话，避免在 ptys 中残留死连接。
+      adbPty.kill()
+      if (ptys[sessionId] === adbPty) {
+        delete ptys[sessionId]
+      }
+      throw err
+    }
   }
-  const sessionId = uniqId('shell')
-  adbPty.on('data', (data) => {
-    window.sendTo('main', 'shellData', sessionId, data)
-  })
-  adbPty.on('close', () => {
-    delete ptys[sessionId]
-    window.sendTo('main', 'shellClose', sessionId)
-  })
-  ptys[sessionId] = adbPty
 
   return sessionId
 }

@@ -39,5 +39,14 @@ export function reconcileDevices(
   if (stillThere) {
     return { action: 'keep', device: stillThere, disconnectedDeviceId: null }
   }
+  // 设备刷机或重启后可能以新序列号重新上线，而旧序列号不再出现。
+  // 未锁定设备且当前只有一个在线设备时，自动接管它，避免应用卡在失效的旧选择上；
+  // 处于设备锁定状态或同时存在多个设备时，仍不静默切换。
+  if (!locked && devices.length === 1) {
+    const only = devices[0]
+    if (only.type === 'device' || only.type === 'emulator') {
+      return { action: 'select', device: only, disconnectedDeviceId: null }
+    }
+  }
   return { action: 'disconnected', device: current, disconnectedDeviceId: current.id }
 }

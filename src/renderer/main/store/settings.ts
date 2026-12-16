@@ -7,6 +7,7 @@ export class Settings {
   adbPath = ''
   killAdbWhenExit = false
   useNativeTitlebar = false
+  private pending: Promise<void> = Promise.resolve()
   constructor() {
     makeObservable(this, {
       language: observable,
@@ -39,6 +40,13 @@ export class Settings {
     runInAction(() => {
       this[name] = val
     })
-    await main.setSettingsStore(name, val)
+    // 把设置写入串成队列，保证多次快速修改按顺序送达主进程，
+    // 且 flush() 可以等到所有写入都完成后再重启应用。
+    const write = this.pending.then(() => main.setSettingsStore(name, val))
+    this.pending = write.catch(() => {})
+    await write
+  }
+  async flush() {
+    await this.pending
   }
 }

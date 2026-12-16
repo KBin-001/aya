@@ -12,7 +12,6 @@ import isStr from 'licia/isStr'
 import log from 'share/common/log'
 import { handleEvent, resolveResources } from 'share/main/lib/util'
 import isWindows from 'licia/isWindows'
-import isStrBlank from 'licia/isStrBlank'
 import fs from 'fs-extra'
 import { getSettingsStore } from '../store'
 import childProcess from 'node:child_process'
@@ -181,19 +180,71 @@ export function setDeviceStore(deviceId: string, key: string, value: any) {
   deviceStore[deviceId][key] = value
 }
 
+// 规范化用户填写的 ADB 路径：去首尾空白，并剥掉成对的单/双引号（Windows 复制路径常见）。
+function normalizeAdbPath(value: unknown) {
+  let adbPath = typeof value === 'string' ? trim(value) : ''
+  if (
+    adbPath.length >= 2 &&
+    ((adbPath.startsWith('"') && adbPath.endsWith('"')) ||
+      (adbPath.startsWith("'") && adbPath.endsWith("'")))
+  ) {
+    adbPath = trim(adbPath.slice(1, -1))
+  }
+  return adbPath
+}
+
+// 只接受真实存在的文件；目录、失效快捷方式等都不能当成 adb 可执行文件。
+function isAdbFile(p: string) {
+  try {
+    return fs.statSync(p).isFile()
+  } catch {
+    return false
+  }
+}
+
+// 返回给设置页展示的 ADB 路径状态：用户配置值、实际回退后的路径、来源以及配置是否有效。
+export function getAdbPathStatus() {
+  const configured = normalizeAdbPath(settingsStore.get('adbPath'))
+  const effective = getAdbPath()
+  let source: 'configured' | 'bundled' | 'path' = 'path'
+  if (configured === 'adb' || (configured && effective === configured)) {
+    source = 'configured'
+  } else if (effective !== 'adb') {
+    source = 'bundled'
+  }
+  return {
+    configured,
+    effective,
+    source,
+    // 留空表示使用默认路径，视为有效；手动填写的路径必须是真实文件或直接写 'adb'。
+    configuredValid:
+      configured === '' || configured === 'adb' || isAdbFile(configured),
+  }
+}
+
+// 解析最终使用的 adb 路径：合法配置 > 内置 resources/adb > 系统 PATH 中的 adb。
+// 配置路径无效时记录警告并回退，避免直接 spawn 一个不存在的文件。
 export function getAdbPath() {
-  const adbPath = settingsStore.get('adbPath')
-  if (adbPath === 'adb' || (!isStrBlank(adbPath) && fs.existsSync(adbPath))) {
+  const raw = settingsStore.get('adbPath')
+  const adbPath = normalizeAdbPath(raw)
+  if (adbPath === 'adb') {
     return adbPath
+  }
+  if (adbPath) {
+    if (isAdbFile(adbPath)) {
+      return adbPath
+    }
+    logger.warn('configured adb path is invalid, ignoring:', raw)
   }
   const bin = isWindows
     ? resolveResources('adb/adb.exe')
     : resolveResources('adb/adb')
-  if (fs.existsSync(bin)) {
+  if (isAdbFile(bin)) {
     return bin
   }
-  // Bundled platform-tools are not in git. If they were never downloaded,
-  // use the adb on the system PATH instead of spawning a missing file.
+  // 内置 platform-tools 不进 git；如果从未下载/打包，则退回系统 PATH 中的 adb，
+  // 而不是尝试启动一个不存在的文件。
+  logger.warn('bundled adb not found, falling back to adb on PATH:', bin)
   return 'adb'
 }
 

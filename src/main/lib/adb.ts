@@ -819,7 +819,11 @@ export async function init() {
         track()
       })
     } catch (e) {
+      // 启动阶段 adb 不可用或服务尚未就绪时，不能就此放弃设备监听；
+      // 延迟 2 秒后重新尝试，避免设备随后来上线却一直识别不到。
       logger.error('track error', e)
+      await sleep(2000)
+      track()
     }
   }
   function onDeviceChange() {
@@ -846,6 +850,8 @@ export async function init() {
   webview.init()
   port.init(client)
 
+  // 供设置页实时检查 ADB 路径是否有效、以及当前回退到了哪里。
+  handleEvent('getAdbPathStatus', async () => base.getAdbPathStatus())
   handleEvent('getDevices', getDevices)
   handleEvent('getMockInfo', async () =>
     isMockEnabled()
