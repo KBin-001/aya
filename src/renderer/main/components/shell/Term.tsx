@@ -22,6 +22,30 @@ export interface ShellStatus {
   cwd: string
 }
 
+const DEFAULT_FONT_SIZE = 15.5
+const MIN_FONT_SIZE = 8
+const MAX_FONT_SIZE = 32
+const FONT_SIZE_STORAGE_KEY = 'aya.v2.terminalFontSize'
+
+// 限制终端字号范围，避免缩放过头导致无法阅读或撑爆布局。
+function clampFontSize(size: number) {
+  return Math.min(MAX_FONT_SIZE, Math.max(MIN_FONT_SIZE, size))
+}
+
+// 读取上次保存的终端字号；仅作用于终端字体，不影响应用其余界面。
+function loadFontSize() {
+  try {
+    const raw = localStorage.getItem(FONT_SIZE_STORAGE_KEY)
+    const value = raw ? Number(raw) : NaN
+    if (Number.isFinite(value)) {
+      return clampFontSize(value)
+    }
+  } catch {
+    /* ignore */
+  }
+  return DEFAULT_FONT_SIZE
+}
+
 interface ITermProps {
   visible: boolean
   history: string[]
@@ -52,6 +76,7 @@ export default observer(function Term(props: ITermProps) {
   const listenersRef = useRef<Array<{ dispose: () => void }>>([])
   const reconnectTimerRef = useRef<number | null>(null)
   const activeDeviceIdRef = useRef('')
+  const fontSizeRef = useRef(loadFontSize())
 
   // 只有真正在线且未处于断线标记的设备才允许创建终端会话；
   // 离线、未授权或旧设备记录统一视为“没有可用设备”。
@@ -68,7 +93,7 @@ export default observer(function Term(props: ITermProps) {
     disposedRef.current = false
     const term = new Terminal({
       allowProposedApi: true,
-      fontSize: 15.5,
+      fontSize: fontSizeRef.current,
       fontFamily: fontFamilyCode,
       lineHeight: 1.3,
       theme: getTheme(store.theme === 'dark'),
@@ -99,6 +124,42 @@ export default observer(function Term(props: ITermProps) {
     termRef.current = term
     props.onCreate(term)
     props.onCreateInputSetter(setInput)
+
+    // Ctrl + 鼠标滚轮只缩放终端字号：
+    // 在捕获阶段拦截事件，避免 xterm 自己把滚轮当成终端回滚；
+    // 调整后重新 fit 并把新的行列数同步给设备 PTY。
+    const terminalEl = terminalRef.current!
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) {
+        return
+      }
+      e.preventDefault()
+      e.stopPropagation()
+      const direction = e.deltaY < 0 ? 1 : e.deltaY > 0 ? -1 : 0
+      if (direction === 0) {
+        return
+      }
+      const nextSize = clampFontSize(fontSizeRef.current + direction)
+      if (nextSize === fontSizeRef.current) {
+        return
+      }
+      fontSizeRef.current = nextSize
+      term.options.fontSize = nextSize
+      if (!isHidden(terminalEl)) {
+        fitAddon.fit()
+      }
+      syncSize()
+      try {
+        localStorage.setItem(FONT_SIZE_STORAGE_KEY, String(nextSize))
+      } catch {
+        /* ignore */
+      }
+      term.focus()
+    }
+    terminalEl.addEventListener('wheel', onWheel, {
+      passive: false,
+      capture: true,
+    })
 
     function onShellData(id, data) {
       if (sessionIdRef.current !== id) {
@@ -151,6 +212,7 @@ export default observer(function Term(props: ITermProps) {
       offShellClose()
       osc.dispose()
       term.dispose()
+      terminalEl.removeEventListener('wheel', onWheel, true)
       window.removeEventListener('resize', fit)
       resizeObserver.disconnect()
     }
