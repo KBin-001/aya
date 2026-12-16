@@ -9,17 +9,16 @@ import {
   SHELL_HISTORY_DOMAIN,
 } from 'common/config/types'
 import { loadShellDocument, saveShellDocument } from '../../lib/shellStore'
-import LunaTab, { LunaTabItem } from 'luna-tab/react'
+import { Columns2, Maximize2, Minimize2, X } from 'lucide-react'
 import { t } from 'common/util'
 import store from '../../store'
 import Style from './Shell.module.scss'
 import className from 'licia/className'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import uuid from 'licia/uuid'
 import map from 'licia/map'
 import filter from 'licia/filter'
 import find from 'licia/find'
-import idxOf from 'licia/idxOf'
 import { Terminal } from '@xterm/xterm'
 import { notify } from 'share/renderer/lib/util'
 import LunaModal from 'luna-modal'
@@ -58,20 +57,41 @@ const LEGACY_MTK_LOG_KEYS = {
   outputDir: 'aya.shell.mtkLogOutputDir',
 }
 const WIFI_STORAGE_KEY = 'aya.shell.wifi'
+const MIN_PANE_RATIO = 0.2
+const MAX_PANE_RATIO = 0.8
+const MAX_PANES_PER_SHELL = 2
 
-interface IShell {
+// 单个终端窗格：持有独立的 xterm 实例、会话 id 和输入接口。
+interface IShellPane {
   id: string
   name: string
   sessionId: string
   terminal?: Terminal
   setInput?: (value: string) => void
+  initialCwd?: string
+}
+
+// 终端分组（对应顶部标签页）；第一版最多包含左右两个独立会话窗格。
+interface IShell {
+  id: string
+  name: string
+  panes: IShellPane[]
+  activePaneId: string
+  /** 左右分屏时左侧窗格的宽度占比。 */
+  ratio: number
+  /** 当前临时最大化的窗格；为空表示正常显示分屏。 */
+  maximizedPaneId: string | null
+}
+
+function canSplitPane(connected: boolean, shell: IShell) {
+  return connected && shell.panes.length < MAX_PANES_PER_SHELL
 }
 
 export default observer(function Shell() {
   const [shells, setShells] = useState<Array<IShell>>([])
   const [commandPaletteVisible, setCommandPaletteVisible] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [selectedShell, setSelectedShell] = useState<IShell>()
+  const [selectedShellId, setSelectedShellId] = useState('')
   const [history, setHistory] = useState<string[]>([])
   const [favorites, setFavorites] = useState<string[]>([])
   const [historyLoaded, setHistoryLoaded] = useState(false)
@@ -83,7 +103,7 @@ export default observer(function Shell() {
   const [detectedKeyword, setDetectedKeyword] = useState<string | null>(null)
   const [pathValidity, setPathValidity] = useState<ILogPathValidity[]>([])
   const [logExporting, setLogExporting] = useState(false)
-  const [logExportStatus, setLogExportStatus] = useState('')
+  const [, setLogExportStatus] = useState('')
   const [logExportResult, setLogExportResult] =
     useState<ILogExportResult | null>(null)
   const [logPanelVisible, setLogPanelVisible] = useState(false)
@@ -101,10 +121,20 @@ export default observer(function Shell() {
   const [unlockStepStatus, setUnlockStepStatus] = useState<
     Record<string, IUnlockFlowStatus>
   >({})
-  const numRef = useRef(1)
+  const shellNumRef = useRef(1)
+  const paneNumRef = useRef(1)
   const { device } = store
   const connected = device?.type === 'device' || device?.type === 'emulator'
-  const status = selectedShell && statuses[selectedShell.id]
+  const selectedShell = find(
+    shells,
+    (shell) => shell.id === selectedShellId
+  )
+  const activePane = selectedShell
+    ? find(
+        selectedShell.panes,
+        (pane) => pane.id === selectedShell.activePaneId
+      ) || selectedShell.panes[0]
+    : undefined
 
   const platform = resolvePlatform(logConfig, detected)
   const pathConfig: ILogPathConfig | null =
@@ -163,13 +193,13 @@ export default observer(function Shell() {
   useEffect(() => {
     try {
       const pending = sessionStorage.getItem('aya.v2.pendingShellFill')
-      if (!pending || !selectedShell?.setInput) return
-      selectedShell.setInput(pending)
+      if (!pending || !activePane?.setInput) return
+      activePane.setInput(pending)
       sessionStorage.removeItem('aya.v2.pendingShellFill')
     } catch {
       /* ignore */
     }
-  }, [selectedShell, shells])
+  }, [activePane, shells])
 
   useEffect(() => {
     try {
@@ -250,11 +280,24 @@ export default observer(function Shell() {
         event.preventDefault()
         event.stopPropagation()
         setCommandPaletteVisible(true)
+        return
+      }
+      // 与 VS Code 一致：Ctrl+Shift+5 在当前分屏组右侧拆分终端。
+      if (
+        (event.ctrlKey || event.metaKey) &&
+        event.shiftKey &&
+        !event.altKey &&
+        !event.isComposing &&
+        event.code === 'Digit5'
+      ) {
+        event.preventDefault()
+        event.stopPropagation()
+        splitShell()
       }
     }
     window.addEventListener('keydown', onKeyDown, true)
     return () => window.removeEventListener('keydown', onKeyDown, true)
-  }, [store.panel, unlockRemountVisible])
+  }, [store.panel, unlockRemountVisible, selectedShellId, shells, statuses, connected])
 
   useEffect(() => add(), [])
 
@@ -350,75 +393,487 @@ export default observer(function Shell() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [unlockRemountVisible, unlockPausedMessage, unlockResumeIndex, device])
 
-  function add() {
-    const id = uuid()
-    const number = numRef.current++
-    const shell = {
-      id,
+  // 创建一个独立终端窗格（对应一个独立 PTY 会话）。
+  function createPane(initialCwd?: string): IShellPane {
+    const number = paneNumRef.current++
+    return {
+      id: uuid(),
+      name: `Shell ${number}`,
+      sessionId: '',
+      initialCwd,
+    }
+  }
+
+  // 创建一个新的终端分组（顶部标签页），默认包含一个窗格。
+  function createShell(): IShell {
+    const number = shellNumRef.current++
+    const pane = createPane()
+    return {
+      id: uuid(),
       name:
         number === 1
           ? t('shellChrome.session')
           : `${t('shellChrome.session')} ${number}`,
-      sessionId: '',
+      panes: [pane],
+      activePaneId: pane.id,
+      ratio: 0.5,
+      maximizedPaneId: null,
     }
-    setShells((shells) => [...shells, shell])
-    setSelectedShell(shell)
   }
 
-  function close(id: string) {
+  // “+”按钮：新建一个独立终端分组，而不是拆分已有分组。
+  function add() {
+    const shell = createShell()
+    setShells((existing) => [...existing, shell])
+    setSelectedShellId(shell.id)
+  }
+
+  // 左右分屏：在当前分组右侧创建新 Shell，新窗格继承当前设备与工作目录。
+  function splitShell(shellId?: string) {
+    const targetId = shellId || selectedShellId
+    const target = find(shells, (shell) => shell.id === targetId)
+    if (
+      !connected ||
+      !target ||
+      target.panes.length >= MAX_PANES_PER_SHELL
+    ) {
+      return
+    }
+    const sourcePane =
+      find(target.panes, (pane) => pane.id === target.activePaneId) ||
+      target.panes[0]
+    const sourceCwd = sourcePane ? statuses[sourcePane.id]?.cwd : undefined
+    const pane = createPane(
+      sourceCwd && sourceCwd !== '/' ? sourceCwd : undefined
+    )
+    setShells((existing) =>
+      existing.map((shell) =>
+        shell.id === targetId
+          ? {
+              ...shell,
+              panes: [...shell.panes, pane],
+              activePaneId: pane.id,
+              ratio: 0.5,
+              maximizedPaneId: null,
+            }
+          : shell
+      )
+    )
+    setSelectedShellId(targetId)
+  }
+
+  // 关闭整个终端分组（顶部标签页）；至少保留一个分组。
+  function closeShell(id: string) {
+    if (shells.length <= 1) {
+      return
+    }
     const closedShell = find(shells, (shell) => shell.id === id)
-    let closedIdx = idxOf(shells, closedShell)
+    if (!closedShell) {
+      return
+    }
+    const closedIdx = shells.findIndex((shell) => shell.id === id)
     const newShells = filter(shells, (shell) => shell.id !== id)
     setShells(newShells)
     setStatuses((previous) => {
       const next = { ...previous }
-      delete next[id]
+      for (const pane of closedShell.panes) {
+        delete next[pane.id]
+      }
       return next
     })
-    if (closedShell === selectedShell) {
-      if (closedIdx >= newShells.length) {
-        closedIdx = newShells.length - 1
-      }
-      setSelectedShell(newShells[closedIdx])
+    if (closedShell.id === selectedShellId) {
+      const nextIdx = Math.min(closedIdx, newShells.length - 1)
+      setSelectedShellId(newShells[nextIdx].id)
     }
   }
 
+  // 关闭单个窗格；只销毁该窗格自己的 PTY 会话，不影响其他窗格。
+  function closePane(shellId: string, paneId: string) {
+    const shell = find(shells, (item) => item.id === shellId)
+    if (!shell) {
+      return
+    }
+    if (shell.panes.length <= 1) {
+      closeShell(shellId)
+      return
+    }
+    const remaining = filter(shell.panes, (pane) => pane.id !== paneId)
+    const nextActiveId =
+      shell.activePaneId === paneId ? remaining[0].id : shell.activePaneId
+    setShells(
+      shells.map((item) =>
+        item.id === shellId
+          ? {
+              ...item,
+              panes: remaining,
+              activePaneId: nextActiveId,
+              maximizedPaneId:
+                item.maximizedPaneId === paneId ? null : item.maximizedPaneId,
+              ratio: 0.5,
+            }
+          : item
+      )
+    )
+    setStatuses((previous) => {
+      const next = { ...previous }
+      delete next[paneId]
+      return next
+    })
+  }
+
+  // 切换当前活动窗格（决定命令面板、复制输出等操作作用到哪个 Shell）。
+  function activatePane(shellId: string, paneId: string) {
+    if (selectedShellId !== shellId) {
+      setSelectedShellId(shellId)
+    }
+    const shell = find(shells, (item) => item.id === shellId)
+    if (!shell || shell.activePaneId === paneId) {
+      return
+    }
+    setShells(
+      shells.map((item) =>
+        item.id === shellId ? { ...item, activePaneId: paneId } : item
+      )
+    )
+  }
+
+  // 最大化/还原当前窗格；隐藏的窗格保持挂载，因此会话和滚动缓存不丢失。
+  function toggleMaximize(shellId: string, paneId: string) {
+    setShells(
+      shells.map((item) =>
+        item.id === shellId
+          ? {
+              ...item,
+              activePaneId: paneId,
+              maximizedPaneId:
+                item.maximizedPaneId === paneId ? null : paneId,
+            }
+          : item
+      )
+    )
+  }
+
+  function moveShell(shellId: string, offset: -1 | 1) {
+    setShells((current) => {
+      const idx = current.findIndex((shell) => shell.id === shellId)
+      const target = idx + offset
+      if (idx < 0 || target < 0 || target >= current.length) {
+        return current
+      }
+      const next = [...current]
+      ;[next[idx], next[target]] = [next[target], next[idx]]
+      return next
+    })
+  }
+
+  async function renameShell(shellId: string) {
+    const shell = find(shells, (item) => item.id === shellId)
+    if (!shell) {
+      return
+    }
+    const name = await LunaModal.prompt(t('renameTerminal'), shell.name)
+    if (!name || !name.trim()) {
+      return
+    }
+    setShells(
+      shells.map((item) =>
+        item.id === shellId ? { ...item, name: name.trim() } : item
+      )
+    )
+  }
+
+  // 顶部终端标签右键菜单：拆分、重命名、移动、关闭。
+  function openTabContextMenu(e: React.MouseEvent, shell: IShell) {
+    e.preventDefault()
+    setSelectedShellId(shell.id)
+    const idx = shells.findIndex((item) => item.id === shell.id)
+    contextMenu({ clientX: e.clientX, clientY: e.clientY }, [
+      {
+        label: t('splitRight'),
+        enabled: connected && shell.panes.length < MAX_PANES_PER_SHELL,
+        click: () => splitShell(shell.id),
+      },
+      {
+        label: t('rename'),
+        click: () => void renameShell(shell.id),
+      },
+      {
+        label: t('moveTerminalLeft'),
+        enabled: idx > 0,
+        click: () => moveShell(shell.id, -1),
+      },
+      {
+        label: t('moveTerminalRight'),
+        enabled: idx < shells.length - 1,
+        click: () => moveShell(shell.id, 1),
+      },
+      { type: 'separator' },
+      {
+        label: t('closeTerminal'),
+        enabled: shells.length > 1,
+        click: () => closeShell(shell.id),
+      },
+    ])
+  }
+
+  // 拖动左右分屏分隔线调整两个窗格的宽度比例。
+  function startResize(e: React.PointerEvent<HTMLDivElement>, shellId: string) {
+    const container = e.currentTarget.parentElement
+    if (!container) {
+      return
+    }
+    e.preventDefault()
+    const rect = container.getBoundingClientRect()
+    const prevCursor = document.body.style.cursor
+    const prevUserSelect = document.body.style.userSelect
+    document.body.style.cursor = 'col-resize'
+    document.body.style.userSelect = 'none'
+    const onMove = (ev: PointerEvent) => {
+      const next = Math.min(
+        MAX_PANE_RATIO,
+        Math.max(MIN_PANE_RATIO, (ev.clientX - rect.left) / rect.width)
+      )
+      setShells((current) =>
+        current.map((shell) =>
+          shell.id === shellId ? { ...shell, ratio: next } : shell
+        )
+      )
+    }
+    const onUp = () => {
+      document.body.style.cursor = prevCursor
+      document.body.style.userSelect = prevUserSelect
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+  }
+
   const tabItems = map(shells, (shell) => {
+    const selected = selectedShellId === shell.id
+    const canSplit =
+      connected && shell.panes.length < MAX_PANES_PER_SHELL
     return (
-      <LunaTabItem
+      <div
         key={shell.id}
-        id={shell.id}
+        role="tab"
+        aria-selected={selected}
+        tabIndex={0}
+        className={className(Style.tabItem, {
+          [Style.tabItemSelected]: selected,
+        })}
         title={shell.name}
-        closable={true}
-        selected={selectedShell?.id === shell.id}
-      />
+        onClick={() => setSelectedShellId(shell.id)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setSelectedShellId(shell.id)
+          }
+        }}
+        onContextMenu={(e) => openTabContextMenu(e, shell)}
+      >
+        <span className={Style.tabTitle}>{shell.name}</span>
+        <button
+          type="button"
+          className={className(Style.tabAction, Style.tabSplitButton)}
+          title={
+            canSplit
+              ? `${t('splitRight')} (Ctrl+Shift+5)`
+              : t('splitLimit')
+          }
+          aria-label={t('splitRight')}
+          disabled={!canSplit}
+          onClick={(e) => {
+            e.stopPropagation()
+            splitShell(shell.id)
+          }}
+        >
+          <Columns2 size={13} />
+        </button>
+        {shells.length > 1 && (
+          <button
+            type="button"
+            className={Style.tabAction}
+            title={t('closeTerminal')}
+            aria-label={t('closeTerminal')}
+            onClick={(e) => {
+              e.stopPropagation()
+              closeShell(shell.id)
+            }}
+          >
+            <X size={13} />
+          </button>
+        )}
+      </div>
     )
   })
 
-  const terms = map(shells, (shell) => {
+  // 每个分组渲染自己的窗格布局；非当前分组仅隐藏不卸载，保证会话常驻。
+  const termViews = map(shells, (shell) => {
+    const groupSelected = selectedShellId === shell.id
+    const isSplit =
+      shell.panes.length === 2 && shell.maximizedPaneId === null
     return (
-      <Term
+      <div
         key={shell.id}
-        history={history}
-        onSessionIdChange={(id) => {
-          shell.sessionId = id
-        }}
-        onCreate={(terminal) => {
-          shell.terminal = terminal
-        }}
-        onCreateInputSetter={(setter) => {
-          shell.setInput = setter
-        }}
-        onOpenCommandPalette={() => {
-          setCommandPaletteVisible(true)
-        }}
-        onCommand={addHistory}
-        onStatus={(status) => setStatuses((previous) => ({
-          ...previous,
-          [shell.id]: status,
-        }))}
-        visible={selectedShell?.id === shell.id && store.panel === 'shell'}
-      />
+        className={Style.paneGroup}
+        style={{ display: groupSelected ? 'flex' : 'none' }}
+      >
+        {shell.panes.map((pane, index) => {
+          const hiddenByMax =
+            !!shell.maximizedPaneId && shell.maximizedPaneId !== pane.id
+          const paneActive = shell.activePaneId === pane.id
+          const paneVisible =
+            groupSelected && !hiddenByMax && store.panel === 'shell'
+          const paneStatus = statuses[pane.id]
+          const paneFlex = isSplit
+            ? index === 0
+              ? shell.ratio
+              : 1 - shell.ratio
+            : 1
+          return (
+            <Fragment key={pane.id}>
+              {index > 0 && isSplit && (
+                <div
+                  className={Style.paneDivider}
+                  role="separator"
+                  aria-orientation="vertical"
+                  title={t('resizeSplit')}
+                  onPointerDown={(e) => startResize(e, shell.id)}
+                  onDoubleClick={() => {
+                    setShells((current) =>
+                      current.map((item) =>
+                        item.id === shell.id ? { ...item, ratio: 0.5 } : item
+                      )
+                    )
+                  }}
+                />
+              )}
+              <div
+                className={className(Style.pane, {
+                  [Style.paneActive]: paneActive,
+                })}
+                style={{
+                  display: hiddenByMax ? 'none' : 'flex',
+                  flex: `${paneFlex} 1 0%`,
+                }}
+                onMouseDown={() => activatePane(shell.id, pane.id)}
+                onFocusCapture={() => activatePane(shell.id, pane.id)}
+              >
+                <div className={Style.paneHeader}>
+                  <span className={Style.paneTitle}>{pane.name}</span>
+                  <span
+                    className={className(Style.paneStatus, {
+                      [Style.paneStatusOnline]: connected,
+                    })}
+                  >
+                    {connected
+                      ? t('terminalConnected')
+                      : t('terminalDisconnected')}
+                  </span>
+                  {connected && (
+                    <span className={Style.paneMeta}>
+                      {(device?.name || device?.id || '') +
+                        ' · ' +
+                        (paneStatus
+                          ? paneStatus.root
+                            ? 'root'
+                            : 'shell'
+                          : t('terminalConnecting'))}
+                    </span>
+                  )}
+                  <div className={Style.paneActions}>
+                    <button
+                      type="button"
+                      className={Style.paneAction}
+                      title={
+                        canSplitPane(connected, shell)
+                          ? `${t('splitRight')} (Ctrl+Shift+5)`
+                          : t('splitLimit')
+                      }
+                      aria-label={t('splitRight')}
+                      disabled={!canSplitPane(connected, shell)}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        splitShell(shell.id)
+                      }}
+                    >
+                      <Columns2 size={13} />
+                    </button>
+                    {shell.panes.length > 1 && (
+                      <button
+                        type="button"
+                        className={Style.paneAction}
+                        title={
+                          shell.maximizedPaneId === pane.id
+                            ? t('restorePane')
+                            : t('maximizePane')
+                        }
+                        aria-label={
+                          shell.maximizedPaneId === pane.id
+                            ? t('restorePane')
+                            : t('maximizePane')
+                        }
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggleMaximize(shell.id, pane.id)
+                        }}
+                      >
+                        {shell.maximizedPaneId === pane.id ? (
+                          <Minimize2 size={13} />
+                        ) : (
+                          <Maximize2 size={13} />
+                        )}
+                      </button>
+                    )}
+                    {(shell.panes.length > 1 || shells.length > 1) && (
+                      <button
+                        type="button"
+                        className={Style.paneAction}
+                        title={t('closePane')}
+                        aria-label={t('closePane')}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          closePane(shell.id, pane.id)
+                        }}
+                      >
+                        <X size={13} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className={Style.paneBody}>
+                  <Term
+                    history={history}
+                    focused={paneVisible && paneActive}
+                    initialCwd={pane.initialCwd}
+                    onSessionIdChange={(id) => {
+                      pane.sessionId = id
+                    }}
+                    onCreate={(terminal) => {
+                      pane.terminal = terminal
+                    }}
+                    onCreateInputSetter={(setter) => {
+                      pane.setInput = setter
+                    }}
+                    onOpenCommandPalette={() => {
+                      setCommandPaletteVisible(true)
+                    }}
+                    onCommand={addHistory}
+                    onStatus={(status) =>
+                      setStatuses((previous) => ({
+                        ...previous,
+                        [pane.id]: status,
+                      }))
+                    }
+                    visible={paneVisible}
+                  />
+                </div>
+              </div>
+            </Fragment>
+          )
+        })}
+      </div>
     )
   })
 
@@ -430,26 +885,26 @@ export default observer(function Shell() {
 
   function closePalette() {
     setCommandPaletteVisible(false)
-    requestAnimationFrame(() => selectedShell?.terminal?.focus())
+    requestAnimationFrame(() => activePane?.terminal?.focus())
   }
 
   function fillShellCommand(command: string) {
-    if (!selectedShell?.setInput) {
+    if (!activePane?.setInput) {
       notify(t('deviceNotConnected'), { icon: 'error' })
       return
     }
-    selectedShell.setInput(command)
+    activePane.setInput(command)
   }
 
   function runShellCommand(command: string) {
-    if (!selectedShell?.sessionId || !selectedShell.setInput) {
+    if (!activePane?.sessionId || !activePane.setInput) {
       notify(t('deviceNotConnected'), { icon: 'error' })
       return
     }
     const trimmed = command.trim()
     if (!trimmed) return
-    selectedShell.setInput(trimmed)
-    main.writeShell(selectedShell.sessionId, '\r')
+    activePane.setInput(trimmed)
+    main.writeShell(activePane.sessionId, '\r')
   }
 
   function copyShellCommand(command: string) {
@@ -470,11 +925,11 @@ export default observer(function Shell() {
 
 
   function selectPaletteCommand(command: string) {
-    if (!selectedShell?.sessionId || !selectedShell.setInput) {
+    if (!activePane?.sessionId || !activePane.setInput) {
       notify(t('deviceNotConnected'), { icon: 'error' })
       return
     }
-    selectedShell.setInput(command)
+    activePane.setInput(command)
     closePalette()
   }
 
@@ -509,7 +964,7 @@ export default observer(function Shell() {
         await main.runAdbScript(device.id, script.commands!)
         notify(`${script.title} completed`, { icon: 'success' })
       }
-      selectedShell?.terminal?.focus()
+      activePane?.terminal?.focus()
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       notify(`${script.title} failed: ${message}`, { icon: 'error' })
@@ -1035,11 +1490,11 @@ export default observer(function Shell() {
 
   function closeDrawer() {
     setDrawerOpen(false)
-    selectedShell?.terminal?.focus()
+    activePane?.terminal?.focus()
   }
 
   async function copyTerminalOutput() {
-    const term = selectedShell?.terminal
+    const term = activePane?.terminal
     if (!term) {
       return
     }
@@ -1191,28 +1646,34 @@ export default observer(function Shell() {
       inert={store.panel !== 'shell'}
     >
       <div className={className('panel-toolbar', Style.toolbar)}>
-        <LunaTab
-          className={Style.tabs}
-          height={42}
-          onSelect={(id) => {
-            const shell = find(shells, (shell) => shell.id === id)
-            if (shell) {
-              setSelectedShell(shell)
-            }
-          }}
-          onClose={close}
-        >
+        <div className={Style.tabs} role="tablist">
           {tabItems}
-        </LunaTab>
+        </div>
         <button
           type="button"
           className={Style.iconButton}
-          title={t('add')}
-          aria-label={t('add')}
+          title={t('newTerminal')}
+          aria-label={t('newTerminal')}
           onClick={add}
-          disabled={!device}
+          disabled={!connected}
         >
           <span className="icon-add" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={Style.iconButton}
+          title={
+            selectedShell && canSplitPane(connected, selectedShell)
+              ? `${t('splitRight')} (Ctrl+Shift+5)`
+              : t('splitLimit')
+          }
+          aria-label={t('splitRight')}
+          onClick={() => splitShell()}
+          disabled={
+            !selectedShell || !canSplitPane(connected, selectedShell)
+          }
+        >
+          <Columns2 size={16} />
         </button>
         <div className={Style.toolArea}>
           <button
@@ -1249,7 +1710,7 @@ export default observer(function Shell() {
             type="button"
             className={Style.toolButton}
             onClick={() => void copyTerminalOutput()}
-            disabled={!selectedShell?.terminal}
+            disabled={!activePane?.terminal}
             title={t('shellChrome.copyOutput')}
           >
             <span className="icon-copy" aria-hidden="true" />
@@ -1275,7 +1736,7 @@ export default observer(function Shell() {
         >
           <div className={Style.termColumn}>
             <div className={Style.termSheet}>
-              <div className={Style.termContainer}>{terms}</div>
+              <div className={Style.termContainer}>{termViews}</div>
             </div>
           </div>
         </div>
@@ -1445,16 +1906,6 @@ export default observer(function Shell() {
     </div>
   )
 })
-
-function deviceTransportLabel(id: string, type: string) {
-  if (type === 'emulator' || id.startsWith('emulator-')) {
-    return t('shellChrome.emulator')
-  }
-  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(id)) {
-    return t('shellChrome.wifi')
-  }
-  return t('shellChrome.usb')
-}
 
 interface IShellScript {
   id: string

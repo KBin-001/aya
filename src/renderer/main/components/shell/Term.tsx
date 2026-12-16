@@ -48,6 +48,10 @@ function loadFontSize() {
 
 interface ITermProps {
   visible: boolean
+  /** 当前窗格是否为所在分屏组的活动窗格；只有活动窗格才抢焦点。 */
+  focused?: boolean
+  /** 新分屏继承的工作目录。 */
+  initialCwd?: string
   history: string[]
   onSessionIdChange: (id: string) => void
   onCreate: (terminal: Terminal) => void
@@ -265,6 +269,13 @@ export default observer(function Term(props: ITermProps) {
       // the PTY keeps its 0x0 default and the device shell wraps the input line
       // at an arbitrary column.
       syncSize()
+      // 新分屏默认继承当前终端工作目录：通过独立 PTY 会话执行一次 cd，
+      // 不影响其他分屏，也不会写入用户命令历史。
+      const cwd = props.initialCwd
+      if (cwd && cwd !== '/' && !/[\r\n]/.test(cwd)) {
+        const escaped = cwd.replace(/'/g, "'\\''")
+        main.writeShell(id, `cd -- '${escaped}'\r`)
+      }
     }).catch((err) => {
       // 不再静默吞掉 createShell 异常，把失败原因直接显示到终端里。
       if (!cancelled && !disposedRef.current) {
@@ -287,12 +298,17 @@ export default observer(function Term(props: ITermProps) {
     }
   }, [connectedDeviceId, restart])
 
+  // 可见时重新适配尺寸；只有被激活的窗格才获取键盘焦点，
+  // 这样左右分屏时不会相互抢焦点。
   useEffect(() => {
-    if (props.visible) {
-      fitAddonRef.current?.fit()
+    if (!props.visible) {
+      return
+    }
+    fitAddonRef.current?.fit()
+    if (props.focused !== false) {
       termRef.current?.focus()
     }
-  }, [props.visible])
+  }, [props.visible, props.focused])
 
   const theme = getTheme(store.theme === 'dark')
   if (termRef.current) {
