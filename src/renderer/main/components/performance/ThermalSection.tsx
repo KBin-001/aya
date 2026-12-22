@@ -2,19 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import LunaPerformanceMonitor from 'luna-performance-monitor/react'
 import { orange6, orange6Dark } from 'common/theme'
 import { t } from 'common/util'
-import { IMetricsSnapshot, IThermalZone } from 'common/metrics'
+import { IMetricsSnapshot } from 'common/metrics'
 import store from '../../store'
 import Style from './Performance.module.scss'
+import { invalidZone } from './performanceModel'
 
 /** Rows shown before the list has to be expanded. */
 const COLLAPSED_ZONE_ROWS = 12
 
-export function invalidZone({ name, temperatureC }: IThermalZone) {
-  return (
-    !Number.isFinite(temperatureC) ||
-    (name.toUpperCase() === 'USB_PORT' && temperatureC === -127)
-  )
-}
+export { invalidZone }
 
 interface IThermalSectionProps {
   metricsRef: React.MutableRefObject<IMetricsSnapshot | null>

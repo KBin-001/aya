@@ -16,6 +16,8 @@ interface Props<T> {
   variant?: 'spark' | 'compact'
   markerTime?: number
   dark: boolean
+  /** Selected time range; defaults to the original 3 minute window. */
+  windowMs?: number
 }
 
 export function Trend<T extends { timestamp: number }>({
@@ -26,6 +28,7 @@ export function Trend<T extends { timestamp: number }>({
   variant,
   markerTime,
   dark,
+  windowMs = 180_000,
 }: Props<T>) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [pointer, setPointer] = useState<number | null>(null)
@@ -35,7 +38,7 @@ export function Trend<T extends { timestamp: number }>({
   const top = spark ? 3 : 14
   const bottom = spark ? 4 : 28
   const end = samples.at(-1)?.timestamp ?? 0
-  const start = end - 180_000
+  const start = end - windowMs
 
   useEffect(() => {
     const canvas = canvasRef.current!
@@ -157,6 +160,7 @@ export function Trend<T extends { timestamp: number }>({
     right,
     top,
     bottom,
+    windowMs,
   ])
 
   const hasReading = samples.some((sample) =>

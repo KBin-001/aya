@@ -1,4 +1,4 @@
-import { action, makeObservable, observable, runInAction } from 'mobx'
+import { action, computed, makeObservable, observable, runInAction } from 'mobx'
 import isStr from 'licia/isStr'
 import find from 'licia/find'
 import BaseStore from 'share/renderer/store/BaseStore'
@@ -13,7 +13,7 @@ import { setMemStore } from 'share/renderer/lib/util'
 import isEmpty from 'licia/isEmpty'
 import { IDevice } from 'common/types'
 import type { IMockInfo } from 'common/mock'
-import { reconcileDevices } from './deviceSelection'
+import { isDeviceConnected, reconcileDevices } from './deviceSelection'
 import logSession from './logSession'
 
 const SIDEBAR_KEY = 'aya.v2.sidebarCollapsed'
@@ -44,6 +44,8 @@ class Store extends BaseStore {
   /** AYA_MOCK_DEVICE mode: simulated devices, separate profile. */
   mockEnabled = false
   mockInfo: IMockInfo | null = null
+  /** Monotonic token so an older async device list cannot overwrite a newer one. */
+  private refreshRequestId = 0
 
   constructor() {
     super()
@@ -62,6 +64,7 @@ class Store extends BaseStore {
       disconnectedDeviceId: observable,
       mockEnabled: observable,
       mockInfo: observable,
+      connectedDeviceId: computed,
       selectDevice: action,
       selectPanel: action,
       setDeviceLocked: action,
@@ -145,6 +148,18 @@ class Store extends BaseStore {
     this.devicePlatformHint = hint
   }
 
+  /**
+   * The selected device id only when it is really online: type must be
+   * device/emulator and it must not carry a stale disconnected flag.
+   * Terminal, shell chrome and log dock all read this same value.
+   */
+  get connectedDeviceId(): string {
+    if (!this.device) return ''
+    return isDeviceConnected(this.device, this.disconnectedDeviceId)
+      ? this.device.id
+      : ''
+  }
+
   private async init() {
     try {
       this.sidebarCollapsed = localStorage.getItem(SIDEBAR_KEY) === '1'
@@ -190,17 +205,26 @@ class Store extends BaseStore {
   }
 
   refreshDevices = async () => {
-    if (this.mockEnabled) await this.loadMockInfo()
+    // Device change events can fire while an earlier getDevices() is still in
+    // flight. Only the newest request is allowed to publish state, otherwise a
+    // stale list (usually an old "offline" snapshot) overwrites a fresh one.
+    const requestId = ++this.refreshRequestId
+    if (this.mockEnabled) {
+      await this.loadMockInfo()
+      if (requestId !== this.refreshRequestId) return
+    }
     let devices: IDevice[] = []
     try {
       devices = await main.getDevices()
     } catch (err) {
+      if (requestId !== this.refreshRequestId) return
       runInAction(() => {
         this.statusMessage = ''
       })
       console.error('refreshDevices failed', err)
       return
     }
+    if (requestId !== this.refreshRequestId) return
     runInAction(() => {
       this.devices = devices
       setMemStore('devices', devices)
@@ -226,11 +250,13 @@ class Store extends BaseStore {
       // Keep the selected target identity and flag it: shell/log sessions stay
       // bound to it, and we never silently switch to another device.
       runInAction(() => {
+        this.device = result.device
         this.disconnectedDeviceId = result.disconnectedDeviceId
         this.statusMessage = isEmpty(devices)
           ? 'Target device disconnected'
           : 'Target device disconnected — reconnect or unlock to pick another'
       })
+      if (this.device) setMainStore('device', this.device)
     }
   }
 

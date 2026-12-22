@@ -23,6 +23,10 @@ function fakeShell(outputs: Record<string, string>) {
         const core = /cpu(\d+)/.exec(command)?.[1]
         return outputs['freq:' + core] ?? ''
       }
+      if (command.includes('/online')) {
+        const core = /cpu(\d+)/.exec(command)?.[1]
+        return outputs['online:' + core] ?? '1'
+      }
       if (command.includes('ls -1 /sys/class/devfreq')) {
         return outputs['probe:devfreq'] ?? ''
       }
@@ -30,7 +34,12 @@ function fakeShell(outputs: Record<string, string>) {
         return outputs.debuggable ?? '0'
       }
       if (command.includes('max_brightness')) {
-        return outputs['probe:backlight-max'] ?? ''
+        const privileged = command.startsWith('su 0 ')
+        return privileged
+          ? (outputs['su:probe:backlight-max'] ??
+              outputs['probe:backlight-max'] ??
+              '')
+          : (outputs['probe:backlight-max'] ?? '')
       }
       if (command.includes('/sys/class/devfreq/')) {
         const kind =
@@ -52,19 +61,31 @@ function fakeShell(outputs: Record<string, string>) {
         return outputs.brightness ?? ''
       }
       if (command.includes('/sys/class/backlight/')) {
-        return outputs.brightness ?? ''
+        const privileged = command.startsWith('su 0 ')
+        return privileged
+          ? (outputs['su:brightness'] ?? outputs.brightness ?? '')
+          : (outputs.brightness ?? '')
       }
       if (command.includes('thermal_zone*/type')) {
-        return outputs['thermal:types'] ?? ''
+        const privileged = command.startsWith('su 0 ')
+        return privileged
+          ? (outputs['su:thermal:types'] ?? outputs['thermal:types'] ?? '')
+          : (outputs['thermal:types'] ?? '')
       }
       if (command.includes('thermal_zone*/temp')) {
-        return outputs['thermal:temps'] ?? ''
+        const privileged = command.startsWith('su 0 ')
+        return privileged
+          ? (outputs['su:thermal:temps'] ?? outputs['thermal:temps'] ?? '')
+          : (outputs['thermal:temps'] ?? '')
       }
       if (command.includes('dumpsys thermalservice')) {
         return outputs['thermal:service'] ?? ''
       }
       if (command.includes('power_supply/battery')) {
-        return outputs['battery:node'] ?? ''
+        const privileged = command.startsWith('su 0 ')
+        return privileged
+          ? (outputs['su:battery:node'] ?? outputs['battery:node'] ?? '')
+          : (outputs['battery:node'] ?? '')
       }
       if (command.includes('dumpsys battery')) {
         return outputs['battery:dumpsys'] ?? ''
@@ -249,11 +270,12 @@ describe('collectMetrics', () => {
     const devfreqCommands = shell.calls
       .at(-1)!
       .filter((command) => command.includes('/sys/class/devfreq/'))
-    expect(devfreqCommands).toHaveLength(2)
+    expect(devfreqCommands).toHaveLength(4)
     expect(
       devfreqCommands.filter((command) => command.startsWith('su 0 ')),
     ).toEqual([
       expect.stringContaining('/sys/class/devfreq/mtk-dvfsrc-devfreq/'),
+      expect.stringContaining('/sys/class/devfreq/mtk-dvfsrc-devfreq/trans_stat'),
     ])
   })
 
@@ -351,6 +373,7 @@ describe('collectMetrics', () => {
     expect(snapshot.cpu.status).toBe('supported')
     expect(snapshot.cpu.cpus).toHaveLength(8)
     expect(snapshot.cpu.cpus[0].speed).toBe(1800)
+    expect(snapshot.cpu.cpus[0].online).toBe(true)
     expect(snapshot.cpu.loads).toHaveLength(8)
     expect(snapshot.cpu.temperatureC).toBe(31.1)
     expect(snapshot.memory).toMatchObject({
@@ -375,6 +398,8 @@ describe('collectMetrics', () => {
     expect(snapshot.thermal.zones[0]).toEqual({
       name: 'cpu-0-0',
       temperatureC: 52,
+      index: 0,
+      raw: 52000,
     })
     expect(snapshot.thermal.thermalStatus).toBe(0)
     expect(snapshot.thermal.coolingDevices).toHaveLength(4)
@@ -427,6 +452,39 @@ describe('collectMetrics', () => {
     expect(snapshot.thermal.source).toBe('dumpsys_hal')
   })
 
+  it('reuses su for thermal, battery and backlight on a debug build', async () => {
+    const outputs = healthyOutputs()
+    outputs.debuggable = '1'
+    outputs['thermal:temps'] = ''
+    outputs['thermal:types'] = ''
+    outputs['su:thermal:temps'] = zoneTemps
+    outputs['su:thermal:types'] = zoneTypes
+    outputs['battery:node'] = ''
+    outputs['su:battery:node'] = powerNode
+    outputs['probe:backlight-max'] = ''
+    outputs['su:probe:backlight-max'] = '4095'
+    outputs.brightness = '103'
+    outputs['su:brightness'] = '3074'
+    const shell = fakeShell(outputs)
+
+    const snapshot = await collectMetrics('debug-device', shell.run, new Map())
+
+    expect(snapshot.thermal.source).toBe('sysfs')
+    expect(snapshot.thermal.zones.some((zone) => /gpu/i.test(zone.name))).toBe(
+      true,
+    )
+    expect(snapshot.battery.source).toBe('power_supply')
+    expect(snapshot.battery.powerW).not.toBeNull()
+    expect(snapshot.display.brightnessMax).toBe(4095)
+    expect(snapshot.display.brightnessRaw).toBe(3074)
+    expect(
+      shell.calls
+        .flat()
+        .filter((command) => command.startsWith('su 0 '))
+        .some((command) => command.includes('thermal_zone')),
+    ).toBe(true)
+  })
+
   it('says a device exposes no thermal zones when neither source answers', async () => {
     const outputs = healthyOutputs()
     outputs['probe:thermal'] = ''
@@ -472,6 +530,21 @@ describe('collectMetrics', () => {
       name: 'com.example.player',
       pid: 4242,
     })
+  })
+
+  it('keeps each core on its own frequency when one core is offline', async () => {
+    const outputs = healthyOutputs()
+    outputs['freq:1'] = ''
+    outputs['online:1'] = '0'
+    outputs['freq:2'] = '900000'
+    const shell = fakeShell(outputs)
+
+    const snapshot = await collectMetrics('device', shell.run, new Map())
+
+    expect(snapshot.cpu.cpus[0].speed).toBe(1800)
+    expect(snapshot.cpu.cpus[1].online).toBe(false)
+    expect(snapshot.cpu.cpus[1].speed).toBeUndefined()
+    expect(snapshot.cpu.cpus[2].speed).toBe(900)
   })
 
   it('keeps the other domains alive when one of them cannot be read', async () => {

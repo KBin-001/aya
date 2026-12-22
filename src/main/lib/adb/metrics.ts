@@ -11,9 +11,12 @@ import {
   isThrottling,
   parseBrightness,
   parseDevfreqReadings,
+  parseTransStat,
   parseDisplayInfo,
   selectDevfreqNode,
+  parseCpuFrequencySlots,
   parseCpuFrequencies,
+  parseCpuOnline,
   parseCpuStat,
   parseCpuTemperature,
   parseDumpsysBatteryPower,
@@ -52,6 +55,27 @@ const THERMAL_ZONE_TEMPS =
   'cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null'
 
 type DevfreqAccess = 'shell' | 'su'
+type NodeAccess = DevfreqAccess
+
+/** Run a sysfs read as root on userdebug builds that hide the node from shell. */
+function privileged(command: string, access: NodeAccess | undefined): string {
+  if (access !== 'su') return command
+  return `su 0 sh -c '${command.replace(/'/g, `'\\''`)}' 2>/dev/null`
+}
+
+function thermalTempsReadable(text: string | undefined): boolean {
+  return /^-?\d+/.test(trim(text || ''))
+}
+
+function singleBacklightMax(text: string | undefined): number | null {
+  const backlightMaxText = trim(text || '')
+  const backlightMaxValue = toNum(backlightMaxText)
+  // Several backlight nodes would print several maxima on one line, which is
+  // not a range; only a single number is usable.
+  return /^\d+$/.test(backlightMaxText) && Number.isFinite(backlightMaxValue)
+    ? backlightMaxValue
+    : null
+}
 
 /** Use the same devfreq read command for probing and sampling. */
 function devfreqScan(
@@ -83,9 +107,12 @@ interface IDeviceProbe {
    * costing three seconds on every single tick.
    */
   thermalZonesReadable: boolean
+  /** How the readable thermal zone files are opened on later ticks. */
+  thermalAccess?: NodeAccess
   powerSupplyBattery: boolean
   /** The node answered a read, so the battery service dump is not needed. */
   powerSupplyReadable: boolean
+  powerAccess?: NodeAccess
   /** devfreq node carrying the DDR clock, when the device has one. */
   ddrNode: string | null
   /** devfreq node carrying the GPU clock, when the device has one. */
@@ -95,6 +122,7 @@ interface IDeviceProbe {
   gpuAccess?: DevfreqAccess
   /** Range of the backlight scale, when a backlight node publishes one. */
   brightnessMax: number | null
+  backlightAccess?: NodeAccess
 }
 
 interface IRead {
@@ -187,34 +215,98 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
   })
 
   if (trim(debuggable || '') === '1' && unreadable.length) {
-    const privileged = await runShell(
+    const privilegedReads = await runShell(
       unreadable.map((node) => devfreqScan(node, 'su')),
     )
     unreadable.forEach((node, index) => {
-      if (parseDevfreqReadings(privileged[index] || '').ok)
+      if (parseDevfreqReadings(privilegedReads[index] || '').ok)
         verified.set(node, 'su')
     })
   }
-  // Several backlight nodes would print several maxima on one line, which is
-  // not a range; only a single number is usable.
-  const backlightMaxText = trim(backlightMax || '')
-  const backlightMaxValue = toNum(backlightMaxText)
-  const brightnessMax =
-    /^\d+$/.test(backlightMaxText) && Number.isFinite(backlightMaxValue)
-      ? backlightMaxValue
-      : null
+
+  const debugBuild = trim(debuggable || '') === '1'
+  let thermalTempsText = thermalTemps
+  let thermalAccess: NodeAccess = 'shell'
+  let powerFields = powerSupplyFields
+  let powerAccess: NodeAccess = 'shell'
+  let backlightMaxText = backlightMax
+  let backlightAccess: NodeAccess = 'shell'
+
+  // Production SELinux often hides thermal, battery and backlight nodes from
+  // the shell user. Userdebug builds already reuse `su` for devfreq; the same
+  // fallback is what makes GPU temperature, battery power and the real
+  // backlight maximum available to the overview.
+  if (debugBuild) {
+    const retries: { key: 'thermal' | 'power' | 'backlight'; command: string }[] =
+      []
+    if (
+      contain(thermalDir || '', 'thermal_zone') &&
+      !thermalTempsReadable(thermalTempsText)
+    ) {
+      retries.push({
+        key: 'thermal',
+        command: privileged(THERMAL_ZONE_TEMPS, 'su'),
+      })
+    }
+    if (!parsePowerSupplyBattery(powerFields || '').ok) {
+      retries.push({
+        key: 'power',
+        command: privileged(POWER_SUPPLY_SCAN, 'su'),
+      })
+    }
+    if (singleBacklightMax(backlightMaxText) === null) {
+      retries.push({
+        key: 'backlight',
+        command: privileged(
+          'cat /sys/class/backlight/*/max_brightness 2>/dev/null',
+          'su',
+        ),
+      })
+    }
+    if (retries.length) {
+      const privilegedResults = await runShell(
+        retries.map((item) => item.command),
+      )
+      retries.forEach((item, index) => {
+        const value = privilegedResults[index] || ''
+        if (item.key === 'thermal' && thermalTempsReadable(value)) {
+          thermalTempsText = value
+          thermalAccess = 'su'
+        }
+        if (item.key === 'power' && parsePowerSupplyBattery(value).ok) {
+          powerFields = value
+          powerAccess = 'su'
+        }
+        if (item.key === 'backlight' && singleBacklightMax(value) !== null) {
+          backlightMaxText = value
+          backlightAccess = 'su'
+        }
+      })
+    }
+  }
+
+  const brightnessMax = singleBacklightMax(backlightMaxText)
 
   return {
     cores: cpus.ok ? cpus.value.length : 0,
     thermalZones: contain(thermalDir || '', 'thermal_zone'),
-    thermalZonesReadable: /^-?\d+/.test(trim(thermalTemps || '')),
-    powerSupplyBattery: !isEmpty(trim(powerSupply || '')),
-    powerSupplyReadable: parsePowerSupplyBattery(powerSupplyFields || '').ok,
+    thermalZonesReadable: thermalTempsReadable(thermalTempsText),
+    thermalAccess: thermalTempsReadable(thermalTempsText)
+      ? thermalAccess
+      : undefined,
+    powerSupplyBattery:
+      !isEmpty(trim(powerSupply || '')) ||
+      parsePowerSupplyBattery(powerFields || '').ok,
+    powerSupplyReadable: parsePowerSupplyBattery(powerFields || '').ok,
+    powerAccess: parsePowerSupplyBattery(powerFields || '').ok
+      ? powerAccess
+      : undefined,
     ddrNode,
     gpuNode,
     ddrAccess: ddrNode ? verified.get(ddrNode) : undefined,
     gpuAccess: gpuNode ? verified.get(gpuNode) : undefined,
     brightnessMax,
+    backlightAccess: brightnessMax === null ? undefined : backlightAccess,
   }
 }
 
@@ -237,11 +329,21 @@ function buildReads(probe: IDeviceProbe): IRead[] {
       key: `freq:${core}`,
       command: `cat /sys/devices/system/cpu/cpu${core}/cpufreq/scaling_cur_freq`,
     })
+    reads.push({
+      key: `online:${core}`,
+      command: `cat /sys/devices/system/cpu/cpu${core}/online 2>/dev/null`,
+    })
   }
 
   if (probe.thermalZones && probe.thermalZonesReadable) {
-    reads.push({ key: 'thermal:types', command: THERMAL_ZONE_TYPES })
-    reads.push({ key: 'thermal:temps', command: THERMAL_ZONE_TEMPS })
+    reads.push({
+      key: 'thermal:types',
+      command: privileged(THERMAL_ZONE_TYPES, probe.thermalAccess),
+    })
+    reads.push({
+      key: 'thermal:temps',
+      command: privileged(THERMAL_ZONE_TEMPS, probe.thermalAccess),
+    })
   }
   reads.push({ key: 'thermal:service', command: 'dumpsys thermalservice' })
 
@@ -250,7 +352,10 @@ function buildReads(probe: IDeviceProbe): IRead[] {
   // listing the directory: some boards refuse `ls` to the shell user but still
   // allow `cat`.
   if (probe.powerSupplyReadable) {
-    reads.push({ key: 'battery:node', command: POWER_SUPPLY_SCAN })
+    reads.push({
+      key: 'battery:node',
+      command: privileged(POWER_SUPPLY_SCAN, probe.powerAccess),
+    })
   } else {
     reads.push({ key: 'battery:dumpsys', command: 'dumpsys battery' })
   }
@@ -260,11 +365,25 @@ function buildReads(probe: IDeviceProbe): IRead[] {
       key: 'ddr',
       command: devfreqScan(probe.ddrNode, probe.ddrAccess),
     })
+    reads.push({
+      key: 'ddr:trans',
+      command: privileged(
+        `cat /sys/class/devfreq/${probe.ddrNode}/trans_stat 2>/dev/null`,
+        probe.ddrAccess,
+      ),
+    })
   }
   if (probe.gpuAccess && probe.gpuNode) {
     reads.push({
       key: 'gpu',
       command: devfreqScan(probe.gpuNode, probe.gpuAccess, 'gpu'),
+    })
+    reads.push({
+      key: 'gpu:trans',
+      command: privileged(
+        `cat /sys/class/devfreq/${probe.gpuNode}/trans_stat 2>/dev/null`,
+        probe.gpuAccess,
+      ),
     })
   }
 
@@ -284,7 +403,10 @@ function buildReads(probe: IDeviceProbe): IRead[] {
     command:
       probe.brightnessMax === null
         ? 'settings get system screen_brightness'
-        : 'cat /sys/class/backlight/*/brightness 2>/dev/null',
+        : privileged(
+            'cat /sys/class/backlight/*/brightness 2>/dev/null',
+            probe.backlightAccess,
+          ),
   })
 
   reads.push({ key: 'memory', command: 'cat /proc/meminfo' })
@@ -326,10 +448,20 @@ function readCpu(
   }
 
   const frequencies: string[] = []
+  const onlineFlags: Array<boolean | null> = []
   for (let core = 0; core < probe.cores; core++) {
     frequencies.push(outputs[`freq:${core}`] || '')
+    onlineFlags.push(parseCpuOnline(outputs[`online:${core}`] || ''))
   }
   const speeds = parseCpuFrequencies(frequencies)
+  const slots = parseCpuFrequencySlots(frequencies)
+  const withSpeeds = speeds.ok
+    ? attachCpuSpeeds(first.value, slots)
+    : first.value
+  const cpus = withSpeeds.map((cpu, index) => {
+    const online = onlineFlags[index]
+    return online === null || online === undefined ? cpu : { ...cpu, online }
+  })
 
   // A window with no elapsed ticks (a device that ignored the fractional
   // sleep) would divide by zero; report no load for it instead of NaN.
@@ -345,7 +477,7 @@ function readCpu(
   return {
     source: 'proc_stat',
     status: 'supported',
-    cpus: speeds.ok ? attachCpuSpeeds(first.value, speeds.value) : first.value,
+    cpus,
     loads,
     temperatureC,
   }
@@ -493,6 +625,7 @@ function readDdr(
       reason: outcome.reason,
       frequencyMhz: null,
       availableMhz: [],
+      residencyMs: null,
     }
   }
 
@@ -501,6 +634,7 @@ function readDdr(
     status: 'supported',
     frequencyMhz: outcome.reading.frequencyMhz,
     availableMhz: outcome.reading.availableMhz,
+    residencyMs: parseTransStat(outputs['ddr:trans'] || ''),
   }
 }
 
@@ -525,6 +659,7 @@ function readGpu(
       loadPct: null,
       governor: null,
       throttled: false,
+      residencyMs: null,
     }
   }
 
@@ -541,6 +676,7 @@ function readGpu(
     loadPct,
     governor,
     throttled: isGpuThrottled(frequencyMhz, observed, governor),
+    residencyMs: parseTransStat(outputs['gpu:trans'] || ''),
   }
 }
 

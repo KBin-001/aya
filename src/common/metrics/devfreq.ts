@@ -2,6 +2,7 @@ import toNum from 'licia/toNum'
 import trim from 'licia/trim'
 import { fail, ok, ParseResult } from './result'
 import { parseKeyedLines } from './text'
+import type { IFreqResidency } from './types'
 
 export type DevfreqKind = 'ddr' | 'gpu'
 
@@ -74,15 +75,18 @@ export interface IDevfreqReading {
  */
 const HZ_VS_MHZ_FLOOR = 1e6
 
-function readFrequencyMhz(raw: string | undefined): number | null {
-  if (!raw) {
-    return null
-  }
-  const value = toNum(raw)
+export function frequencyToMhz(value: number): number | null {
   if (!Number.isFinite(value) || value <= 0) {
     return null
   }
   return value < HZ_VS_MHZ_FLOOR ? value : Math.round(value / 1e6)
+}
+
+function readFrequencyMhz(raw: string | undefined): number | null {
+  if (!raw) {
+    return null
+  }
+  return frequencyToMhz(toNum(raw))
 }
 
 /**
@@ -124,4 +128,34 @@ export function parseDevfreqReadings(
     // drawing a 4000% graph.
     loadPct: load !== null && load <= 100 ? load : null,
   })
+}
+
+/**
+ * Read the `time(ms)` column of a devfreq `trans_stat` table.
+ *
+ * Transition counts alone are not residency. Only a table that publishes
+ * time-in-state can replace the sampling estimate.
+ */
+export function parseTransStat(text: string): IFreqResidency[] | null {
+  if (!text || !/time\s*\(ms\)/i.test(text)) {
+    return null
+  }
+
+  const rows: IFreqResidency[] = []
+  for (const raw of text.split('\n')) {
+    const line = trim(raw).replace(/^\*\s*/, '')
+    const match = /^(\d+)\s*:/.exec(line)
+    if (!match) continue
+    const mhz = frequencyToMhz(toNum(match[1]))
+    const numbers = line
+      .slice(line.indexOf(':') + 1)
+      .trim()
+      .split(/\s+/)
+      .map((entry) => toNum(entry))
+      .filter((entry) => Number.isFinite(entry))
+    if (mhz === null || !numbers.length) continue
+    rows.push({ mhz, timeMs: numbers[numbers.length - 1] })
+  }
+
+  return rows.length ? rows : null
 }

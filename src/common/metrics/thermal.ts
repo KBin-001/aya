@@ -94,7 +94,12 @@ export function parseThermalZones(
   names.forEach((name, index) => {
     const temperature = toNum(temperatures[index])
     if (!Number.isNaN(temperature)) {
-      zones.push({ name, temperatureC: temperature / 1000 })
+      zones.push({
+        name,
+        temperatureC: temperature / 1000,
+        index,
+        raw: temperature,
+      })
     }
   })
 
@@ -179,6 +184,7 @@ export function parseThermalService(
   const zones: IThermalZone[] = map(zoneSource, (temperatureC, name) => ({
     name,
     temperatureC,
+    raw: temperatureC,
   }))
 
   if (thermalStatus === null && isEmpty(zones) && isEmpty(coolingDevices)) {

@@ -5,6 +5,7 @@ import { shell } from './base'
 import {
   attachCpuSpeeds,
   cpuLoadBetween,
+  parseCpuFrequencySlots,
   parseCpuFrequencies,
   parseCpuStat,
   parseCpuTemperature,
@@ -57,8 +58,9 @@ export async function getCpus(deviceId: string, speed = true) {
     map(cpus.value, (cpu, idx) => cpuFrequencyPath(idx)),
   )
   const speeds = parseCpuFrequencies(freqs)
+  if (!speeds.ok) return cpus.value
 
-  return speeds.ok ? attachCpuSpeeds(cpus.value, speeds.value) : cpus.value
+  return attachCpuSpeeds(cpus.value, parseCpuFrequencySlots(freqs))
 }
 
 export async function getCpuTemperature(deviceId: string) {

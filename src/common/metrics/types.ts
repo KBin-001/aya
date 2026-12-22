@@ -21,6 +21,10 @@ export interface IThermalZone {
   /** Zone name as the kernel exposes it, e.g. `cpu-0-0` or `mtktsbattery`. */
   name: string
   temperatureC: number
+  /** Kernel zone index when the reading came from sysfs; omitted for HAL dumps. */
+  index?: number
+  /** Original sensor value before unit conversion, when the source published one. */
+  raw?: number
 }
 
 export interface ICoolingDevice {
@@ -52,9 +56,17 @@ export interface IBatteryReading extends IReading {
   temperatureC: number | null
 }
 
+export interface IFreqResidency {
+  mhz: number
+  /** Cumulative time spent at this frequency, in milliseconds. */
+  timeMs: number
+}
+
 export interface IDdrReading extends IReading {
   frequencyMhz: number | null
   availableMhz: number[]
+  /** Platform time-in-state counters when `trans_stat` publishes them. */
+  residencyMs: IFreqResidency[] | null
 }
 
 export interface IDisplayReading extends IReading {
@@ -72,10 +84,12 @@ export interface IGpuReading extends IReading {
   loadPct: number | null
   governor: string | null
   throttled: boolean
+  /** Platform time-in-state counters when `trans_stat` publishes them. */
+  residencyMs: IFreqResidency[] | null
 }
 
 export interface ICpuSnapshot extends IReading {
-  cpus: { times: ICpuTimes; speed?: number }[]
+  cpus: { times: ICpuTimes; speed?: number; online?: boolean }[]
   /** Busy share of each core over the sampling window, 0..1. */
   loads: number[]
   /** Average of the CPU temperature zones, three significant digits. */

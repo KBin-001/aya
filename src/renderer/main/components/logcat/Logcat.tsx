@@ -20,6 +20,13 @@ import LunaModal from 'luna-modal'
 import Style from './Logcat.module.scss'
 import LogSceneExportDrawer from './LogSceneExportDrawer'
 import className from 'licia/className'
+import { ArrowLeft, Crosshair, RotateCcw } from 'lucide-react'
+import logJump, {
+  closestLogEntry,
+  entryTimestamp,
+  LogFilterSnapshot,
+  LogJumpTarget,
+} from '../../store/logJump'
 
 const KERNEL_FILTERS = [
   ['\u5145\u7535', 'charger|battery|typec|usb|sgm|mtk_pbm'],
@@ -155,6 +162,19 @@ export default observer(function Logcat() {
   const [mtkStatus, setMtkStatus] = useState('')
   const [mtkOutputDir, setMtkOutputDir] = useState(loadMtkOutputDir)
   const [logcatId, setLogcatId] = useState('')
+  const [jump, setJump] = useState<{
+    target: LogJumpTarget
+    status: 'pending' | 'found' | 'missing' | 'empty' | 'notVisible'
+    nearest?: string
+    from?: string
+    to?: string
+    filtersChanged?: boolean
+  } | null>(null)
+  const appliedJumpRef = useRef(0)
+  const jumpRawRef = useRef<{ raw: any; token: number } | null>(null)
+  const savedFilterRef = useRef<LogFilterSnapshot | null>(null)
+  const highlightRef = useRef<HTMLElement | null>(null)
+  const jumpTimersRef = useRef<number[]>([])
   const logcatRef = useRef<Logcat>(null)
   const logcatIdRef = useRef('')
   const filterRef = useRef(filter)
@@ -187,6 +207,7 @@ useEffect(() => {
     }
   }, [logSession.keyword])
   const { device } = store
+  const connectedDeviceId = store.connectedDeviceId
   // Kernel view semantics apply to both the 'kernel' and 'mtklog' sources
   // (mtklog = live kernel log capture with explicit start/stop/export).
   const kernelLike = source === 'kernel' || source === 'mtklog'
@@ -200,6 +221,10 @@ useEffect(() => {
   )
 
   useEffect(() => {
+    let cancelled = false
+    let opening = false
+    let retryTimer: number | null = null
+
     function onLogcatEntries(id: string, entries: any[]) {
       if (logcatIdRef.current !== id) {
         return
@@ -207,22 +232,66 @@ useEffect(() => {
       if (entries?.length) logSession.append(entries)
       ingest(entries)
     }
-    const offLogcatEntries = main.on('logcatEntries', onLogcatEntries)
-    // Auto-open only for logcat/kernel; 'mtklog' waits for an explicit start.
-    if (device && (source === 'logcat' || source === 'kernel')) {
-      main.openLogcat(device.id, source).then((id) => updateLogcatId(id))
+
+    function scheduleOpenRetry() {
+      if (cancelled || retryTimer !== null) return
+      if (!connectedDeviceId) return
+      if (source !== 'logcat' && source !== 'kernel') return
+      retryTimer = window.setTimeout(() => {
+        retryTimer = null
+        if (!cancelled) openLiveSession()
+      }, 1000)
     }
 
+    function openLiveSession() {
+      if (opening) return
+      if (!connectedDeviceId) return
+      if (source !== 'logcat' && source !== 'kernel') return
+      opening = true
+      main
+        .openLogcat(connectedDeviceId, source)
+        .then((id) => {
+          if (cancelled) {
+            main.closeLogcat(id).catch(() => undefined)
+            return
+          }
+          updateLogcatId(id)
+        })
+        .catch((err) => {
+          console.error('Logcat openLogcat failed', err)
+          scheduleOpenRetry()
+        })
+        .finally(() => {
+          opening = false
+        })
+    }
+
+    const offLogcatEntries = main.on('logcatEntries', onLogcatEntries)
+    // 失效的实时会话只清理 id，历史缓存仍保留在页面中；设备恢复后重建会话。
+    const offLogcatClosed = main.on('logcatClosed', (id: string) => {
+      if (logcatIdRef.current !== id) return
+      updateLogcatId('')
+      scheduleOpenRetry()
+    })
+    // Auto-open only for logcat/kernel; 'mtklog' waits for an explicit start.
+    openLiveSession()
+
     return () => {
+      cancelled = true
       offLogcatEntries()
+      offLogcatClosed()
+      if (retryTimer !== null) {
+        window.clearTimeout(retryTimer)
+        retryTimer = null
+      }
       if (logcatIdRef.current) {
-        main.closeLogcat(logcatIdRef.current)
+        main.closeLogcat(logcatIdRef.current).catch(() => undefined)
         updateLogcatId('')
       }
       pendingRef.current.clear()
       stopDrain()
     }
-  }, [source])
+  }, [source, connectedDeviceId])
 
   useEffect(() => {
     const off = main.on('mtklogProgress', ({ message }) => {
@@ -348,6 +417,12 @@ useEffect(() => {
     pendingRef.current.clear()
     stopDrain()
     logcat.clear()
+    // luna-logcat's clear() drops `entries` and its virtual list, but keeps
+    // the stale `displayEntries` array; reset it so rows rebuilt afterwards
+    // never point at detached DOM containers.
+    if (Array.isArray((logcat as any).displayEntries)) {
+      ;(logcat as any).displayEntries = []
+    }
     const filterKernel = kernelLikeRef.current
     const keywords = kernelKeywordsRef.current
     const entries = historyRef.current.recent(MAX_RENDER_ENTRIES, (entry) =>
@@ -358,6 +433,17 @@ useEffect(() => {
     }
     if (entries.length) {
       logcat.scrollToEnd()
+    }
+    const pendingJump = jumpRawRef.current
+    if (pendingJump && store.panel === 'logcat') {
+      // Re-apply the highlight after a rebuild (e.g. the debounced keyword
+      // filter refresh triggered when a jump clears the keyword).
+      jumpTimersRef.current.push(
+        window.setTimeout(
+          () => locateJumpEntry(pendingJump.raw, pendingJump.token),
+          0,
+        ),
+      )
     }
   }
 
@@ -383,6 +469,9 @@ useEffect(() => {
     stopDrain()
     if (logcatRef.current) {
       logcatRef.current.clear()
+      if (Array.isArray((logcatRef.current as any).displayEntries)) {
+        ;(logcatRef.current as any).displayEntries = []
+      }
     }
   }
 
@@ -500,6 +589,318 @@ useEffect(() => {
     }
   }
 
+  // ---- performance event jump -----------------------------------------
+  function pageCopy(key: string) {
+    return t('performancePage.' + key)
+  }
+
+  function clockText(time: number) {
+    return dateFormat(new Date(time), 'HH:MM:ss')
+  }
+
+  function filterSnapshot(): LogFilterSnapshot {
+    return {
+      source,
+      kernelKeyword,
+      priority: filter.priority ?? 2,
+      package: filter.package,
+      tag: filter.tag,
+      paused,
+      softWrap,
+      follow: logSession.follow,
+    }
+  }
+
+  function clearJumpTimers() {
+    for (const id of jumpTimersRef.current) {
+      window.clearTimeout(id)
+    }
+    jumpTimersRef.current = []
+    if (highlightRef.current) {
+      highlightRef.current.classList.remove(Style.logJumpHit)
+      highlightRef.current = null
+    }
+  }
+
+  function restoreSavedFilters(backToPerformance = false) {
+    const snap = savedFilterRef.current
+    savedFilterRef.current = null
+    jumpRawRef.current = null
+    clearJumpTimers()
+    setJump(null)
+    logJump.clear()
+    if (snap) {
+      if (snap.source !== source) {
+        onSourceChange(snap.source)
+      }
+      kernelKeywordsRef.current = parseKernelKeywords(snap.kernelKeyword)
+      setKernelKeyword(snap.kernelKeyword)
+      logSession.setKeyword(snap.kernelKeyword)
+      const nextFilter = {
+        priority: snap.priority,
+        package: snap.package,
+        tag: snap.tag,
+      }
+      filterRef.current = nextFilter
+      setFilter(nextFilter)
+      setSoftWrap(snap.softWrap)
+      logSession.setFollow(snap.follow)
+      if (snap.paused !== paused) {
+        setPaused(snap.paused)
+        if (logcatIdRef.current) {
+          if (snap.paused) {
+            main.pauseLogcat(logcatIdRef.current).catch(() => undefined)
+          } else {
+            main.resumeLogcat(logcatIdRef.current).catch(() => undefined)
+          }
+        }
+      }
+      notify(pageCopy('logJumpRestored'), { icon: 'info' })
+    }
+    if (backToPerformance) store.selectPanel('performance')
+  }
+
+  /**
+   * Scroll the virtualized log list to the buffered entry matching `raw` and
+   * highlight it. Rows are only mounted around the current scroll offset, so
+   * this is retried for a few frames while the list re-renders.
+   */
+  function locateJumpEntry(raw: any, token: number, tries = 0) {
+    const logcat: any = logcatRef.current
+    if (!logcat) return
+    const virtualList: any = logcat.virtualList
+    const rawTime = entryTimestamp(raw)
+    const matches = (item: any) => {
+      const itemTime = entryTimestamp(item)
+      if (rawTime === null || itemTime === null) return false
+      return (
+        Math.abs(itemTime - rawTime) <= 1 &&
+        item.message === raw.message &&
+        item.tag === raw.tag
+      )
+    }
+    // Prefer live virtual-list rows (stale copies can share timestamp/message).
+    const items: any[] = virtualList?.items || []
+    let matchedIndex = -1
+    let targetItem: any = null
+    for (let i = items.length - 1; i >= 0; i--) {
+      const candidate = items[i]?.el?.__ayaEntry
+      if (candidate && matches(candidate)) {
+        targetItem = candidate
+        matchedIndex = i
+        break
+      }
+    }
+    if (!targetItem) {
+      const display: any[] = logcat.displayEntries || []
+      for (let i = display.length - 1; i >= 0; i--) {
+        if (matches(display[i])) {
+          targetItem = display[i]
+          break
+        }
+      }
+      if (targetItem) {
+        matchedIndex = items.findIndex(
+          (entry) => entry?.el === targetItem.container,
+        )
+      }
+    }
+    if (!targetItem || matchedIndex < 0) {
+      if (tries >= 12) {
+        setJump((previous) =>
+          previous && previous.target.token === token
+            ? { ...previous, status: 'notVisible' }
+            : previous,
+        )
+        return
+      }
+      jumpTimersRef.current.push(
+        window.setTimeout(() => {
+          virtualList?.render?.()
+          locateJumpEntry(raw, token, tries + 1)
+        }, 70),
+      )
+      return
+    }
+    const element = targetItem.container as HTMLElement | undefined
+    if (element?.isConnected) {
+      if (highlightRef.current && highlightRef.current !== element) {
+        highlightRef.current.classList.remove(Style.logJumpHit)
+      }
+      highlightRef.current = element
+      element.classList.add(Style.logJumpHit)
+      const time = entryTimestamp(targetItem)
+      setJump((previous) =>
+        previous && previous.target.token === token
+          ? {
+              ...previous,
+              status: 'found',
+              nearest: time !== null ? clockText(time) : undefined,
+            }
+          : previous,
+      )
+      return
+    }
+    const scroller: HTMLElement | undefined = virtualList?.container
+    if (scroller) {
+      let offset = 0
+      for (let i = 0; i < matchedIndex; i++) {
+        offset += items[i]?.height || 24
+      }
+      const rowHeight = targetItem.container?.virtualListItem?.height || 24
+      const nextTop = Math.max(
+        0,
+        offset - scroller.clientHeight / 2 + rowHeight / 2,
+      )
+      if (Math.abs(scroller.scrollTop - nextTop) > 2) {
+        scroller.scrollTop = nextTop
+        scroller.dispatchEvent(new Event('scroll'))
+      }
+    }
+    if (tries >= 14) {
+      setJump((previous) =>
+        previous && previous.target.token === token
+          ? { ...previous, status: 'notVisible' }
+          : previous,
+      )
+      return
+    }
+    jumpTimersRef.current.push(
+      window.setTimeout(() => {
+        virtualList?.render?.()
+        locateJumpEntry(raw, token, tries + 1)
+      }, 70),
+    )
+  }
+
+  /** Clear only the filters that would hide the matched row. */
+  function beginJumpLocate(
+    target: LogJumpTarget,
+    raw: any,
+    from: string,
+    to: string,
+  ) {
+    let filtersChanged = false
+    let needsRebuild = false
+    if (kernelLikeRef.current && kernelKeywordsRef.current.length > 0) {
+      kernelKeywordsRef.current = []
+      setKernelKeyword('')
+      logSession.setKeyword('')
+      filtersChanged = true
+      needsRebuild = true
+    } else if (!kernelLikeRef.current) {
+      const currentFilter = filterRef.current
+      if (
+        !!currentFilter.tag ||
+        (currentFilter.priority ?? 2) > 2 ||
+        !!currentFilter.package
+      ) {
+        const relaxed = { priority: 2 }
+        filterRef.current = relaxed
+        setFilter(relaxed)
+        filtersChanged = true
+      }
+    }
+    logSession.setFollow(false)
+    jumpRawRef.current = { raw, token: target.token }
+    setJump({ target, status: 'pending', from, to, filtersChanged })
+    jumpTimersRef.current.push(
+      window.setTimeout(() => {
+        if (store.panel !== 'logcat' || appliedJumpRef.current !== target.token) {
+          return
+        }
+        if (needsRebuild) {
+          // rebuildVisibleEntries re-runs locateJumpEntry after rebuilding.
+          rebuildVisibleEntries()
+          return
+        }
+        locateJumpEntry(raw, target.token)
+      }, 0),
+    )
+  }
+
+  /**
+   * Search the buffered log history for the event time. On a fresh mount the
+   * stream needs a moment to deliver its first batch, so an empty history is
+   * retried briefly before reporting that the buffer does not cover the time.
+   */
+  function searchJumpTarget(target: LogJumpTarget, attempt = 0) {
+    if (
+      store.panel !== 'logcat' ||
+      logJump.target?.token !== target.token ||
+      appliedJumpRef.current !== target.token
+    ) {
+      return
+    }
+    const history = historyRef.current.toArray()
+    const closest = closestLogEntry(history, target.time, 15_000)
+    const times = history
+      .map((entry) => entryTimestamp(entry))
+      .filter((value): value is number => value !== null)
+    const from = times.length ? clockText(Math.min(...times)) : ''
+    const to = times.length ? clockText(Math.max(...times)) : ''
+    if (closest) {
+      beginJumpLocate(target, closest.entry, from, to)
+      return
+    }
+    if (history.length === 0 && attempt < 10) {
+      setJump((previous) =>
+        previous && previous.target.token === target.token
+          ? { ...previous, status: 'pending', from, to }
+          : previous,
+      )
+      jumpTimersRef.current.push(
+        window.setTimeout(() => searchJumpTarget(target, attempt + 1), 250),
+      )
+      return
+    }
+    jumpRawRef.current = null
+    setJump({
+      target,
+      status: history.length ? 'missing' : 'empty',
+      from,
+      to,
+      filtersChanged: false,
+    })
+  }
+
+  useEffect(() => {
+    const target = logJump.target
+    if (!target || store.panel !== 'logcat' || target.deviceId !== device?.id) {
+      return
+    }
+    if (target.token === appliedJumpRef.current) return
+    appliedJumpRef.current = target.token
+    jumpRawRef.current = null
+    clearJumpTimers()
+    savedFilterRef.current = filterSnapshot()
+    setJump({ target, status: 'pending', from: '', to: '', filtersChanged: false })
+    searchJumpTarget(target, 0)
+  }, [logJump.target, store.panel, device?.id])
+
+  useEffect(() => {
+    return () => {
+      clearJumpTimers()
+    }
+  }, [])
+
+  const jumpStatusText = jump
+    ? jump.status === 'found'
+      ? pageCopy('logJumpStatusFound').replace(
+          '{{time}}',
+          jump.nearest ?? clockText(jump.target.time),
+        )
+      : jump.status === 'missing'
+        ? pageCopy('logJumpStatusMissing')
+            .replace('{{from}}', jump.from || '—')
+            .replace('{{to}}', jump.to || '—')
+        : jump.status === 'empty'
+          ? pageCopy('logJumpStatusEmpty')
+          : jump.status === 'notVisible'
+            ? pageCopy('logJumpStatusNotFoundVisible')
+            : pageCopy('logJumpStatusPending')
+    : ''
+
   return (
     <div className={className(Style.v2LogPage, 'aya-v2-logcat')} data-testid="logcat-page">
       <div className={Style.v2LogChrome}>
@@ -588,11 +989,15 @@ useEffect(() => {
             disabled={!device}
             onClick={() => {
               if (logcatIdRef.current) {
-                main.closeLogcat(logcatIdRef.current)
+                main.closeLogcat(logcatIdRef.current).catch(() => undefined)
+                updateLogcatId('')
                 clear()
               }
-              if (device) {
-                main.openLogcat(device.id, source).then((id) => updateLogcatId(id))
+              if (connectedDeviceId) {
+                main
+                  .openLogcat(connectedDeviceId, source)
+                  .then((id) => updateLogcatId(id))
+                  .catch((err) => console.error('Logcat restart failed', err))
               }
             }}
           >
@@ -610,6 +1015,51 @@ useEffect(() => {
           </button>
         </div>
       </div>
+
+      {jump && (
+        <div
+          className={Style.logJumpBar}
+          data-testid="log-jump-bar"
+          data-status={jump.status}
+          role="status"
+        >
+          <span className={Style.logJumpIcon} aria-hidden="true">
+            <Crosshair size={15} />
+          </span>
+          <span className={Style.logJumpTitle}>{pageCopy('logJumpTitle')}</span>
+          <strong className={Style.logJumpEvent}>
+            {clockText(jump.target.time)} · {jump.target.label}
+          </strong>
+          <span className={Style.logJumpStatus} data-status={jump.status}>
+            {jumpStatusText}
+          </span>
+          {jump.filtersChanged && (
+            <span className={Style.logJumpNote}>
+              {pageCopy('logJumpStatusFiltered')}
+            </span>
+          )}
+          <span className={Style.logJumpActions}>
+            <button
+              type="button"
+              className={Style.logJumpBtn}
+              data-testid="log-jump-restore"
+              onClick={() => restoreSavedFilters(false)}
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              {pageCopy('logJumpRestore')}
+            </button>
+            <button
+              type="button"
+              className={Style.logJumpBtn}
+              data-testid="log-jump-back"
+              onClick={() => restoreSavedFilters(true)}
+            >
+              <ArrowLeft size={13} aria-hidden="true" />
+              {pageCopy('logJumpBack')}
+            </button>
+          </span>
+        </div>
+      )}
 
       {source === 'mtklog' && (
         <div className={Style.mtkBar}>

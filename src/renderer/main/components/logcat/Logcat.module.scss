@@ -672,3 +672,98 @@
     display: none !important;
   }
 }
+
+/* performance event jump banner */
+.logJumpBar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #dbe4f0;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-size: 13px;
+}
+
+.logJumpIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.logJumpTitle {
+  flex: none;
+  color: #1d4ed8;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.logJumpEvent {
+  flex: none;
+  color: #172033;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.logJumpStatus {
+  min-width: 0;
+  color: #1e40af;
+
+  &[data-status='found'] {
+    color: #166534;
+  }
+
+  &[data-status='missing'],
+  &[data-status='notVisible'] {
+    color: #b45309;
+  }
+
+  &[data-status='empty'] {
+    color: #64748b;
+  }
+}
+
+.logJumpNote {
+  color: #92400e;
+  font-size: 12px;
+}
+
+.logJumpActions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.logJumpBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: #dbeafe;
+  }
+}
+
+.logJumpHit {
+  background-color: #fff7ed !important;
+  box-shadow: inset 3px 0 0 #f59e0b !important;
+}

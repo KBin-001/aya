@@ -3,6 +3,8 @@ import { readFixture } from './__fixtures__/load'
 import {
   attachCpuSpeeds,
   parseCpuFrequencies,
+  parseCpuFrequencySlots,
+  parseCpuOnline,
   parseCpuStat,
   ICpuReading,
 } from './cpu'
@@ -113,28 +115,28 @@ describe('attachCpuSpeeds', () => {
     ).toBeUndefined()
   })
 
-  it('known defect: an unreadable frequency shifts the rest up', () => {
-    // A core that is offline prints nothing. The app has always compacted the
-    // remaining values and assigned them by position, so core 1 takes core 2's
-    // frequency. Locked here so the defect is deliberate and visible; see
-    // issues/09-cpu-frequency-alignment.md for the fix.
-    const speeds = parseCpuFrequencies(['500000', '', '900000'])
-    if (!speeds.ok) throw new Error('two reads should parse')
+  it('keeps later cores on their own frequency when one read is empty', () => {
+    const slots = parseCpuFrequencySlots(['500000', '', '900000'])
 
+    expect(slots).toEqual([500, null, 900])
     expect(
-      attachCpuSpeeds(mustParseCpus(statText), speeds.value).map(
-        (cpu) => cpu.speed,
-      ),
+      attachCpuSpeeds(mustParseCpus(statText), slots).map((cpu) => cpu.speed),
     ).toEqual([
       500,
+      undefined,
       900,
       undefined,
       undefined,
       undefined,
       undefined,
       undefined,
-      undefined,
     ])
+  })
+
+  it('reads the kernel online flag and treats a missing node as unknown', () => {
+    expect(parseCpuOnline('1\n')).toBe(true)
+    expect(parseCpuOnline('0')).toBe(false)
+    expect(parseCpuOnline('')).toBeNull()
   })
 
   it('does not mutate the readings it is given', () => {

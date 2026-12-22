@@ -16,8 +16,16 @@ describe('parseThermalZones', () => {
     if (!result.ok) throw new Error('fixture should parse')
 
     expect(result.value).toHaveLength(16)
-    expect(result.value[0]).toEqual({ name: 'cpu-0-0', temperatureC: 52 })
-    expect(result.value[9]).toEqual({ name: 'mtktsbattery', temperatureC: 30 })
+    expect(result.value[0]).toEqual({
+      name: 'cpu-0-0',
+      temperatureC: 52,
+      index: 0,
+      raw: 52000,
+    })
+    expect(result.value[9]).toMatchObject({
+      name: 'mtktsbattery',
+      temperatureC: 30,
+    })
   })
 
   it('refuses a read whose halves disagree, rather than pairing the wrong rows', () => {
@@ -38,7 +46,9 @@ describe('parseThermalZones', () => {
     const result = parseThermalZones('cpu-0-0\ncpu-0-1\n', '52000\nn/a\n')
     if (!result.ok) throw new Error('one zone should survive')
 
-    expect(result.value).toEqual([{ name: 'cpu-0-0', temperatureC: 52 }])
+    expect(result.value).toEqual([
+      { name: 'cpu-0-0', temperatureC: 52, index: 0, raw: 52000 },
+    ])
   })
 })
 
@@ -68,7 +78,7 @@ describe('parseThermalService', () => {
     if (!result.ok) throw new Error('fixture should parse')
 
     const cpu = result.value.zones.find((zone) => zone.name === 'CPU')
-    expect(cpu).toEqual({ name: 'CPU', temperatureC: 31.07 })
+    expect(cpu).toEqual({ name: 'CPU', temperatureC: 31.07, raw: 31.07 })
   })
 
   it('reports a readable error when the service printed nothing usable', () => {
@@ -202,11 +212,11 @@ describe('Spreadtrum (UMS9370) thermal output', () => {
     if (!result.ok) throw new Error('fixture should parse')
 
     expect(result.value).toHaveLength(26)
-    expect(result.value.find((zone) => zone.name === 'gpu-thmzone')).toEqual({
+    expect(result.value.find((zone) => zone.name === 'gpu-thmzone')).toMatchObject({
       name: 'gpu-thmzone',
       temperatureC: 32.73,
     })
-    expect(result.value.find((zone) => zone.name === 'skin-thmzone')).toEqual({
+    expect(result.value.find((zone) => zone.name === 'skin-thmzone')).toMatchObject({
       name: 'skin-thmzone',
       temperatureC: 28.015,
     })
@@ -221,6 +231,7 @@ describe('Spreadtrum (UMS9370) thermal output', () => {
     expect(result.value.zones).toContainEqual({
       name: 'soc-thmzone',
       temperatureC: 33.21,
+      raw: 33.21,
     })
   })
 })

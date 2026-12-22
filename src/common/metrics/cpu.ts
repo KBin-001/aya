@@ -18,6 +18,11 @@ export interface ICpuReading {
   times: ICpuTimes
   /** Current frequency in MHz. Absent when no frequency could be read. */
   speed?: number
+  /**
+   * Whether the kernel currently reports this core as online.
+   * Absent when the `online` node could not be read.
+   */
+  online?: boolean
 }
 
 /**
@@ -90,11 +95,26 @@ export function parseCpuStat(statText: string): ParseResult<ICpuReading[]> {
 }
 
 /**
+ * Turn one raw `scaling_cur_freq` read (kHz) into MHz.
+ * An empty or non-positive read is absent rather than zero hertz.
+ */
+export function parseCpuFrequencyMhz(reading: string): number | null {
+  reading = trim(reading)
+  if (!reading) return null
+  const khz = toNum(reading)
+  if (!Number.isFinite(khz) || khz < 0) return null
+  return Math.floor(khz / 1000)
+}
+
+/**
  * Turn the raw `scaling_cur_freq` reads (kHz) into MHz.
  *
  * A read that came back empty is dropped: that core is offline or unreadable.
  * If none of them produced a number the whole read failed, which the caller
  * reports as "no frequency for this device" rather than as zero hertz.
+ *
+ * Callers that attach frequencies to cores must use `parseCpuFrequencySlots`
+ * so an empty read stays on its own core.
  */
 export function parseCpuFrequencies(
   frequencyReadings: string[],
@@ -102,11 +122,11 @@ export function parseCpuFrequencies(
   const speeds: number[] = []
 
   each(frequencyReadings, (reading) => {
-    reading = trim(reading)
-    if (!reading) {
+    const mhz = parseCpuFrequencyMhz(reading)
+    if (mhz === null) {
       return
     }
-    speeds.push(Math.floor(toNum(reading) / 1000))
+    speeds.push(mhz)
   })
 
   if (!speeds.length) {
@@ -117,16 +137,43 @@ export function parseCpuFrequencies(
 }
 
 /**
+ * Per-core frequencies aligned with the original read order.
+ * An unreadable core stays `null` so later cores keep their own values.
+ */
+export function parseCpuFrequencySlots(
+  frequencyReadings: string[],
+): Array<number | null> {
+  return frequencyReadings.map((reading) => parseCpuFrequencyMhz(reading))
+}
+
+/**
+ * Kernel `cpuN/online` flag. `0` is offline, `1` is online.
+ * A missing node (common for cpu0 on some boards) is unknown, not offline.
+ */
+export function parseCpuOnline(reading: string): boolean | null {
+  const value = trim(reading)
+  if (value === '0') return false
+  if (value === '1') return true
+  return null
+}
+
+/**
  * Attach frequencies to cores, position by position.
  *
- * Known defect, preserved deliberately: a core that printed nothing loses its
- * entry, so later cores shift up and can take a neighbour's frequency. Fixing
- * it changes what the CPU cards show on a device with an offline core, which
- * this migration must not do. Tracked in issues/09-cpu-frequency-alignment.md.
+ * Each slot belongs to the core at the same index. A missing frequency stays
+ * absent on that core; later cores keep the values that were read for them.
  */
 export function attachCpuSpeeds(
   cpus: ICpuReading[],
-  speedsMhz: number[],
+  speedsMhz: Array<number | null | undefined>,
 ): ICpuReading[] {
-  return cpus.map((cpu, idx) => ({ ...cpu, speed: speedsMhz[idx] }))
+  return cpus.map((cpu, idx) => {
+    const speed = speedsMhz[idx]
+    if (typeof speed === 'number' && Number.isFinite(speed)) {
+      return { ...cpu, speed }
+    }
+    const next = { ...cpu }
+    delete next.speed
+    return next
+  })
 }

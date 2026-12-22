@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { readFixture } from './__fixtures__/load'
-import { parseDevfreqReadings, selectDevfreqNode } from './devfreq'
+import {
+  parseDevfreqReadings,
+  parseTransStat,
+  selectDevfreqNode,
+} from './devfreq'
 
 describe('selectDevfreqNode', () => {
   it.each([
@@ -139,5 +143,27 @@ describe('parseDevfreqReadings', () => {
     if (!result.ok) throw new Error('frequency alone is a reading')
 
     expect(result.value.availableMhz).toEqual([1, 2])
+  })
+})
+
+describe('parseTransStat', () => {
+  it('reads the time(ms) column as residency counters', () => {
+    const text = [
+      '     From  :   To',
+      '           :   384000000   768000000   time(ms)',
+      '*  384000000:         0          12       150000',
+      '   768000000:         8           0       150000',
+      'Total transition : 20',
+    ].join('\n')
+    expect(parseTransStat(text)).toEqual([
+      { mhz: 384, timeMs: 150000 },
+      { mhz: 768, timeMs: 150000 },
+    ])
+  })
+
+  it('ignores a transition table that has no time-in-state column', () => {
+    expect(
+      parseTransStat('     From  :   To\n           :   384000000\n'),
+    ).toBeNull()
   })
 })
