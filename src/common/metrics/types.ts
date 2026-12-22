@@ -77,6 +77,14 @@ export interface IDisplayReading extends IReading {
   brightnessMax: number | null
   refreshRateHz: number | null
   screenOn: boolean | null
+  /** DisplayDeviceInfo name when the dump published one. */
+  displayName?: string | null
+  /** Android screen_brightness_mode: 0 manual, 1 automatic. */
+  brightnessMode?: number | null
+  /** Backlight nodes the device exposed, even when their values were unreadable. */
+  backlightNodes?: string[]
+  /** Node used for the current backlight reading, when one was identified. */
+  backlightNode?: string | null
 }
 
 export interface IGpuReading extends IReading {

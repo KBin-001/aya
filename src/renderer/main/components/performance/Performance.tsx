@@ -18,8 +18,8 @@ import store from '../../store'
 import logJump from '../../store/logJump'
 import Style from './Performance.module.scss'
 import { IMetricsSnapshot } from 'common/metrics'
-import DisplaySection from './DisplaySection'
 import PerformanceOverview from './PerformanceOverview'
+import PerformanceDisplay from './PerformanceDisplay'
 import PerformanceFrequencies from './PerformanceFrequencies'
 import PerformanceCpu from './PerformanceCpu'
 import PerformanceThermal from './PerformanceThermal'
@@ -710,9 +710,17 @@ export default observer(function Performance() {
           />
         )}
         {view === 'display' && (
-          <section className={Style.card}>
-            <DisplaySection metricsRef={metricsRef} />
-          </section>
+          <PerformanceDisplay
+            device={device}
+            connected={connected}
+            unauthorized={unauthorized}
+            failed={samplingFailed}
+            displayPaused={paused}
+            windowMs={timeRangeMs}
+            samples={displayed.samples}
+            marks={displayed.marks}
+            openEventLog={openEventLog}
+          />
         )}
       </main>
     </div>

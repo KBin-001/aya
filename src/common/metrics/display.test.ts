@@ -13,7 +13,7 @@ describe('parseDisplayInfo', () => {
     // The capture says renderFrameRate 60.0 … and Display State=OFF (asleep).
     expect(parseDisplayInfo(stateLine + deviceInfo)).toEqual({
       ok: true,
-      value: { refreshRateHz: 60, screenOn: false },
+      value: { refreshRateHz: 60, screenOn: false, displayName: '内置屏幕' },
     })
   })
 
@@ -41,7 +41,7 @@ describe('parseDisplayInfo', () => {
 
     expect(result).toEqual({
       ok: true,
-      value: { refreshRateHz: null, screenOn: true },
+      value: { refreshRateHz: null, screenOn: true, displayName: null },
     })
   })
 
@@ -50,7 +50,10 @@ describe('parseDisplayInfo', () => {
       parseDisplayInfo(
         'Display State=OFF\nDisplayDeviceInfo{ renderFrameRate 60.0, state ON }',
       ),
-    ).toEqual({ ok: true, value: { refreshRateHz: 60, screenOn: false } })
+    ).toEqual({
+      ok: true,
+      value: { refreshRateHz: 60, screenOn: false, displayName: null },
+    })
   })
 
   it('reports a readable error when nothing at all could be read', () => {
@@ -66,6 +69,20 @@ describe('parseBrightness', () => {
     expect(parseBrightness('103', '255')).toEqual({
       ok: true,
       value: { brightnessRaw: 103, brightnessMax: 255, brightnessPct: 40.4 },
+    })
+  })
+
+  it.each([
+    ['255', '255'],
+    ['4095', '4095'],
+  ])('reports full brightness as 100%% on a 0-%s scale', (raw, max) => {
+    expect(parseBrightness(raw, max)).toEqual({
+      ok: true,
+      value: {
+        brightnessRaw: Number(raw),
+        brightnessMax: Number(max),
+        brightnessPct: 100,
+      },
     })
   })
 

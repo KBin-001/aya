@@ -2713,6 +2713,159 @@
   }
 }
 
+/* --------------------------------------------------------- display page */
+.displayPage {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.displayMetrics {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.displayMetric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 14px 16px;
+
+  & + & {
+    border-left: 1px solid var(--border);
+  }
+}
+
+.displayLiveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+
+  &[data-on] {
+    background: #16a34a;
+  }
+}
+
+.displayMainRow {
+  display: grid;
+  flex: 1 1 260px;
+  grid-template-columns: minmax(0, 68fr) minmax(240px, 32fr);
+  gap: 16px;
+  min-width: 0;
+  min-height: 260px;
+}
+
+.displayBottomRow {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  gap: 16px;
+  min-width: 0;
+  min-height: 220px;
+}
+
+.displayInfoCard,
+.displayEventsCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.displayInfoCard h2,
+.displayEventsCard h2 {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.displayInfoList {
+  display: grid;
+  gap: 0;
+  margin: 12px 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 34px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  dt {
+    color: var(--text-3);
+  }
+
+  dd {
+    color: var(--text);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.displayInfoActions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.displayEventHead,
+.displayEventRow {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.1fr) 72px;
+  gap: 8px;
+  align-items: center;
+}
+
+.displayEventHead {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.displayEventBody {
+  flex: 1;
+  min-height: 0;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.displayEventRow {
+  min-height: 34px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.displayLogLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+  text-align: left;
+
+  &:disabled {
+    color: var(--muted-2);
+  }
+}
+
 /* -------------------------------------------------------- responsiveness */
 @container (max-width: 1360px) {
   .metricButton {
@@ -2893,6 +3046,23 @@
 
   .freqMainRow,
   .freqTableRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .displayMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .displayMetric:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .displayMetric:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
+  }
+
+  .displayMainRow,
+  .displayBottomRow {
     grid-template-columns: minmax(0, 1fr);
   }
 

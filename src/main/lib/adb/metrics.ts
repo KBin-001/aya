@@ -123,6 +123,8 @@ interface IDeviceProbe {
   /** Range of the backlight scale, when a backlight node publishes one. */
   brightnessMax: number | null
   backlightAccess?: NodeAccess
+  backlightNodes: string[]
+  backlightNode: string | null
 }
 
 interface IRead {
@@ -145,6 +147,10 @@ function pendingDisplay(): IDisplayReading {
     brightnessMax: null,
     refreshRateHz: null,
     screenOn: null,
+    displayName: null,
+    brightnessMode: null,
+    backlightNodes: [],
+    backlightNode: null,
   }
 }
 
@@ -179,7 +185,8 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
     powerSupply,
     powerSupplyFields,
     devfreqNodes,
-    backlightMax,
+    backlightList,
+    backlightMaxTextProbe,
     debuggable,
   ] = await runShell([
     'cat /proc/stat',
@@ -188,6 +195,7 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
     'ls /sys/class/power_supply/battery 2>/dev/null',
     POWER_SUPPLY_SCAN,
     'ls -1 /sys/class/devfreq 2>/dev/null',
+    'ls -1 /sys/class/backlight 2>/dev/null',
     'cat /sys/class/backlight/*/max_brightness 2>/dev/null',
     'getprop ro.debuggable',
   ])
@@ -198,6 +206,16 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
     .filter((node) => /^[\w.-]+$/.test(node))
   const ddrNode = selectDevfreqNode(nodeNames, 'ddr')
   const gpuNode = selectDevfreqNode(nodeNames, 'gpu')
+  const backlightNodes = (backlightList || '')
+    .split(/\s+/)
+    .filter((node) => /^[\w.-]+$/.test(node))
+  const backlightNode = backlightNodes[0] || null
+  let backlightMax = backlightMaxTextProbe || ''
+  if (backlightNode && singleBacklightMax(backlightMax) === null) {
+    ;[backlightMax] = await runShell([
+      `cat /sys/class/backlight/${backlightNode}/max_brightness 2>/dev/null`,
+    ])
+  }
 
   // A node that exists but refuses reads would cost a useless command on every
   // tick, so the probe settles readability once, here.
@@ -258,7 +276,9 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
       retries.push({
         key: 'backlight',
         command: privileged(
-          'cat /sys/class/backlight/*/max_brightness 2>/dev/null',
+          backlightNode
+            ? `cat /sys/class/backlight/${backlightNode}/max_brightness 2>/dev/null`
+            : 'cat /sys/class/backlight/*/max_brightness 2>/dev/null',
           'su',
         ),
       })
@@ -307,6 +327,8 @@ async function probeDevice(runShell: RunShell): Promise<IDeviceProbe> {
     gpuAccess: gpuNode ? verified.get(gpuNode) : undefined,
     brightnessMax,
     backlightAccess: brightnessMax === null ? undefined : backlightAccess,
+    backlightNodes,
+    backlightNode,
   }
 }
 
@@ -404,9 +426,15 @@ function buildReads(probe: IDeviceProbe): IRead[] {
       probe.brightnessMax === null
         ? 'settings get system screen_brightness'
         : privileged(
-            'cat /sys/class/backlight/*/brightness 2>/dev/null',
+            probe.backlightNode
+              ? `cat /sys/class/backlight/${probe.backlightNode}/brightness 2>/dev/null`
+              : 'cat /sys/class/backlight/*/brightness 2>/dev/null',
             probe.backlightAccess,
           ),
+  })
+  reads.push({
+    key: 'brightness:mode',
+    command: 'settings get system screen_brightness_mode',
   })
 
   reads.push({ key: 'memory', command: 'cat /proc/meminfo' })
@@ -709,7 +737,16 @@ function readDisplay(
     brightnessMax: brightness.ok ? brightness.value.brightnessMax : null,
     refreshRateHz: info.ok ? info.value.refreshRateHz : null,
     screenOn: info.ok ? info.value.screenOn : null,
+    displayName: info.ok ? info.value.displayName : null,
+    brightnessMode: readBrightnessMode(outputs['brightness:mode'] || ''),
+    backlightNodes: probe.backlightNodes,
+    backlightNode: probe.backlightNode,
   }
+}
+
+function readBrightnessMode(text: string): number | null {
+  const value = toNum(trim(text || ''))
+  return value === 0 || value === 1 ? value : null
 }
 
 function readBattery(

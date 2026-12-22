@@ -33,6 +33,9 @@ function fakeShell(outputs: Record<string, string>) {
       if (command === 'getprop ro.debuggable') {
         return outputs.debuggable ?? '0'
       }
+      if (command.includes('ls -1 /sys/class/backlight')) {
+        return outputs['probe:backlight'] ?? ''
+      }
       if (command.includes('max_brightness')) {
         const privileged = command.startsWith('su 0 ')
         return privileged
@@ -56,6 +59,9 @@ function fakeShell(outputs: Record<string, string>) {
       }
       if (command.includes('dumpsys display')) {
         return outputs.display ?? ''
+      }
+      if (command.includes('screen_brightness_mode')) {
+        return outputs['brightness:mode'] ?? ''
       }
       if (command.includes('screen_brightness')) {
         return outputs.brightness ?? ''

@@ -5,6 +5,8 @@ import { fail, ok, ParseResult } from './result'
 export interface IDisplayInfo {
   refreshRateHz: number | null
   screenOn: boolean | null
+  /** DisplayDeviceInfo name, e.g. 内置屏幕. Null when the dump omitted it. */
+  displayName: string | null
 }
 
 const REG_RENDER_RATE = /renderFrameRate\s+(\d+(?:\.\d+)?)/
@@ -43,12 +45,14 @@ export function parseDisplayInfo(text: string): ParseResult<IDisplayInfo> {
   const screenOn = stateMatch
     ? trim(stateMatch[1]).toUpperCase() === 'ON'
     : null
+  const nameMatch = text.match(/DisplayDeviceInfo\{"([^"]+)"/)
+  const displayName = nameMatch ? trim(nameMatch[1]) || null : null
 
-  if (refreshRateHz === null && screenOn === null) {
+  if (refreshRateHz === null && screenOn === null && displayName === null) {
     return fail('dumpsys display reported neither a rate nor a panel state')
   }
 
-  return ok({ refreshRateHz, screenOn })
+  return ok({ refreshRateHz, screenOn, displayName })
 }
 
 export interface IBrightnessReading {

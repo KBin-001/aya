@@ -23,6 +23,7 @@ interface FrequencyChartProps {
   ariaLabel: string
   testId: string
   onHover: (time: number | null) => void
+  formatYTick?: (value: number) => string
 }
 
 const MARGIN = { left: 72, right: 16, top: 16, bottom: 32 }
@@ -69,6 +70,7 @@ export default function FrequencyChart({
   ariaLabel,
   testId,
   onHover,
+  formatYTick = (value) => `${Math.round(value)} MHz`,
 }: FrequencyChartProps) {
   const [boxRef, size] = useElementSize<HTMLDivElement>()
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -131,7 +133,7 @@ export default function FrequencyChart({
       ctx.stroke()
       ctx.fillStyle = '#667085'
       ctx.textAlign = 'right'
-      ctx.fillText(`${Math.round(tick)} MHz`, MARGIN.left - 8, row)
+      ctx.fillText(formatYTick(tick), MARGIN.left - 8, row)
     }
 
     for (const tick of xTicks) {
@@ -244,6 +246,7 @@ export default function FrequencyChart({
     cursorSample,
     color,
     fill,
+    formatYTick,
   ])
 
   function sampleAt(clientX: number): IMetricsSnapshot | null {
