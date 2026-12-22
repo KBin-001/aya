@@ -124,7 +124,8 @@ export default observer(function Shell() {
   const shellNumRef = useRef(1)
   const paneNumRef = useRef(1)
   const { device } = store
-  const connected = device?.type === 'device' || device?.type === 'emulator'
+  // 与其他模块共用同一个“可用设备”判断，避免离线标记与 device.type 不一致。
+  const connected = !!store.connectedDeviceId
   const selectedShell = find(
     shells,
     (shell) => shell.id === selectedShellId
@@ -191,13 +192,31 @@ export default observer(function Shell() {
   }, [favorites, historyLoaded])
 
   useEffect(() => {
-    try {
-      const pending = sessionStorage.getItem('aya.v2.pendingShellFill')
-      if (!pending || !activePane?.setInput) return
-      activePane.setInput(pending)
-      sessionStorage.removeItem('aya.v2.pendingShellFill')
-    } catch {
-      /* ignore */
+    let tries = 0
+    let timer: number | undefined
+    const applyPendingFill = () => {
+      try {
+        const pending = sessionStorage.getItem('aya.v2.pendingShellFill')
+        if (!pending) return
+        if (!activePane?.setInput) {
+          if (tries++ < 40) timer = window.setTimeout(applyPendingFill, 50)
+          return
+        }
+        activePane.setInput(pending)
+        sessionStorage.removeItem('aya.v2.pendingShellFill')
+      } catch {
+        /* ignore */
+      }
+    }
+    applyPendingFill()
+    const onFill = () => {
+      tries = 0
+      applyPendingFill()
+    }
+    window.addEventListener('aya-pending-shell-fill', onFill)
+    return () => {
+      if (timer) window.clearTimeout(timer)
+      window.removeEventListener('aya-pending-shell-fill', onFill)
     }
   }, [activePane, shells])
 

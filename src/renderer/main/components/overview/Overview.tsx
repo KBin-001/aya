@@ -46,7 +46,7 @@ export default observer(function Overview() {
   const [fontAdjustModalVisible, setFontAdjustModalVisible] = useState(false)
   const [history, setHistory] = useState<HistorySnapshot>({})
 
-  const { device, devices } = store
+  const { device } = store
 
   useEffect(() => {
     refresh()
@@ -192,8 +192,7 @@ export default observer(function Overview() {
     return <PannelLoading />
   }
 
-  const online =
-    device.type !== 'offline' && device.type !== 'unauthorized' && !store.disconnectedDeviceId
+  const online = !!store.connectedDeviceId
 
   const hasHistory = !!(history.command || history.logFilter || history.filePath)
 

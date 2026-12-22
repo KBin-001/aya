@@ -103,7 +103,6 @@
   background: var(--aya-bg-selected);
   color: var(--aya-accent);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--aya-accent);
   &:hover { background: var(--aya-bg-selected); color: var(--aya-accent); }
 }
 
@@ -146,7 +145,7 @@
   /* room for CET / system window controls when titlebars are merged */
   padding-right: var(--aya-titlebar-controls-pad, 138px);
   border-bottom: 1px solid var(--aya-border);
-  background: var(--aya-bg-workspace);
+  background: var(--aya-bg-sidebar);
   min-width: 0;
   -webkit-app-region: drag;
 }
@@ -166,7 +165,7 @@
   padding: 0 12px;
   border: 1px solid var(--aya-border);
   border-radius: var(--aya-radius);
-  background: var(--aya-bg-secondary);
+  background: #fff;
   color: var(--aya-text-primary);
   font-size: 13.5px;
   cursor: pointer;
@@ -213,7 +212,7 @@
   padding: 0 12px;
   border: 1px solid var(--aya-border);
   border-radius: var(--aya-radius);
-  background: var(--aya-bg-secondary);
+  background: #fff;
   color: var(--aya-text-muted);
   font-size: 13px;
   cursor: pointer;

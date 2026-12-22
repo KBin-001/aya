@@ -9,14 +9,14 @@ import { MOCK_BADGE } from 'common/mock'
 
 export default observer(function StatusBar() {
   const { device } = store
-  const disconnected = !!store.disconnectedDeviceId
+  const connected = !!store.connectedDeviceId
   const adbLabel = !device
     ? 'ADB —'
-    : disconnected
-      ? 'ADB ' + t('deviceOffline')
+    : connected
+      ? 'ADB OK'
       : device.type === 'unauthorized'
         ? 'ADB ' + t('deviceUnauthorized')
-        : 'ADB OK'
+        : 'ADB ' + t('deviceOffline')
 
   return (
     <footer className={Style.status} data-testid="app-statusbar">

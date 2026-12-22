@@ -80,16 +80,12 @@ export default observer(function Term(props: ITermProps) {
   const listenersRef = useRef<Array<{ dispose: () => void }>>([])
   const reconnectTimerRef = useRef<number | null>(null)
   const activeDeviceIdRef = useRef('')
+  const lastCreateErrorRef = useRef('')
   const fontSizeRef = useRef(loadFontSize())
 
-  // 只有真正在线且未处于断线标记的设备才允许创建终端会话；
-  // 离线、未授权或旧设备记录统一视为“没有可用设备”。
-  const { device, disconnectedDeviceId } = store
-  const connected =
-    !!device &&
-    disconnectedDeviceId !== device.id &&
-    (device.type === 'device' || device.type === 'emulator')
-  const connectedDeviceId = connected ? device.id : ''
+  const { device } = store
+  // 与顶部状态栏、Shell 工具栏和日志区共用同一个“可用设备”判断。
+  const connectedDeviceId = store.connectedDeviceId
   activeDeviceIdRef.current = connectedDeviceId
   historyRef.current = props.history
 
@@ -181,15 +177,7 @@ export default observer(function Term(props: ITermProps) {
       setSessionId('')
       if (activeDeviceIdRef.current) {
         writeNotice('终端会话已断开，正在重连…')
-        if (reconnectTimerRef.current !== null) {
-          window.clearTimeout(reconnectTimerRef.current)
-        }
-        reconnectTimerRef.current = window.setTimeout(() => {
-          reconnectTimerRef.current = null
-          if (!disposedRef.current && activeDeviceIdRef.current) {
-            setRestart((value) => value + 1)
-          }
-        }, 1000)
+        scheduleReconnect()
       } else {
         writeNotice('终端会话已断开。')
       }
@@ -214,6 +202,7 @@ export default observer(function Term(props: ITermProps) {
       }
       offShellData()
       offShellClose()
+      disposeShellListeners()
       osc.dispose()
       term.dispose()
       terminalEl.removeEventListener('wheel', onWheel, true)
@@ -237,6 +226,7 @@ export default observer(function Term(props: ITermProps) {
     }
     if (!deviceId) {
       // 没有可用设备时给出明确反馈，避免用户以为终端卡死。
+      lastCreateErrorRef.current = ''
       writeNotice('当前没有已连接的设备，连接并授权后终端会自动重试。')
       return
     }
@@ -255,6 +245,7 @@ export default observer(function Term(props: ITermProps) {
         main.killShell(id)
         return
       }
+      lastCreateErrorRef.current = ''
       disposeShellListeners()
       listenersRef.current = [
         term.onData(handleTermData),
@@ -281,7 +272,15 @@ export default observer(function Term(props: ITermProps) {
       if (!cancelled && !disposedRef.current) {
         setSessionId('')
         const message = err instanceof Error ? err.message : String(err)
-        writeNotice(`终端启动失败：${message}`)
+        // createShell 可能在设备刚掉线的瞬间失败；只要设备状态仍在线就继续重试，
+        // 避免同一设备恢复后 connectedDeviceId 未变化导致终端永久停住。
+        if (lastCreateErrorRef.current !== message) {
+          lastCreateErrorRef.current = message
+          writeNotice(`终端启动失败：${message}`)
+        }
+        if (activeDeviceIdRef.current) {
+          scheduleReconnect()
+        }
       }
     })
 
@@ -369,6 +368,19 @@ export default observer(function Term(props: ITermProps) {
       listener.dispose()
     }
     listenersRef.current = []
+  }
+
+  /** Coalesce reconnect attempts into a single pending timer. */
+  function scheduleReconnect(delay = 1000) {
+    if (reconnectTimerRef.current !== null) {
+      window.clearTimeout(reconnectTimerRef.current)
+    }
+    reconnectTimerRef.current = window.setTimeout(() => {
+      reconnectTimerRef.current = null
+      if (!disposedRef.current && activeDeviceIdRef.current) {
+        setRestart((value) => value + 1)
+      }
+    }, delay)
   }
 
   function writeOutput(data: string) {

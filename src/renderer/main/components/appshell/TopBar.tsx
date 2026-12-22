@@ -37,13 +37,13 @@ function statusInfo(device: IDevice | null): {
   dot: string
 } {
   if (!device) return { label: t('deviceNotConnected'), dot: Style.statusDotOff }
-  if (store.disconnectedDeviceId && store.disconnectedDeviceId === device.id) {
-    return { label: t('deviceOffline'), dot: Style.statusDotErr }
+  if (store.connectedDeviceId) {
+    return { label: t('deviceOnline'), dot: Style.statusDot }
   }
-  if (device.type === 'offline') return { label: t('deviceOffline'), dot: Style.statusDotErr }
-  if (device.type === 'unauthorized')
+  if (device.type === 'unauthorized') {
     return { label: t('deviceUnauthorized'), dot: Style.statusDotWarn }
-  return { label: t('deviceOnline'), dot: Style.statusDot }
+  }
+  return { label: t('deviceOffline'), dot: Style.statusDotErr }
 }
 
 export default observer(function TopBar(props: {

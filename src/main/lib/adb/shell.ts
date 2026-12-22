@@ -98,6 +98,62 @@ class AdbPty extends Emitter {
   private readonly stdoutDecoder = new StringDecoder('utf8')
   private readonly stderrDecoder = new StringDecoder('utf8')
   private killed = false
+  private closed = false
+  private socket: any = null
+  private readonly onReadable = () => {
+    if (this.closed) {
+      return
+    }
+    const socket = this.socket
+    if (!socket) {
+      return
+    }
+    const buf = socket.read()
+    if (!buf) {
+      return
+    }
+    if (this.useV2) {
+      this.readBuffer = Buffer.concat([this.readBuffer, buf])
+      const packetEnd = this.getPacketEnd()
+      if (packetEnd === 0) {
+        return
+      }
+      const packets = ShellProtocol.decodeData(
+        this.readBuffer.slice(0, packetEnd)
+      )
+      this.readBuffer = this.readBuffer.slice(packetEnd)
+      for (let i = 0, len = packets.length; i < len; i++) {
+        const { id, data } = packets[i]
+        if (id === ShellProtocol.STDOUT || id === ShellProtocol.STDERR) {
+          const decoder =
+            id === ShellProtocol.STDOUT
+              ? this.stdoutDecoder
+              : this.stderrDecoder
+          this.emit('data', decoder.write(data))
+        } else if (id === ShellProtocol.EXIT) {
+          this.kill()
+        }
+      }
+    } else {
+      this.emit('data', this.stdoutDecoder.write(buf))
+    }
+  }
+  private readonly onSocketEnd = () => {
+    this.handleClose()
+  }
+  private getPacketEnd() {
+    let end = 0
+    while (end < this.readBuffer.length) {
+      const packetLen = ShellProtocol.getPacketLength(
+        this.readBuffer.slice(end)
+      )
+      if (!packetLen || this.readBuffer.length - end < packetLen) {
+        break
+      }
+      end += packetLen
+    }
+    return end
+  }
   constructor(connection: any) {
     super()
 
@@ -114,62 +170,32 @@ class AdbPty extends Emitter {
       throw new Error('Failed to create shell')
     }
 
-    if (useV2) {
-      const { socket } = connection
-      socket.on('readable', () => {
-        const buf = socket.read()
-        if (buf) {
-          this.readBuffer = Buffer.concat([this.readBuffer, buf])
-          const packetEnd = this.getPacketEnd()
-          if (packetEnd === 0) {
-            return
-          }
-
-          const packets = ShellProtocol.decodeData(
-            this.readBuffer.slice(0, packetEnd)
-          )
-          this.readBuffer = this.readBuffer.slice(packetEnd)
-          for (let i = 0, len = packets.length; i < len; i++) {
-            const { id, data } = packets[i]
-            if (id === ShellProtocol.STDOUT || id === ShellProtocol.STDERR) {
-              const decoder =
-                id === ShellProtocol.STDOUT ? this.stdoutDecoder : this.stderrDecoder
-              this.emit('data', decoder.write(data))
-            } else if (id === ShellProtocol.EXIT) {
-              this.kill()
-            }
-          }
-        }
-      })
-    } else {
-      const { socket } = connection
-      socket.on('readable', () => {
-        const buf = socket.read()
-        if (buf) {
-          this.emit('data', this.stdoutDecoder.write(buf))
-        }
-      })
-    }
-
-    connection.socket.on('close', () => {
-      this.killed = true
-      this.emit('close')
-    })
-    connection.socket.on('error', () => {
-      this.killed = true
-      this.emit('close')
-    })
+    const { socket } = connection
+    this.socket = socket
+    socket.on('readable', this.onReadable)
+    socket.on('close', this.onSocketEnd)
+    socket.on('error', this.onSocketEnd)
   }
-  private getPacketEnd() {
-    let end = 0
-    while (end < this.readBuffer.length) {
-      const packetLen = ShellProtocol.getPacketLength(this.readBuffer.slice(end))
-      if (!packetLen || this.readBuffer.length - end < packetLen) {
-        break
-      }
-      end += packetLen
+  private handleClose() {
+    if (this.closed) {
+      return
     }
-    return end
+    this.closed = true
+    this.killed = true
+    this.detachSocketListeners()
+    this.emit('close')
+  }
+  private detachSocketListeners() {
+    const socket = this.socket
+    if (!socket) {
+      return
+    }
+    this.socket = null
+    if (typeof socket.removeListener === 'function') {
+      socket.removeListener('readable', this.onReadable)
+      socket.removeListener('close', this.onSocketEnd)
+      socket.removeListener('error', this.onSocketEnd)
+    }
   }
   resize(cols: number, rows: number) {
     if (this.killed) {
@@ -201,7 +227,11 @@ class AdbPty extends Emitter {
       return
     }
     this.killed = true
-    this.connection.end()
+    try {
+      this.connection.end()
+    } catch {
+      this.handleClose()
+    }
   }
 }
 
@@ -213,12 +243,19 @@ const createShell: IpcCreateShell = async function (deviceId) {
     world.require(deviceId)
     const pty = new MockPty(world, deviceId)
     const sessionId = uniqId('shell')
-    pty.on('data', (data) => window.sendTo('main', 'shellData', sessionId, data))
-    pty.on('close', () => {
-      delete ptys[sessionId]
-      window.sendTo('main', 'shellClose', sessionId)
+    const stored = pty as unknown as AdbPty
+    pty.on('data', (data) => {
+      if (ptys[sessionId] === stored) {
+        window.sendTo('main', 'shellData', sessionId, data)
+      }
     })
-    ptys[sessionId] = pty as unknown as AdbPty
+    pty.on('close', () => {
+      if (ptys[sessionId] === stored) {
+        delete ptys[sessionId]
+        window.sendTo('main', 'shellClose', sessionId)
+      }
+    })
+    ptys[sessionId] = stored
     pty.init()
     return sessionId
   }
@@ -248,7 +285,13 @@ const createShell: IpcCreateShell = async function (deviceId) {
     await adbPty.init()
   } catch {
     // 设备/旧版 adb 不支持 shell v2 时，回退到传统 shell 通道。
-    adbPty.kill()
+    // 先解除旧连接与 session 的绑定，避免旧连接异步 close 误发 shellClose
+    // 把刚初始化好的回退会话判死。
+    const failedPty = adbPty
+    if (ptys[sessionId] === failedPty) {
+      delete ptys[sessionId]
+    }
+    failedPty.kill()
     const fallbackTransport = await device.transport()
     adbPty = new AdbPty(fallbackTransport)
     ptys[sessionId] = adbPty
@@ -257,10 +300,10 @@ const createShell: IpcCreateShell = async function (deviceId) {
       await adbPty.init(false)
     } catch (err) {
       // 回退同样失败时清理半初始化会话，避免在 ptys 中残留死连接。
-      adbPty.kill()
       if (ptys[sessionId] === adbPty) {
         delete ptys[sessionId]
       }
+      adbPty.kill()
       throw err
     }
   }
@@ -277,8 +320,10 @@ const resizeShell: IpcResizeShell = async function (sessionId, cols, rows) {
 }
 
 const killShell: IpcKillShell = async function (sessionId) {
-  ptys[sessionId]?.kill()
+  const pty = ptys[sessionId]
+  // 先解除绑定再销毁，显式关闭不会触发 shellClose 通知，避免渲染端误重连。
   delete ptys[sessionId]
+  pty?.kill()
 }
 
 export function init(c: Client) {

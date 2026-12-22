@@ -5,7 +5,6 @@ import { t } from 'common/util'
 import store from '../../store'
 import logSession, { type LogEntryLike } from '../../store/logSession'
 import Style from './Shell.module.scss'
-import { serialTail } from '../appshell/nav'
 
 const ROW_HEIGHT = 24
 const OVERSCAN = 16
@@ -61,7 +60,11 @@ function highlight(text: string, keyword: string): ReactNode {
 
 export default observer(function ShellLogDock() {
   const device = store.device
+  // History is keyed by the selected device id so a brief disconnect keeps the
+  // cached rows; only a connected device is allowed to open a live log session.
   const boundId = device?.id || null
+  const connectedId = store.connectedDeviceId || null
+  const connected = !!connectedId
   // Panel stays mounted at opacity 0; skip filter/redraw work while away.
   const panelActive = store.panel === 'shell'
   const [height, setHeight] = useState(260)
@@ -71,8 +74,12 @@ export default observer(function ShellLogDock() {
   const dragging = useRef(false)
   const listRef = useRef<HTMLDivElement>(null)
   const logcatIdRef = useRef<string | null>(null)
+  const logcatDeviceRef = useRef<string | null>(null)
+  const connectedIdRef = useRef<string | null>(connectedId)
+  const retryTimerRef = useRef<number | null>(null)
   const cachedEntriesRef = useRef<LogEntryLike[]>(EMPTY_ENTRIES)
   const cachedVisibleRef = useRef<LogEntryLike[]>(EMPTY_ENTRIES)
+  connectedIdRef.current = connectedId
 
   // Only subscribe to the high-churn entries observable while the terminal is
   // visible, so hidden docks do not re-render on every log flush.
@@ -92,44 +99,103 @@ export default observer(function ShellLogDock() {
 
   useEffect(() => {
     let cancelled = false
-    async function open() {
-      if (!boundId) return
-      if (logcatIdRef.current) {
-        try {
-          await main.closeLogcat(logcatIdRef.current)
-        } catch {
-          /* ignore */
-        }
-        logcatIdRef.current = null
-      }
-      try {
-        const id = await main.openLogcat(boundId, logSession.source)
-        if (cancelled) {
-          await main.closeLogcat(id)
-          return
-        }
-        logcatIdRef.current = id
-        logSession.logcatId = id
-        if (logSession.paused) {
-          await main.pauseLogcat(id)
-        }
-      } catch (err) {
-        console.error('ShellLogDock openLogcat failed', err)
-      }
-    }
-    open()
-    return () => {
-      cancelled = true
+    let opening = false
+
+    function clearCurrentSession() {
       const id = logcatIdRef.current
       logcatIdRef.current = null
+      logcatDeviceRef.current = null
+      if (id && logSession.logcatId === id) {
+        logSession.logcatId = null
+      }
       if (id) {
         main.closeLogcat(id).catch(() => undefined)
       }
     }
-  }, [boundId, logSession.source])
+
+    function scheduleRetry() {
+      if (cancelled || retryTimerRef.current !== null) return
+      retryTimerRef.current = window.setTimeout(() => {
+        retryTimerRef.current = null
+        if (!cancelled && connectedIdRef.current === connectedId) {
+          void open()
+        }
+      }, 1000)
+    }
+
+    async function open() {
+      if (!connectedId || opening) return
+      opening = true
+      try {
+        const previous = logcatIdRef.current
+        logcatIdRef.current = null
+        logcatDeviceRef.current = null
+        if (previous) {
+          if (logSession.logcatId === previous) {
+            logSession.logcatId = null
+          }
+          try {
+            await main.closeLogcat(previous)
+          } catch {
+            /* ignore */
+          }
+        }
+        if (cancelled || connectedIdRef.current !== connectedId) return
+        try {
+          const id = await main.openLogcat(connectedId, logSession.source)
+          if (cancelled || connectedIdRef.current !== connectedId) {
+            await main.closeLogcat(id).catch(() => undefined)
+            return
+          }
+          logcatIdRef.current = id
+          logcatDeviceRef.current = connectedId
+          logSession.logcatId = id
+          if (logSession.paused) {
+            await main.pauseLogcat(id)
+          }
+        } catch (err) {
+          console.error('ShellLogDock openLogcat failed', err)
+          scheduleRetry()
+        }
+      } finally {
+        opening = false
+      }
+    }
+
+    // 设备断开/切换时立即关闭旧 ADB 日志会话，只保留已缓存的日志历史；
+    // 设备重新上线后再创建新的实时会话。
+    const offClosed = main.on('logcatClosed', (id: string) => {
+      if (logcatIdRef.current !== id) return
+      logcatIdRef.current = null
+      logcatDeviceRef.current = null
+      if (logSession.logcatId === id) {
+        logSession.logcatId = null
+      }
+      if (!cancelled && connectedIdRef.current === connectedId) {
+        scheduleRetry()
+      }
+    })
+
+    if (connectedId) {
+      void open()
+    }
+    return () => {
+      cancelled = true
+      offClosed()
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current)
+        retryTimerRef.current = null
+      }
+      clearCurrentSession()
+    }
+  }, [connectedId, logSession.source])
 
   useEffect(() => {
     function onEntry(id: string, entriesBatch: any[]) {
+      // Ignore stale batches after the device went offline or the session was
+      // replaced; historical rows already in logSession stay untouched.
+      if (!connectedIdRef.current) return
+      if (logcatDeviceRef.current !== connectedIdRef.current) return
       if (!logcatIdRef.current || id !== logcatIdRef.current) return
       if (logSession.paused) return
       logSession.append(entriesBatch)
@@ -196,7 +262,12 @@ export default observer(function ShellLogDock() {
   const windowed = panelActive ? visible.slice(start, end) : []
 
   return (
-    <div className={Style.logDock} style={{ height }} data-testid="shell-log-dock">
+    <div
+      className={Style.logDock}
+      style={{ height }}
+      data-testid="shell-log-dock"
+      data-live={connected ? 'true' : 'false'}
+    >
       <div
         className={Style.logDockResize}
         onMouseDown={() => {
@@ -304,7 +375,9 @@ export default observer(function ShellLogDock() {
         )}
         {device && visible.length === 0 && (
           <div className={Style.logDockEmpty}>
-            等待日志…连接设备后将显示实时条目
+            {connected
+              ? '等待日志…连接设备后将显示实时条目'
+              : '设备已离线，等待重新连接…'}
           </div>
         )}
         {device && visible.length > 0 && (

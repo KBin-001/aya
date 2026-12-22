@@ -20,6 +20,7 @@ let client: Client
 class Logcat extends Emitter {
   private reader: any
   private paused = false
+  private closed = false
   constructor(reader: any) {
     super()
 
@@ -29,22 +30,52 @@ class Logcat extends Emitter {
     const { reader } = this
 
     reader.on('entry', async (entry) => {
-      if (this.paused) {
+      if (this.paused || this.closed) {
         return
       }
       if (entry.pid != 0) {
         let pidNames = getDeviceStore(deviceId, 'pidNames')
         if (!pidNames || !pidNames[entry.pid]) {
-          pidNames = await getPidNames(deviceId)
-          setDeviceStore(deviceId, 'pidNames', pidNames)
+          try {
+            pidNames = await getPidNames(deviceId)
+            setDeviceStore(deviceId, 'pidNames', pidNames)
+          } catch {
+            // 设备掉线时 PID 表读取会失败，不能因此丢弃这条日志或抛未处理异常。
+          }
         }
-        entry.package = pidNames[entry.pid] || `pid-${entry.pid}`
+        if (this.closed) {
+          return
+        }
+        if (pidNames) {
+          entry.package = pidNames[entry.pid] || `pid-${entry.pid}`
+        }
       }
-      this.emit('entry', entry)
+      if (!this.closed) {
+        this.emit('entry', entry)
+      }
     })
+    const onStreamEnd = () => this.notifyClosed()
+    reader.on('end', onStreamEnd)
+    reader.on('close', onStreamEnd)
+    reader.on('error', onStreamEnd)
+  }
+  private notifyClosed() {
+    if (this.closed) {
+      return
+    }
+    this.closed = true
+    this.emit('close')
   }
   close() {
-    this.reader.end()
+    if (this.closed) {
+      return
+    }
+    this.closed = true
+    try {
+      this.reader.end()
+    } catch {
+      /* already closed */
+    }
   }
   pause() {
     this.paused = true
@@ -57,16 +88,31 @@ class Logcat extends Emitter {
 /** Mock kernel log: same entries as KernelLog, fed by the in-memory stream. */
 class MockKernelLog extends Emitter {
   private paused = false
+  private closed = false
   constructor(private stream: MockLogStream) {
     super()
     stream.on('line', (line: string) => {
-      if (!this.paused) this.emit('entry', toKernelEntry(line))
+      if (!this.paused && !this.closed) this.emit('entry', toKernelEntry(line))
     })
+    stream.on('end', () => this.notifyClosed())
+  }
+  private notifyClosed() {
+    if (this.closed) {
+      return
+    }
+    this.closed = true
+    this.emit('close')
   }
   init() {
-    this.stream.begin()
+    if (!this.closed) {
+      this.stream.begin()
+    }
   }
   close() {
+    if (this.closed) {
+      return
+    }
+    this.closed = true
     this.stream.end()
   }
   pause() {
@@ -80,6 +126,7 @@ class MockKernelLog extends Emitter {
 class KernelLog extends Emitter {
   private cp?: childProcess.ChildProcessWithoutNullStreams
   private paused = false
+  private closed = false
   private commandIdx = 0
   private outputReceived = false
   private readonly commands = [
@@ -91,10 +138,22 @@ class KernelLog extends Emitter {
     super()
   }
   init() {
-    this.start()
+    if (!this.closed) {
+      this.start()
+    }
   }
   close() {
-    this.cp?.kill()
+    if (this.closed) {
+      return
+    }
+    this.closed = true
+    const cp = this.cp
+    this.cp = undefined
+    try {
+      cp?.kill()
+    } catch {
+      /* ignore */
+    }
   }
   pause() {
     this.paused = true
@@ -103,19 +162,43 @@ class KernelLog extends Emitter {
     this.paused = false
   }
   private start() {
+    if (this.closed) {
+      return
+    }
     this.outputReceived = false
     const args = this.commands[this.commandIdx]
-    this.cp = childProcess.spawn(getAdbPath(), ['-s', this.deviceId, ...args], {
-      env: { ...process.env },
+    const cp = childProcess.spawn(
+      getAdbPath(),
+      ['-s', this.deviceId, ...args],
+      {
+        env: { ...process.env },
+      }
+    )
+    this.cp = cp
+    cp.stdout.on('data', (data) => {
+      if (this.cp === cp && !this.closed) this.onData(data)
     })
-    this.cp.stdout.on('data', (data) => this.onData(data))
-    this.cp.stderr.on('data', (data) => this.onError(data))
-    this.cp.on('close', () => {
+    cp.stderr.on('data', (data) => {
+      if (this.cp === cp && !this.closed) this.onError(data)
+    })
+    const onProcessEnd = () => {
+      if (this.cp !== cp) {
+        return
+      }
+      this.cp = undefined
+      if (this.closed) {
+        return
+      }
       if (!this.outputReceived && this.commandIdx < this.commands.length - 1) {
         this.commandIdx++
         this.start()
+      } else {
+        this.closed = true
+        this.emit('close')
       }
-    })
+    }
+    cp.on('close', onProcessEnd)
+    cp.on('error', onProcessEnd)
   }
   private onError(data: Buffer) {
     if (this.commandIdx < this.commands.length - 1) {
@@ -150,8 +233,12 @@ const BATCH_SIZE = 200
 class EntryBatcher {
   private buffer: any[] = []
   private timer: NodeJS.Timeout | null = null
+  private disposed = false
   constructor(private send: (entries: any[]) => void) {}
   push(entry: any) {
+    if (this.disposed) {
+      return
+    }
     this.buffer.push(entry)
     if (this.buffer.length >= BATCH_SIZE) {
       this.flush()
@@ -164,7 +251,7 @@ class EntryBatcher {
       clearTimeout(this.timer)
       this.timer = null
     }
-    if (isEmpty(this.buffer)) {
+    if (this.disposed || isEmpty(this.buffer)) {
       return
     }
     const entries = this.buffer
@@ -172,6 +259,7 @@ class EntryBatcher {
     this.send(entries)
   }
   dispose() {
+    this.disposed = true
     if (this.timer) {
       clearTimeout(this.timer)
       this.timer = null
@@ -186,6 +274,23 @@ interface ILogcatSession {
 }
 
 const logcats: types.PlainObj<ILogcatSession> = {}
+
+function disposeLogcatSession(logcatId: string, notifyRenderer: boolean) {
+  const session = logcats[logcatId]
+  if (!session) {
+    return
+  }
+  delete logcats[logcatId]
+  session.batcher.dispose()
+  try {
+    session.logcat.close()
+  } catch {
+    /* already closed */
+  }
+  if (notifyRenderer) {
+    window.sendTo('main', 'logcatClosed', logcatId)
+  }
+}
 
 const openLogcat: IpcOpenLogcat = async function (deviceId, source = 'logcat') {
   let logcat: Logcat | KernelLog | MockKernelLog
@@ -209,8 +314,14 @@ const openLogcat: IpcOpenLogcat = async function (deviceId, source = 'logcat') {
   const batcher = new EntryBatcher((entries) => {
     window.sendTo('main', 'logcatEntries', logcatId, entries)
   })
+  const session: ILogcatSession = { logcat, batcher }
+  logcats[logcatId] = session
   logcat.on('entry', (entry) => batcher.push(entry))
-  logcats[logcatId] = { logcat, batcher }
+  logcat.on('close', () => {
+    if (logcats[logcatId] === session) {
+      disposeLogcatSession(logcatId, true)
+    }
+  })
 
   return logcatId
 }
@@ -263,13 +374,7 @@ const resumeLogcat: IpcResumeLogcat = async function (logcatId) {
 }
 
 const closeLogcat: IpcCloseLogcat = async function (logcatId) {
-  const session = logcats[logcatId]
-  if (!session) {
-    return
-  }
-  session.logcat.close()
-  session.batcher.dispose()
-  delete logcats[logcatId]
+  disposeLogcatSession(logcatId, false)
 }
 
 export function init(c: Client) {

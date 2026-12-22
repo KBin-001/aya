@@ -90,7 +90,19 @@ const getDevices: IpcGetDevices = async function () {
           ...(isMockEnabled() && isMockSerial(device.id) ? { mock: true } : {}),
         }
       } catch {
-        return getUnavailableDevice(device)
+        // listDevices() 已确认设备在线；读取属性可能只是瞬时失败（例如设备
+        // 正在重启/切换传输）。不要因此把设备降级成 offline 记录，否则会
+        // 触发终端断开而实际日志流仍在继续。真实掉线会由下一次设备列表刷新
+        // 或 tracker 事件给出。
+        return {
+          id: device.id,
+          type: device.type,
+          serialno: device.id,
+          name: device.id,
+          androidVersion: '',
+          sdkVersion: '',
+          ...(isMockEnabled() && isMockSerial(device.id) ? { mock: true } : {}),
+        }
       }
     })
   ).catch(() => [])
